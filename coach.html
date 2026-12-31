@@ -102,17 +102,19 @@ dd .pts{list-style:disc;padding-inline-start:1.15em;display:grid;gap:3px;white-s
 <label class="f"><span>平均每天睡幾小時</span><input id="sleep" type="number" step="0.5" min="0" max="24" inputmode="decimal"></label>
 <fieldset data-k="symptoms"><legend>最近有沒有這些狀況？<small>休息或活動時都算</small></legend></fieldset>
 <fieldset data-k="medical"><legend>醫師有沒有說過你有這些疾病？</legend></fieldset>
-<label class="f"><span>目前固定吃的藥</span><input id="meds" placeholder="沒有則填無"></label>
-<label class="f"><span>醫師有沒有要你限制運動？</span><small>有的話，請寫限制什麼</small><input id="limit" placeholder="沒有則填無"></label>
+<label class="f"><span>是否有在用藥？</span><select id="medsQ"><option value="">請選擇</option><option>否</option><option>是</option></select></label>
+<label class="f" id="medsL" hidden><span>在用什麼藥</span><input id="meds" placeholder="例如：高血壓藥，每天一顆" maxlength="120"></label>
 <label class="f"><span>有受過傷或開過刀嗎？</span><select id="hurt"><option value="">請選擇</option><option>沒有</option><option>有</option></select></label>
 <div id="injs" class="cards" hidden></div>
 <button type="button" id="more" hidden>＋ 再加一個部位</button>
 <label class="f"><span>目前還有其他會痛或不適嗎？</span><select id="ache"><option value="">請選擇</option><option>沒有</option><option>有</option></select></label>
 <div id="aches" class="cards" hidden></div>
-<button type="button" id="moreA" hidden>＋ 再加一個部位</button></section>
+<button type="button" id="moreA" hidden>＋ 再加一個部位</button>
+<label class="f"><span>是否有醫囑告知不能運動？</span><select id="limitQ"><option value="">請選擇</option><option>否</option><option>是</option></select></label>
+<label class="f" id="limitL" hidden><span>請簡單描述醫囑</span><input id="limit" placeholder="例如：3 個月內不能跳" maxlength="120"></label></section>
 <section><h2>還有什麼想讓教練知道？</h2><label class="f">想說的話<textarea id="note" rows="2"></textarea></label></section>
 </div><section id="coachOnly"></section><div class="btns sbar"><button type="button" class="bad" id="sdel" data-a="del" style="margin-inline-end:auto">刪除</button><button type="button" data-a="sclose">取消</button><button class="go" id="ssv">儲存</button></div></form></dialog><div id="toast" role="status" hidden></div>
-<script src="supabase.js"></script><script src="shared.js?v=1fb2dce9"></script><script src="coach.js?v=1fb2dce9"></script>
+<script src="supabase.js"></script><script src="shared.js?v=a12a209a"></script><script src="coach.js?v=a12a209a"></script>
 <script>const INTAKE=(()=>{const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
 symptoms:['胸口、脖子、下巴或手臂會痛或悶','休息、躺著或輕鬆活動就會喘，或特別累','頭暈或昏倒過','腳踝水腫','心跳很快或不規則','走路時小腿痛，休息就好',NONE],
@@ -128,6 +130,10 @@ $('medical9').closest('label').insertAdjacentHTML('beforebegin','<label class="c
 $('medOther').addEventListener('input',e=>{if(e.target.value.trim()){$('medicalX').checked=true;$('medical9').checked=false}});$('medicalX').addEventListener('click',e=>{if(e.target.checked)$('medOther').focus()});$('medical9').addEventListener('click',e=>{if(e.target.checked)$('medOther').value=''});
 // 舊資料：以前「其他疾病」是獨立一格
 const medFix=()=>{if(none($('medOther').value.trim())){$('medicalX').checked=true;$('medical9').checked=false}else{$('medOther').value='';$('medicalX').checked=false}};
+const YN=['meds','limit'],ynDraw=()=>YN.forEach(k=>{const on=$(k+'Q').value==='是';$(k+'L').hidden=!on;if(!on)$(k).value=''});
+for(const k of YN)$(k+'Q').addEventListener('change',()=>{ynDraw();if($(k+'Q').value==='是')$(k).focus()});
+// 舊資料：以前是直接打字，沒有「是／否」
+const ynFix=()=>{for(const k of YN)if(!$(k+'Q').value&&$(k).value.trim())$(k+'Q').value=none($(k).value.trim())?'是':'否';ynDraw()};
 const none=x=>/^(無|沒有|都沒有|沒|否|no|none)[。.]?$/i.test(x)?'':x;
 const MAX=8,RQ='',sl=(id,l,o,own)=>`<label class="f"><span>${l}${RQ}</span><select id="${id}"><option value="">請選擇</option>${o.map(x=>`<option>${x}</option>`).join('')}${own?`<option value="其他">其他，自己寫</option></select><input id="${id}X" class="own" aria-label="${l}，自己寫" placeholder="自己寫" maxlength="40" hidden>`:'</select>'}</label>`,sv=id=>$(id).value==='其他'?v(id+'X'):v(id);
 const cards=(ask,box,more,pre,keys,body,extra)=>{let cnt=1;const el=(k,i)=>$(k.endsWith('X')?pre+k.slice(0,-1)+i+'X':pre+k+i),val=i=>keys.some(k=>el(k,i).value);
@@ -147,14 +153,14 @@ const ctl=()=>[...$('sq').querySelectorAll('input,select,textarea')].filter(e=>e
 const sync=()=>{$('sq').dispatchEvent(new Event('change',{bubbles:true}));showAge()};
 const fill=(r,s)=>{for(const e of ctl())e.type==='checkbox'?e.checked=false:e.value='';sync();
  for(const e of ctl()){if(e.id in r)e.type==='checkbox'?e.checked=r[e.id]===true:e.value=e.id==='job'?jobNow(String(r.job)):String(r[e.id]);else if(e.type!=='checkbox'&&FIELD(e.id)===(e.id==='note'?'say':e.id)&&s[FIELD(e.id)])e.value=s[FIELD(e.id)]}
- medFix();$('jobOther').hidden=$('job').value!=='其他';sync()};
+ medFix();ynFix();$('jobOther').hidden=$('job').value!=='其他';sync()};
 // 沒填的題目留空，不會自動變成「無」
 const collect=()=>{const J=[],K=[],or=(a,s)=>a.filter(Boolean).join(s),pt=x=>x?x+'/10':'';
  for(let i=0;i<injN();i++){const x={p:v('part'+i),w:v('when'+i),o:v('op'+i),s:v('still'+i),n:v('n'+i)};if(x.p||x.w||x.o||x.s)J.push(x)}
  for(let i=0;i<acheN();i++){const p=v('apart'+i),f=sv('afeel'+i),n=v('an'+i),l=v('along'+i);if(p||f||n||l)K.push(or([or([p||'部位沒填',f,pt(n)],' '),l],'，'))}
  const pick=k=>got(k).filter(x=>x!==NONE),sy=pick('symptoms').map(x=>x==='其他'?none(v('symptomsOther')):x).filter(Boolean),op=J.filter(x=>x.o==='有'&&x.w==='半年內').map(x=>'近期手術：'+(x.p||'部位沒填')),md=[...pick('medical').filter(x=>x!=='其他'),$('medicalX').checked?none(v('medOther')):'',...op].filter(Boolean);
  const pain=[...J.filter(x=>x.s==='會').map(x=>`${x.p||'部位沒填'} 還會痛${x.n?' '+pt(x.n):''}（舊傷）`),...K];
- const no=x=>v(x)&&(none(v(x))||'無');
+ const no=x=>v(x+'Q')==='否'?'無':v(x+'Q')==='是'?none(v(x))||'有，細節還沒填':'';
  return{name:v('name'),sex:v('sex'),birth:v('birth'),job:v('job')==='其他'?v('jobOther')||'其他':v('job'),contact:v('contact'),emg:or([v('emgN'),v('emgR'),v('emgP')],'、'),
  goal:or(got('goals').map(x=>x==='其他'?v('goalOther')||'其他':x),'、'),goalDate:v('goalDate'),vision:v('vision'),exp:v('exp'),freq:v('freq'),solo:v('solo'),
  symptoms:sy.join('、')||(got('symptoms').length?'無':''),medical:md.join('、')||(got('medical').length?'無':''),meds:no('meds'),limit:no('limit'),sleep:v('sleep'),
@@ -213,7 +219,7 @@ function notes(s){const f=x=>none(x)?'':x,lim=INTAKE.split('',f(s.limit)),av=lin
 // 基本資料頁（Jacob 選的 A 版）：摘要一條、四張卡片、少看的收起來
 const rowOf=(k,v)=>v?`<div class="rw"><span class="mut">${k}</span><div>${v}</div></div>`:'',lnOf=a=>a.map(x=>`<span class="ln">${E(x)}</span>`).join(''),cardOf=(t,h)=>`<section class="cd"><h2>${t}</h2>${h||'<p class="mut">還沒填。</p>'}</section>`;
 function sick(s){const pain=String(s.caution||'').split('\n').filter(x=>x&&!x.endsWith('（舊傷）')).join('\n')||(s.caution?'無':''),
- A=[['醫師限制',s.limit,x=>INTAKE.split('',x)],['最近的狀況',s.symptoms,x=>INTAKE.split('symptoms',x)],['疾病',s.medical,x=>INTAKE.split('medical',x)],['固定吃的藥',s.meds,lines],['受傷與開刀',s.injury,lines],['其他疼痛',pain,lines]].filter(x=>x[1]),no=A.filter(x=>none(x[1]));
+ A=[['醫師限制',s.limit,x=>INTAKE.split('',x)],['最近的狀況',s.symptoms,x=>INTAKE.split('symptoms',x)],['疾病',s.medical,x=>INTAKE.split('medical',x)],['用藥',s.meds,lines],['受傷與開刀',s.injury,lines],['其他疼痛',pain,lines]].filter(x=>x[1]),no=A.filter(x=>none(x[1]));
  return cardOf('健康與傷病',A.filter(x=>!none(x[1])).map(x=>rowOf(x[0],lnOf(x[2](x[1])))).join('')+(no.length?`<p class="mut none">${no.map(x=>x[0]).join('、')}：都沒有</p>`:''))}
 const leftOf=d=>{if(!/^\d{4}-\d\d-\d\d$/.test(d||''))return'';const n=-days(d);return n<0?'（已經過了）':n<14?`（還有 ${n} 天）`:n<60?`（還有 ${Math.round(n/7)} 週）`:`（還有 ${Math.round(n/30.4)} 個月）`};
 function emgOf(t){const a=String(t||'').split('、'),p=a.length>1&&/^[+\d][\d\s()#-]{6,}$/.test(a.at(-1))?a.pop():'';return(p?E(a[0]||'')+(a[1]?`（${E(a.slice(1).join('、'))}）`:''):E(t))+(p?`<br><a href="tel:${E(p.replace(/[^\d+]/g,''))}">${E(p)}</a>`:'')}
@@ -338,4 +344,4 @@ async function start(d){d=d||{};if(d.q)$('q').value=d.q;if(d.tab)tab=d.tab;if(d.
   ()=>{clearTimeout(late);$('msg').hidden=false;$('msg').textContent='讀取中斷了，請重新打開這一頁。'})}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,fs:$('fs').value,tab,F,v:F?vals():null}));
 hot?.ready?hot.ready(start):start(hot?.data);
-}</script><script>(()=>{const V='1fb2dce9';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='a12a209a';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
