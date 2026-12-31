@@ -78,7 +78,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizin
 <p id="err" role="alert" hidden></p>
 <button class="go" id="go">送出</button><button type="button" id="cancel" hidden>取消修改</button></form>
 </div>
-<script src="supabase.js"></script><script src="shared.js?v=419024d6"></script>
+<script src="supabase.js"></script><script src="shared.js?v=6d691134"></script>
 <script>{
 const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
@@ -171,13 +171,17 @@ function show(){if(me.profile.name)$('hi').textContent=String(me.profile.name)+'
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;msg('');show()}});
 $('view').addEventListener('click',e=>{if(e.target.closest('[data-edit]'))reEdit()});$('cancel').addEventListener('click',show);
 $('gin').addEventListener('click',async()=>{const{error}=await signIn();if(error)$('lmsg').textContent='登入沒有成功，請再試一次。'});$('out').addEventListener('click',()=>{dirty=false;signOut()});
-// 預覽：給教練看學員的畫面，不登入、不讀也不寫資料庫
-function preview(){const w=n=>{const d=new Date();d.setDate(d.getDate()-7*n);return iso(d)};
- const demo={"emg": "王小明、配偶、0900000000", "exp": "不到 1 年", "job": "久坐", "raw": {"n0": "2", "an0": "3", "exp": "不到 1 年", "job": "久坐", "op0": "有", "sex": "女", "ache": "有", "emgN": "王小明", "emgP": "0900000000", "emgR": "配偶", "freq": "2", "hurt": "有", "name": "示範學員", "solo": "每週 1 次", "birth": "1992-03-15", "part0": "右膝前十字韌帶", "sleep": "7", "when0": "2 年以上", "afeel0": "緊繃", "along0": "1 週到 3 個月", "apart0": "下背", "goals0": true, "goals2": true, "still0": "會", "vision": "爬玉山不會喘", "contact": "demo_line", "goalDate": "2027-06-30", "medical9": true, "symptoms6": true, "medsQ": "否", "limitQ": "否"}, "sex": "女", "freq": "2", "goal": "體態雕塑／減脂、變得更有力", "meds": "無", "name": "示範學員", "solo": "每週 1 次", "birth": "1992-03-15", "limit": "無", "sleep": "7", "injury": "右膝前十字韌帶，2 年以上，有開刀，還會痛 2/10", "vision": "爬玉山不會喘", "caution": "右膝前十字韌帶 還會痛 2/10（舊傷）\n下背 緊繃 3/10，1 週到 3 個月", "consent": "2026-12-31 示範", "contact": "demo_line", "medical": "無", "goalDate": "2027-06-30", "symptoms": "無"};T=[{item:'反向跳躍（CMJ）高度',unit:'cm',better:'high',value:33.5,date:w(1)},{item:'反向跳躍（CMJ）高度',unit:'cm',better:'high',value:30,date:w(9)},{kind:'screen',item:'FMS',light:'y',date:w(9),note:'左髖內轉受限',fix:'暖身加入髖關節活動度'}];
- P=[{name:'適應期',start:w(1),weeks:6,rpe:'5–6',deload:'6',focus:'先把動作做穩',days:[{name:'第一天',ex:[{name:'高腳杯深蹲',sets:'3',reps:'10',rpe:'6',rest:'90 秒',note:'膝蓋對齊腳尖'},{name:'啞鈴划船',sets:'3',reps:'10',rpe:'6',rest:'90 秒'}]}]}];
- $('pv').hidden=false;me={profile:{}};
- const blank=()=>{me={profile:{}};for(const e of $('fm').querySelectorAll('input,select,textarea'))e.type==='checkbox'?e.checked=false:e.value='';warn='';edit()},done=()=>{me={profile:structuredClone(demo),avoid:'（範例）不能跳箱'};warn='';tab='info';show();msg('')};
- $('pv').addEventListener('click',e=>{const k=e.target.dataset.pv;if(k)k==='blank'?blank():done()});blank()}
+// 預覽：教練已登入、而且網址帶了示範學員的編號，就顯示那筆真實資料並持續同步；否則用固定範例。都不會存任何東西
+async function preview(){const w=n=>{const d=new Date();d.setDate(d.getDate()-7*n);return iso(d)},ID=new URLSearchParams(location.search).get('preview');let live=false,view='',last='';
+ const load=async()=>{const[s,t,p]=await Promise.all([must(sb.from('students').select('*').eq('id',ID).single()),must(sb.from('tests').select('data').eq('student_id',ID)),must(sb.from('plans').select('data').eq('student_id',ID))]);return[s,t,p]};
+ const sample=()=>{const demo={"emg": "王小明、配偶、0900000000", "exp": "不到 1 年", "job": "久坐", "raw": {"n0": "2", "an0": "3", "exp": "不到 1 年", "job": "久坐", "op0": "有", "sex": "女", "ache": "有", "emgN": "王小明", "emgP": "0900000000", "emgR": "配偶", "freq": "2", "hurt": "有", "name": "示範學員", "solo": "每週 1 次", "birth": "1992-03-15", "part0": "右膝前十字韌帶", "sleep": "7", "when0": "2 年以上", "afeel0": "緊繃", "along0": "1 週到 3 個月", "apart0": "下背", "goals0": true, "goals2": true, "still0": "會", "vision": "爬玉山不會喘", "contact": "demo_line", "goalDate": "2027-06-30", "medical9": true, "symptoms6": true, "medsQ": "否", "limitQ": "否"}, "sex": "女", "freq": "2", "goal": "體態雕塑／減脂、變得更有力", "meds": "無", "name": "示範學員", "solo": "每週 1 次", "birth": "1992-03-15", "limit": "無", "sleep": "7", "injury": "右膝前十字韌帶，2 年以上，有開刀，還會痛 2/10", "vision": "爬玉山不會喘", "caution": "右膝前十字韌帶 還會痛 2/10（舊傷）\n下背 緊繃 3/10，1 週到 3 個月", "consent": "2026-12-31 示範", "contact": "demo_line", "medical": "無", "goalDate": "2027-06-30", "symptoms": "無"};T=[{item:'反向跳躍（CMJ）高度',unit:'cm',better:'high',value:33.5,date:w(1)},{item:'反向跳躍（CMJ）高度',unit:'cm',better:'high',value:30,date:w(9)},{kind:'screen',item:'FMS',light:'y',date:w(9),note:'左髖內轉受限',fix:'暖身加入髖關節活動度'}];
+ P=[{name:'適應期',start:w(1),weeks:6,rpe:'5–6',deload:'6',focus:'先把動作做穩',days:[{name:'第一天',ex:[{name:'高腳杯深蹲',sets:'3',reps:'10',rpe:'6',rest:'90 秒',note:'膝蓋對齊腳尖'},{name:'啞鈴划船',sets:'3',reps:'10',rpe:'6',rest:'90 秒'}]}]}];me={profile:structuredClone(demo),avoid:'（範例）不能跳箱'}};
+ const fresh=async()=>{const x=await load(),k=JSON.stringify(x);if(k!==last){last=k;if(view==='done'&&$('fm').hidden){fillData(...x);warn='';show()}}};
+ const blank=()=>{view='blank';me={profile:{}};for(const e of $('fm').querySelectorAll('input,select,textarea'))e.type==='checkbox'?e.checked=false:e.value='';warn='';edit()};
+ const done=async()=>{view='done';warn='';tab='info';if(live){const x=await load();last=JSON.stringify(x);fillData(...x)}else sample();show();msg('')};
+ if(/^[0-9a-f-]{36}$/.test(ID||''))try{const{data:{session}}=await sb.auth.getSession();if(session&&await must(sb.rpc('is_coach'))){await load();live=true}}catch{}
+ $('pv').hidden=false;$('pv').addEventListener('click',e=>{const k=e.target.dataset.pv;if(k)k==='blank'?blank():done()});
+ if(live){const n=cleanProfile((await load())[0].profile).name;$('pv').querySelector('p').innerHTML=`<b>預覽模式</b>：${E(n||'示範學員')}的資料，會跟後台同步。在這裡改的不會存。`;await done();const tick=()=>{if(!document.hidden)fresh().catch(()=>{})};document.addEventListener('visibilitychange',tick);setInterval(tick,8000)}else blank()}
 (async()=>{if(PV)return preview();const{data:{session}}=await sb.auth.getSession();
  if(!session){msg('');$('login').hidden=false;const bad=new URLSearchParams(location.search).get('error');
   $('lmsg').textContent=bad?'登入沒有成功，請再試一次。':'登入後可以填寫基本資料、看自己的檢測結果和課表。只有你和教練看得到你的資料。';
@@ -189,4 +193,4 @@ function preview(){const w=n=>{const d=new Date();d.setDate(d.getDate()-7*n);ret
   if(me.profile.name&&me.profile.consent)show();else edit()}
  catch{msg('現在讀不到資料。請確認網路，再重新打開這一頁；如果一直這樣，請告訴教練。')}})();
 
-}</script><script>(()=>{const V='419024d6';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='6d691134';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
