@@ -81,7 +81,7 @@ a{color:var(--blue)}
 <label class="f"><span>名字 <b class="rq">*</b></span><input id="name" required autocomplete="name" maxlength="40"></label>
 <label class="f"><span>生理性別</span><select id="sex"><option value="">請選擇</option><option>女</option><option>男</option></select></label>
 <div class="two"><label class="f"><span>出生年月日</span><input id="birth" type="date" min="1920-01-01"></label><p class="age">年齡<output id="age" for="birth">－</output></p></div>
-<label class="f"><span>工作和平常活動</span><select id="job"><option value="">請選擇</option><option>久坐</option><option>久站或常走動</option><option>都有</option><option value="其他">其他，自己寫</option></select><input id="jobOther" aria-label="自己寫工作和平常活動" placeholder="寫下你的工作和平常活動" maxlength="60" hidden></label>
+<label class="f"><span>生活型態</span><select id="job"><option value="">請選擇</option><option>久坐</option><option>久站或常走動</option><option>都有</option><option value="其他">其他，自己寫</option></select><input id="jobOther" aria-label="自己寫生活型態" placeholder="寫下你的生活型態" maxlength="60" hidden></label>
 <label class="f"><span>LINE ID</span><input id="contact" autocapitalize="off"></label>
 <fieldset><legend>緊急聯絡人</legend><div class="two"><label class="f"><span>名字</span><input id="emgN" autocomplete="off"></label><label class="f"><span>關係</span><input id="emgR" autocomplete="off" placeholder="例如：母親"></label></div><label class="f"><span>電話</span><input id="emgP" type="tel" autocomplete="off"></label></fieldset></section>
 <section><h2>你的目標</h2>
@@ -193,15 +193,15 @@ function diff(a,b){const d=num(a.value-b.value);if(!d)return'<b class="keep">維
 const ed=(k,x)=>`<button class="txt" data-a="${k}" data-id="${E(x.id)}">編輯</button>`;
 function detail(s){return `<button class="txt" data-a="back" style="padding:0">← 全部學員</button><h2 style="font-size:32px;font-weight:900;overflow-wrap:anywhere">${E(s.name)}</h2>
  <div class="tabs" role="tablist">${[['info','基本資料'],['test','檢測評估'],['plan','週期課表']].map(t=>`<button role="tab" id="tab-${t[0]}" aria-selected="${tab===t[0]}" data-a="tab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>
- ${(h=>!h?'':okd(s)?`<div class="ok2"><p><b>醫師已同意運動</b>（${E(okd(s))} 確認）<br>${E(h[2])}</p><button data-a="clear" data-id="${E(s.id)}">取消同意</button></div>`:`<div class="warn" style="margin-bottom:12px"><b>${h[1]}</b><br>${E(h[2])}<div style="margin-top:10px"><button class="go" data-a="clear" data-id="${E(s.id)}">醫師已同意</button></div></div>`)(health(s,true))}${care(s)?`<p class="warn" style="margin-bottom:18px"><b>目前要注意</b><br>${E(care(s))}</p>`:''}${{info,test:tests,plan}[tab](s)}`}
+ ${(h=>!h?'':okd(s)?`<div class="ok2"><p><b>醫師已同意運動</b>（${E(okd(s))} 確認）<br><span class="mut">同意前填的　${E(h[2])}</span></p><button data-a="clear" data-id="${E(s.id)}">取消同意</button></div>`:`<div class="warn" style="margin-bottom:12px"><b>${h[1]}</b><br>${E(h[2])}<div style="margin-top:10px"><button class="go" data-a="clear" data-id="${E(s.id)}">醫師已同意</button></div></div>`)(health(s,true))}${care(s)?`<p class="warn" style="margin-bottom:18px"><b>目前要注意</b><br>${E(care(s))}</p>`:''}${{info,test:tests,plan}[tab](s)}`}
 const ageOf=b=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(b||'');if(!m)return null;const d=new Date();return d.getFullYear()-m[1]-((d.getMonth()+1)*100+d.getDate()<m[2]*100+ +m[3]?1:0)};
 const age=b=>{const a=ageOf(b);return a===null?b||'':a+' 歲（'+b+' 生）'};
 function info(s){const g=(t,a)=>{const b=a.filter(x=>x[1]);return `<section class="sec"><h2>${t}</h2>${b.length?`<dl class="info">${b.map(x=>`<div><dt>${x[0]}</dt><dd>${E(x[1])}</dd></div>`).join('')}</dl>`:'<p class="mut">還沒填。</p>'}</section>`};
  return `<button class="go" data-a="student" data-id="${E(s.id)}">編輯基本資料</button>`+
- g('學員資料',[['名字',s.unnamed?'':s.name],['生理性別',s.sex],['年齡',age(s.birth)],['工作和平常活動',s.job],['LINE ID',s.contact],['緊急聯絡人',s.emg]])+
+ g('學員資料',[['名字',s.unnamed?'':s.name],['生理性別',s.sex],['年齡',age(s.birth)],['生活型態',s.job],['LINE ID',s.contact],['緊急聯絡人',s.emg]])+
  g('目標',[['現在最想達成什麼',s.goal],['希望什麼時候達成',s.goalDate],['期待看到什麼樣的自己',s.vision]])+
  g('運動經驗與時間',[['訓練經驗',s.exp],['每週可以上課幾次',s.freq&&s.freq+' 次'],['有時間自主訓練嗎',s.solo]])+
- g('健康與傷病',[['平均每天睡眠',s.sleep&&s.sleep+' 小時'],['最近的狀況',s.symptoms],['疾病',s.medical],['目前固定吃的藥',s.meds],['醫師的運動限制',[none(s.limit)&&okd(s)?'':s.limit,okd(s)&&okd(s).replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1 年 $2 月 $3 日醫師已同意')].filter(Boolean).join('\n')],['受傷與開刀',s.injury],['目前疼痛或不適',s.caution]])+
+ g('健康與傷病',[['平均每天睡眠',s.sleep&&s.sleep+' 小時'],['最近的狀況',s.symptoms],['疾病',s.medical],['目前固定吃的藥',s.meds],['醫師的運動限制',okd(s)?okd(s).replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1 年 $2 月 $3 日醫師已同意'):s.limit],['受傷與開刀',s.injury],['目前疼痛或不適',s.caution]])+
  (s.say?g('想讓教練知道的事',[['想說的話',s.say]]):'')+(s.consent?g('個人資料同意',[['日期和簽名',s.consent]]):'')+
  g('教練填的',[['狀態',s.status],['開始日期',s.start],['上課場地',s.gear],['要避免的動作',s.avoid],['Email',s.email&&s.email+(s.joined?'（已登入過）':'（還沒登入）')],['教練備註（學員看不到）',s.note]])}
 const scr=c=>{const g=LIGHT[c.light]||LIGHT.g;return `<div><b class="${g[2]}">${g[0]}</b>　${E(c.item)}　<span class="mut sm">${E(c.date)}</span>${c.note?`<br>發現：${E(c.note)}`:''}${c.fix?`<br>對策：${E(c.fix)}`:''}</div>`};
