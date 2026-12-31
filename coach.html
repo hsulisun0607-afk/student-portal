@@ -107,7 +107,7 @@ a{color:var(--blue)}
 <button type="button" id="moreA" hidden>＋ 再加一個部位</button></section>
 <section><h2>還有什麼想讓教練知道？</h2><label class="f">想說的話<textarea id="note" rows="2"></textarea></label></section>
 </div><section id="coachOnly"></section><div class="btns sbar"><button type="button" class="bad" id="sdel" data-a="del" style="margin-inline-end:auto">刪除</button><button type="button" data-a="sclose">取消</button><button class="go" id="ssv">儲存</button></div></form></dialog><div id="toast" role="status" hidden></div>
-<script src="supabase.js"></script><script src="shared.js?v=4"></script><script src="coach.js?v=4"></script>
+<script src="supabase.js"></script><script src="shared.js?v=5"></script><script src="coach.js?v=5"></script>
 <script>const INTAKE=(()=>{const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
 symptoms:['胸口、脖子、下巴或手臂會痛或悶','休息、躺著或輕鬆活動就會喘，或特別累','頭暈或昏倒過','腳踝水腫','心跳很快或不規則','走路時小腿痛，休息就好',NONE],
@@ -117,6 +117,8 @@ const ageOf=b=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(b||'');if(!m)return null;
 const showAge=()=>{const a=ageOf($('birth').value);$('age').textContent=a>=0&&a<=110&&a!==null?a+' 歲':'－'};for(const x of['input','change'])$('birth').addEventListener(x,showAge);
 document.querySelector('[data-k=goals]').insertAdjacentHTML('beforeend','<label class="ck"><input type="checkbox" id="goalsX" name="goals" value="其他">其他，自己寫</label><input id="goalOther" aria-label="其他目標" placeholder="寫下你最想達成的事" maxlength="60">');
 $('goalOther').addEventListener('input',e=>{if(e.target.value.trim())$('goalsX').checked=true});$('goalsX').addEventListener('click',e=>{if(e.target.checked)$('goalOther').focus()});
+$('symptoms6').closest('label').insertAdjacentHTML('beforebegin','<label class="ck"><input type="checkbox" id="symptomsX" name="symptoms" value="其他">其他，自己寫</label><input id="symptomsOther" aria-label="其他狀況" placeholder="寫下你最近的狀況" maxlength="80">');
+$('symptomsOther').addEventListener('input',e=>{if(e.target.value.trim()){$('symptomsX').checked=true;$('symptoms6').checked=false}});$('symptomsX').addEventListener('click',e=>{if(e.target.checked)$('symptomsOther').focus()});$('symptoms6').addEventListener('click',e=>{if(e.target.checked)$('symptomsOther').value=''});
 const none=x=>/^(無|沒有|都沒有|沒|否|no|none)[。.]?$/i.test(x)?'':x;
 const MAX=8,RQ='',sl=(id,l,o,own)=>`<label class="f"><span>${l}${RQ}</span><select id="${id}"><option value="">請選擇</option>${o.map(x=>`<option>${x}</option>`).join('')}${own?`<option value="其他">其他，自己寫</option></select><input id="${id}X" class="own" aria-label="${l}，自己寫" placeholder="自己寫" maxlength="40" hidden>`:'</select>'}</label>`,sv=id=>$(id).value==='其他'?v(id+'X'):v(id);
 const cards=(ask,box,more,pre,keys,body,extra)=>{let cnt=1;const el=(k,i)=>$(k.endsWith('X')?pre+k.slice(0,-1)+i+'X':pre+k+i),val=i=>keys.some(k=>el(k,i).value);
@@ -141,7 +143,7 @@ const fill=(r,s)=>{for(const e of ctl())e.type==='checkbox'?e.checked=false:e.va
 const collect=()=>{const J=[],K=[],or=(a,s)=>a.filter(Boolean).join(s),pt=x=>x?x+'/10':'';
  for(let i=0;i<injN();i++){const x={p:v('part'+i),w:v('when'+i),o:v('op'+i),s:v('still'+i),n:v('n'+i)};if(x.p||x.w||x.o||x.s)J.push(x)}
  for(let i=0;i<acheN();i++){const p=v('apart'+i),f=sv('afeel'+i),n=v('an'+i),l=v('along'+i);if(p||f||n||l)K.push(or([or([p||'部位沒填',f,pt(n)],' '),l],'，'))}
- const pick=k=>got(k).filter(x=>x!==NONE),sy=pick('symptoms'),op=J.filter(x=>x.o==='有'&&x.w==='半年內').map(x=>'近期手術：'+(x.p||'部位沒填')),md=[...pick('medical'),none(v('medOther')),...op].filter(Boolean);
+ const pick=k=>got(k).filter(x=>x!==NONE),sy=pick('symptoms').map(x=>x==='其他'?none(v('symptomsOther')):x).filter(Boolean),op=J.filter(x=>x.o==='有'&&x.w==='半年內').map(x=>'近期手術：'+(x.p||'部位沒填')),md=[...pick('medical'),none(v('medOther')),...op].filter(Boolean);
  const pain=[...J.filter(x=>x.s==='會').map(x=>`${x.p||'部位沒填'} 還會痛${x.n?' '+pt(x.n):''}（舊傷）`),...K];
  const no=x=>v(x)&&(none(v(x))||'無');
  return{name:v('name'),sex:v('sex'),birth:v('birth'),job:v('job')==='其他'?v('jobOther')||'其他':v('job'),contact:v('contact'),emg:or([v('emgN'),v('emgR'),v('emgP')],'、'),
