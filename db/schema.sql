@@ -11,6 +11,7 @@ create table public.students (
   updated_at timestamptz not null default now(),
   cleared text                                         -- 醫師同意日期＋當時的答案；教練寫，學員只能看
 );
+alter table public.students add column avoid text;     -- 要避免的動作；教練寫，學員只能看
 create unique index students_email_key on public.students (lower(email)) where email is not null;
 
 create table public.coach_records (                    -- 只有教練看得到：狀態、醫師同意日期、教練筆記
