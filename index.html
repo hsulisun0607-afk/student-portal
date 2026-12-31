@@ -73,12 +73,12 @@ button{min-height:52px;padding:0 20px;border:1px solid var(--line);border-radius
 <section id="cons"><h2>個人資料同意</h2>
 <div class="note"><ul><li><b>誰在蒐集：</b>教練 Jacob Hsu</li><li><b>用途：</b>安排你的檢測、課表和訓練安全，不作其他用途</li><li><b>內容：</b>你在這份表填的資料，包含健康與傷病史</li><li><b>怎麼使用：</b>存在這個網站的雲端資料庫（Supabase，機房在日本東京），只有你和教練看得到，不提供給其他人</li><li><b>保存多久：</b>訓練期間，到結束訓練後 1 年</li><li><b>你的權利：</b>可以隨時要求查看、複製、更正、停止使用或刪除，直接跟教練說</li><li><b>不想提供：</b>可以不填，但教練可能無法安全地幫你安排訓練</li></ul></div>
 <label class="ck"><input type="checkbox" id="ok"><span>我已閱讀以上內容，同意教練蒐集和使用我的資料，包含健康與傷病<span class=nw>資料 <b class="rq">*</b></span></span></label>
-<label class="f"><span>同意人簽名（打字即<span class=nw>可） <b class="rq">*</b></span></span><input id="sign"></label>
+<label class="f"><span>同意人簽名（打字即可，後續會提供紙本同意書供親筆簽<span class=nw>名） <b class="rq">*</b></span></span><input id="sign"></label>
 <label class="f">家長或監護人姓名（未滿 18 歲必填）<input id="parent"></label></section>
 <p id="err" role="alert" hidden></p>
 <button class="go" id="go">送出</button><button type="button" id="cancel" hidden>取消修改</button></form>
 </div>
-<script src="supabase.js"></script><script src="shared.js?v=ed9ce05b"></script>
+<script src="supabase.js"></script><script src="shared.js?v=86a6c357"></script>
 <script>{
 const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
@@ -201,4 +201,4 @@ async function preview(){const w=n=>{const d=new Date();d.setDate(d.getDate()-7*
   if(me.profile.name&&me.profile.consent)show();else edit()}
  catch{msg('現在讀不到資料。請確認網路，再重新打開這一頁；如果一直這樣，請告訴教練。')}})();
 
-}</script><script>(()=>{const V='ed9ce05b';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='86a6c357';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
