@@ -5,28 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#11141d);--ink:light-dark(#12172a,#eef0f7);--mut:light-dark(#545b70,#a9b0c4);--line:light-dark(#d9dde8,#323849);--soft:light-dark(#f1f3f9,#1c2130);--blue:light-dark(#1d3fbb,#8fa8ff);--red:light-dark(#c01c28,#ff8a8a);--green:light-dark(#157a3c,#6fd697);--amber:light-dark(#8a5a00,#ffcf4d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0c0c0c;--ink:#f6f1ec;--mut:#b8aea5;--line:#3b352f;--soft:#1c1a18;--blue:#ff9d52;--red:#ff8a8a;--green:#6fd697;--amber:#ffd27a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 h1,h2,h3,p,dl,dd,ul{margin:0}ul{list-style:none;padding:0}
 .w{max-width:1120px;margin:auto;padding:0 18px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:500;cursor:pointer}
-button.go{background:#ffc917;border-color:#ffc917;color:#12172a;font-weight:700}
+button.go{background:#ff7a1a;border-color:#ff7a1a;color:#120b06;font-weight:700}
 button.txt{border:0;background:none;padding:0 8px;color:var(--blue)}
 button.bad{color:var(--red)}button:disabled{opacity:.5}
-:focus-visible{outline:3px solid #ffc917;outline-offset:2px}
+:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
 .mut{color:var(--mut)}.sm{font-size:14px}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-.login{display:grid;gap:16px;justify-items:center;padding:40px 18px;text-align:center;background:var(--soft);border-radius:12px}.login[hidden]{display:none}#out{background:none;color:#fff;border-color:#8fa8ff;margin-inline-start:8px}
-header{background:#1d3fbb;color:#fff;padding:24px 0}
+.login{display:grid;gap:16px;justify-items:center;padding:40px 18px;text-align:center;background:var(--soft);border-radius:12px}.login[hidden]{display:none}#out{background:none;color:#fff;border-color:#ff9d52;margin-inline-start:8px}
+header{background:#000;color:#fff;border-bottom:3px solid #ff7a1a;padding:24px 0}
 header .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 h1{font-size:32px;font-weight:900;line-height:1.1}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
-.stats dt{font-size:14px;color:#d5ddff}.stats dd{font-size:clamp(20px,5vw,32px);font-weight:900;line-height:1.2}
+.stats dt{font-size:14px;color:#b8aea5}.stats dd{font-size:clamp(20px,5vw,32px);font-weight:900;line-height:1.2}
 main.w{padding-block:24px 96px}
 .bar{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}.bar input{flex:1 1 160px}
 input,select,textarea{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
@@ -40,9 +39,9 @@ input,select,textarea{width:100%;min-height:44px;font-size:16px;padding:8px 12px
 .nm b{display:block;font-size:22px;font-weight:900;line-height:1.3;overflow-wrap:anywhere}
 .rem{text-align:end;white-space:nowrap;font-size:14px}.rem b{font-size:40px;font-weight:900;line-height:1}
 .pl{display:flex;flex-wrap:wrap;gap:4px;min-height:24px}.pl i{width:8px;height:24px;border-radius:3px;background:var(--blue)}.pl i.u{background:none;border:1px solid var(--line)}
-.pl i.now{outline:2px solid var(--ink);outline-offset:1px}.pl i.d{background:#ffc917}.pl i.d.u{background:none;border:2px solid #d9a400}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:10px;padding:4px;margin:18px 0 22px}.tabs button{border:0;background:none;padding:0 4px;font-weight:700}.tabs [aria-selected=true]{background:#1d3fbb;color:#fff}
-.strip{display:flex;gap:3px;margin:12px 0 22px}.strip button{flex-basis:0;min-height:56px;border:0;border-radius:6px;padding:6px 8px;background:var(--soft);text-align:start;font-size:14px;line-height:1.3;overflow:hidden}.strip .cur{background:#1d3fbb;color:#fff}
+.pl i.now{outline:2px solid var(--ink);outline-offset:1px}.pl i.d{background:#f6f1ec}.pl i.d.u{background:none;border:2px solid #f6f1ec}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:10px;padding:4px;margin:18px 0 22px}.tabs button{border:0;background:none;padding:0 4px;font-weight:700}.tabs [aria-selected=true]{background:#ff7a1a;color:#120b06}
+.strip{display:flex;gap:3px;margin:12px 0 22px}.strip button{flex-basis:0;min-height:56px;border:0;border-radius:6px;padding:6px 8px;background:var(--soft);text-align:start;font-size:14px;line-height:1.3;overflow:hidden}.strip .cur{background:#ff7a1a;color:#120b06}
 .ph{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}.ph.cur{border:2px solid var(--blue)}.ph h3{font-size:20px;font-weight:900}
 .day{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}.day .h{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .ex{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:0 8px;padding:7px 0}.ex .k{text-align:end;font-weight:700;white-space:nowrap}.ex .n{grid-column:2/-1}
@@ -50,7 +49,7 @@ input,select,textarea{width:100%;min-height:44px;font-size:16px;padding:8px 12px
 fieldset{border:0;border-top:2px solid var(--ink);padding:10px 0 0;margin:6px 0 0;display:grid;gap:14px}legend{font-weight:900;font-size:18px;padding-inline-end:10px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .act{display:flex;gap:8px;margin-top:auto}.act .go{flex:1}
 .empty{padding:40px 18px;text-align:center;background:var(--soft);border-radius:12px}.empty button{margin-top:16px}
-.warn{background:light-dark(#fde8e9,#43191d);border-radius:10px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.warn{background:#43191d;border-radius:10px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .sec{margin-top:32px;border-top:2px solid var(--ink);padding-top:14px}.sec .h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .row{display:flex;gap:4px 12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}.row>div{overflow-wrap:anywhere}
 .up{color:var(--green);font-weight:700}.dn{color:var(--red);font-weight:700}.un{color:var(--amber);font-weight:700}
@@ -60,18 +59,18 @@ fieldset{border:0;border-top:2px solid var(--ink);padding:10px 0 0;margin:6px 0 
 dialog{width:min(480px,calc(100vw - 24px));max-height:90dvh;overflow:auto;border:0;border-radius:14px;padding:20px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}
 form{display:grid;gap:14px}form h2{font-size:22px;font-weight:900}label{display:grid;gap:4px;font-weight:500}label.ck{display:flex;align-items:center;gap:10px}label.ck input{width:24px;min-height:24px}
 .btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:#12172a;color:#fff;border:1px solid #545b70;border-radius:10px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px)}#toast button{background:none;border:0;color:#ffc917;font-weight:700}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:#26221e;color:#fff;border:1px solid #4d453e;border-radius:10px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px)}#toast button{background:none;border:0;color:#ff7a1a;font-weight:700}
 a{color:var(--blue)}
 .lk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:500;color:inherit;background:var(--bg)}
 .ok2{background:var(--soft);border-radius:10px;padding:12px 14px;margin-bottom:12px;display:grid;gap:10px;justify-items:start;white-space:pre-wrap;overflow-wrap:anywhere}
 #sd{width:min(620px,calc(100vw - 16px));padding-bottom:0}#sf,#sq{display:grid;gap:32px}#stitle{font-size:26px}
 #sf section{display:grid;gap:18px;border-top:3px solid var(--ink);padding-top:12px}#sf section h2{font-size:22px}#sf label{font-weight:700}#sf input,#sf select,#sf textarea{font-weight:400}#sf small{display:block;font-weight:400;color:var(--mut);font-size:14px}
 #sf fieldset{border:0;padding:0;margin:0;gap:8px}#sf legend{font-weight:700;font-size:16px;padding:0;margin-bottom:8px}#sf .rq{color:var(--red)}#sf input[type=date]{height:44px}#sf .two{align-items:end}
-#sf .ck{display:flex;gap:12px;align-items:center;font-weight:400;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:46px;cursor:pointer}#sf .ck:has(:checked){background:var(--soft);border-color:var(--blue)}#sf .ck input{width:22px;height:22px;min-height:0;flex:none;accent-color:#1d3fbb;margin:0;padding:0}
+#sf .ck{display:flex;gap:12px;align-items:center;font-weight:400;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:46px;cursor:pointer}#sf .ck:has(:checked){background:var(--soft);border-color:var(--blue)}#sf .ck input{width:22px;height:22px;min-height:0;flex:none;accent-color:#ff7a1a;margin:0;padding:0}
 #sf .age{font-weight:700}#sf .age output{display:flex;align-items:center;min-height:44px;padding:0 12px;margin-top:4px;border-radius:8px;background:var(--soft);font-size:18px}
 #sf .cards{grid-template-columns:minmax(0,1fr);gap:14px}#sf .inj{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:14px}#sf .inj .h{display:flex;justify-content:space-between;align-items:center;font-weight:900}#sf .inj .h button{border:0;background:none;color:var(--red);padding:0 4px}
 #sf .sbar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;z-index:1}
-</style>
+h1,.stats dd{color:#ff7a1a}button.ok,button.go.ok{background:#2fb866;border-color:#2fb866;color:#04140a;font-weight:700}.ok2{background:#10291a!important;border:1px solid #2fb866}.ok2 b{color:#6fd697}button:hover{border-color:#ff7a1a}</style>
 <header><div class="w"><div class="top"><h1>學員管理系統</h1><span><span id="day"></span> <button id="out" hidden>登出</button></span></div>
 <dl class="stats"><div><dt>進行中學員</dt><dd id="s1">–</dd></div><div><dt>該做檢測</dt><dd id="s2">–</dd></div><div><dt>該排課表</dt><dd id="s3">–</dd></div></dl></div></header>
 <main class="w"><section id="login" class="login" hidden><p id="lmsg"></p><button class="go" id="gin">用 Google 帳號登入</button></section><p id="msg" class="empty">讀取資料中…</p>
@@ -193,7 +192,7 @@ function diff(a,b){const d=num(a.value-b.value);if(!d)return'<b class="keep">維
 const ed=(k,x)=>`<button class="txt" data-a="${k}" data-id="${E(x.id)}">編輯</button>`;
 function detail(s){return `<button class="txt" data-a="back" style="padding:0">← 全部學員</button><h2 style="font-size:32px;font-weight:900;overflow-wrap:anywhere">${E(s.name)}</h2>
  <div class="tabs" role="tablist">${[['info','基本資料'],['test','檢測評估'],['plan','週期課表']].map(t=>`<button role="tab" id="tab-${t[0]}" aria-selected="${tab===t[0]}" data-a="tab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>
- ${(h=>!h?'':okd(s)?`<div class="ok2"><p><b>醫師已同意運動</b>（${E(okd(s))} 確認）<br><span class="mut">同意前填的　${E(h[2])}</span></p><button data-a="clear" data-id="${E(s.id)}">取消同意</button></div>`:`<div class="warn" style="margin-bottom:12px"><b>${h[1]}</b><br>${E(h[2])}<div style="margin-top:10px"><button class="go" data-a="clear" data-id="${E(s.id)}">醫師已同意</button></div></div>`)(health(s,true))}${care(s)?`<p class="warn" style="margin-bottom:18px"><b>目前要注意</b><br>${E(care(s))}</p>`:''}${{info,test:tests,plan}[tab](s)}`}
+ ${(h=>!h?'':okd(s)?`<div class="ok2"><p><b>醫師已同意運動</b>（${E(okd(s))} 確認）<br><span class="mut">同意前填的　${E(h[2])}</span></p><button data-a="clear" data-id="${E(s.id)}">取消同意</button></div>`:`<div class="warn" style="margin-bottom:12px"><b>${h[1]}</b><br>${E(h[2])}<div style="margin-top:10px"><button class="go ok" data-a="clear" data-id="${E(s.id)}">醫師已同意</button></div></div>`)(health(s,true))}${care(s)?`<p class="warn" style="margin-bottom:18px"><b>目前要注意</b><br>${E(care(s))}</p>`:''}${{info,test:tests,plan}[tab](s)}`}
 const ageOf=b=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(b||'');if(!m)return null;const d=new Date();return d.getFullYear()-m[1]-((d.getMonth()+1)*100+d.getDate()<m[2]*100+ +m[3]?1:0)};
 const age=b=>{const a=ageOf(b);return a===null?b||'':a+' 歲（'+b+' 生）'};
 function info(s){const g=(t,a)=>{const b=a.filter(x=>x[1]);return `<section class="sec"><h2>${t}</h2>${b.length?`<dl class="info">${b.map(x=>`<div><dt>${x[0]}</dt><dd>${E(x[1])}</dd></div>`).join('')}</dl>`:'<p class="mut">還沒填。</p>'}</section>`};
@@ -219,7 +218,7 @@ function plan(s){const P=plans(s.id),c=cur(s.id),W=latest(s.id).filter(x=>x.ligh
  return `${W.length?`<section class="todo"><h2>排課前先看檢測結果</h2>${W.map(x=>`<div style="margin-top:8px">${scr(x)}</div>`).join('')}</section>`:''}
  ${P.length?`<div class="strip">${P.map(p=>`<button class="${p===c?'cur':''}" style="flex-grow:${E(p.weeks)}" data-a="jump" data-id="${E(p.id)}"><b>${E(p.name)}</b><br>${E(p.weeks)} 週</button>`).join('')}</div>`:`<div class="empty"><h2>還沒排階段</h2><p class="mut">先決定這個階段練什麼、練幾週，再放進每天的動作。</p><button class="go" data-a="phase" data-sid="${E(s.id)}">新增第一個階段</button></div>`}
  ${P.map(p=>`<article class="ph ${p===c?'cur':''}" id="p-${E(p.id)}"><div class="h" style="display:flex;justify-content:space-between;gap:8px"><h3>${E(p.name)}</h3><span class="sm ${p===c?'up':'mut'}">${p===c?`第 ${wk(p)} 週`:p.start>today()?'還沒開始':'已結束'}</span></div>
- <p class="mut sm">${E(p.start)} 到 ${E(end(p))}，共 ${E(p.weeks)} 週${p.perWeek?`，每週 ${E(p.perWeek)} 堂`:''}${p.rpe?`，目標 RPE ${E(p.rpe)}`:''}</p>${plates(p)}${del(p).length?`<p class="sm mut">黃色是減量週：第 ${E(del(p).join('、'))} 週</p>`:''}
+ <p class="mut sm">${E(p.start)} 到 ${E(end(p))}，共 ${E(p.weeks)} 週${p.perWeek?`，每週 ${E(p.perWeek)} 堂`:''}${p.rpe?`，目標 RPE ${E(p.rpe)}`:''}</p>${plates(p)}${del(p).length?`<p class="sm mut">白色是減量週：第 ${E(del(p).join('、'))} 週</p>`:''}
  ${p.focus?`<p style="margin-top:8px"><b>重點：</b>${E(p.focus)}</p>`:''}${p.note?`<p class="sm">${E(p.note)}</p>`:''}
  <details class="days"><summary>每日課表（${(p.days||[]).length} 天）</summary>${(p.days||[]).map((d,i)=>`<div class="day"><div class="h"><b>${E(d.name)}</b><button class="txt" data-a="day" data-id="${E(p.id)}" data-i="${i}">編輯</button></div>${(d.ex||[]).map((x,n)=>{const v=spec(x);return `<div class="ex"><span class="mut">${n+1}</span><span>${E(x.name)}</span><span class="k">${E(v[0])}</span>${v[1]||v[2]||x.note?`<span class="n mut sm">${E([v[1],v[2],x.note].filter(Boolean).join('，'))}</span>`:''}</div>`}).join('')}</div>`).join('')}
  <div class="btns" style="justify-content:flex-start;margin-top:12px"><button data-a="day" data-id="${E(p.id)}" data-i="${(p.days||[]).length}">新增一天</button>${(p.days||[]).length?`<button data-a="copy" data-id="${E(p.id)}">複製課表文字</button>`:''}</div></details>
@@ -280,7 +279,7 @@ $('sf').addEventListener('submit',async e=>{e.preventDefault();const f=F,bad=[..
  for(const x of $('coachOnly').querySelectorAll('[name]'))o[x.name]=x.value.trim();
  $('ssv').disabled=true;if(await run(()=>put('students',id,{...o,raw:INTAKE.raw(),at:o.at||Date.now()}))){dirtyS=false;close();say('已儲存')}else $('ssv').disabled=false});
 const act={refresh(){location.reload()},open:d=>{tab=d.t||'info';go(d.id)},tab:d=>{tab=d.t;render();$('tab-'+tab).focus()},jump:d=>$('p-'+d.id).scrollIntoView({block:'start'}),back:()=>go(null),clear(d,b){const x=S.students.find(r=>r.id===d.id);if(!x)return;if(okd(x))return act.csave(d,b);const lim=none(x.limit)?'':x.limit;
- $('dlg').innerHTML=`<div style="display:grid;gap:14px"><h2 style="font-size:22px">醫師已同意限制的運動</h2><label>還有要避免的動作嗎？<textarea id="cav" rows="3">${E(none(x.avoid)?lim:x.avoid)}</textarea></label><p class="mut sm">${lim?`學員原本填的限制：${E(lim)}。`:''}還不能做的留著，可以做的刪掉；都可以做就清空。</p><div class="btns"><button data-a="close">取消</button><button class="go" data-a="csave" data-id="${E(x.id)}">確認，醫師已同意</button></div></div>`;$('dlg').showModal();$('cav').focus()},
+ $('dlg').innerHTML=`<div style="display:grid;gap:14px"><h2 style="font-size:22px">醫師已同意限制的運動</h2><label>還有要避免的動作嗎？<textarea id="cav" rows="3">${E(none(x.avoid)?lim:x.avoid)}</textarea></label><p class="mut sm">${lim?`學員原本填的限制：${E(lim)}。`:''}還不能做的留著，可以做的刪掉；都可以做就清空。</p><div class="btns"><button data-a="close">取消</button><button class="go ok" data-a="csave" data-id="${E(x.id)}">確認，醫師已同意</button></div></div>`;$('dlg').showModal();$('cav').focus()},
  async csave(d,b){const x=S.students.find(r=>r.id===d.id);if(!x)return;b.disabled=true;const{id,...o}=x,was={cleared:o.cleared||'',avoid:o.avoid||''},on=!okd(x),n=on?{cleared:today()+' '+sig(x),avoid:$('cav').value.trim()}:{cleared:''};
  if(await run(()=>put('students',id,{...o,...n}))){close();say(on?'已記錄醫師同意，首頁不再提醒':'已取消，會再次提醒',()=>{const{id:_,...q}=S.students.find(r=>r.id===id);return put('students',id,{...q,...was})})}else b.disabled=false},close,hide:()=>$('toast').hidden=true,
  student:d=>intake(d.id),sclose:()=>leave()&&close(),async invite(){const t='嗨！開始訓練前，請先用 Google 帳號登入，填好基本資料：\n'+FORM+'\n之後的檢測結果和課表，也在同一個網址看，謝謝！';await clip(t,'已複製邀請訊息，可以貼到 LINE')},phase:d=>form('phase',d.id,d.sid),day:d=>dayForm(d.id,d.i),screen:d=>form('screen',d.id,d.sid),test:d=>form('test',d.id,d.sid),

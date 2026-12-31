@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#11141d);--ink:light-dark(#12172a,#eef0f7);--mut:light-dark(#545b70,#a9b0c4);--line:light-dark(#b9c0d2,#454d63);--soft:light-dark(#f1f3f9,#1c2130);--blue:light-dark(#1d3fbb,#8fa8ff);--red:light-dark(#b01420,#ff9a9a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0c0c0c;--ink:#f6f1ec;--mut:#b8aea5;--line:#4d453e;--soft:#1c1a18;--blue:#ff9d52;--red:#ff9a9a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 h1,h2,p,ul{margin:0}.w{max-width:640px;margin:auto;padding:0 18px}
-header{background:#1d3fbb;color:#fff;padding:28px 0 24px}h1{font-size:34px;font-weight:900;line-height:1.15}header p{margin-top:8px}
+header{background:#000;color:#fff;border-bottom:3px solid #ff7a1a;padding:28px 0 24px}h1{font-size:34px;font-weight:900;line-height:1.15}header p{margin-top:8px}
 form{display:grid;gap:40px;padding-block:28px 64px}
 section{display:grid;gap:20px;border-top:3px solid var(--ink);padding-top:14px}h2{font-size:24px;font-weight:900}
 label,legend{font-weight:700}label.f{display:grid;gap:6px}small{font-weight:400;color:var(--mut);font-size:15px;display:block}
@@ -21,21 +20,21 @@ input:not([type=checkbox],[type=radio]),select,textarea{width:100%;min-height:48
 .rq{color:var(--red)}.key{margin-bottom:-20px}input[type=date]{height:48px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{padding:0;margin-bottom:8px}
-.ck{display:flex;gap:12px;align-items:center;font-weight:400;border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:48px;cursor:pointer}.ck:has(:checked){background:var(--soft);border-color:var(--blue)}.ck input{width:22px;height:22px;flex:none;accent-color:#1d3fbb;margin:0}
-button{min-height:52px;padding:0 20px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700;cursor:pointer}button.go{background:#ffc917;border-color:#ffc917;color:#12172a;font-size:19px;font-weight:900;width:100%}
+.ck{display:flex;gap:12px;align-items:center;font-weight:400;border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:48px;cursor:pointer}.ck:has(:checked){background:var(--soft);border-color:var(--blue)}.ck input{width:22px;height:22px;flex:none;accent-color:#ff7a1a;margin:0}
+button{min-height:52px;padding:0 20px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700;cursor:pointer}button.go{background:#ff7a1a;border-color:#ff7a1a;color:#120b06;font-size:19px;font-weight:900;width:100%}
 .note{background:var(--soft);border-radius:10px;padding:14px 16px;font-size:16px}.note li{margin-bottom:4px}.note ul{padding-inline-start:20px}
-.warn{background:light-dark(#fde8e9,#43191d);border-radius:10px;padding:14px 16px}#err{color:var(--red);font-weight:700}[hidden]{display:none!important}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}#out{background:none;color:#fff;border-color:#8fa8ff;min-height:44px;flex:none}
+.warn{background:#43191d;border-radius:10px;padding:14px 16px}#err{color:var(--red);font-weight:700}[hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}#out{background:none;color:#fff;border-color:#ff9d52;min-height:44px;flex:none}
 .login{border:0;display:grid;gap:16px;margin-block:28px;padding:28px 18px;background:var(--soft);border-radius:12px}.login[hidden]{display:none}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:10px;padding:4px;margin:20px 0}.tabs button{border:0;background:none;padding:0 4px}.tabs [aria-selected=true]{background:#1d3fbb;color:#fff}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:10px;padding:4px;margin:20px 0}.tabs button{border:0;background:none;padding:0 4px}.tabs [aria-selected=true]{background:#ff7a1a;color:#120b06}
 #view{padding-bottom:64px;display:grid;gap:18px}dl{margin:0;display:grid;gap:12px}dt{font-size:15px;color:var(--mut)}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .card{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px}.card.now{border:2px solid var(--blue)}.card h2,.card h3{margin:0}h3{font-size:20px;font-weight:900}
-.val{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.val b{font-size:28px;font-weight:900}.val span{white-space:nowrap}.up{color:light-dark(#157a3c,#6fd697);font-weight:700}.dn{color:var(--red);font-weight:700}.mut{color:var(--mut)}
-.pl{display:flex;flex-wrap:wrap;gap:4px}.pl i{width:9px;height:24px;border-radius:3px;background:#1d3fbb}.pl i.u{background:none;border:1px solid var(--line)}.pl i.d{background:#ffc917}.pl i.d.u{background:none;border:2px solid #d9a400}.pl i.now{outline:2px solid var(--ink);outline-offset:1px}
+.val{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.val b{font-size:28px;font-weight:900}.val span{white-space:nowrap}.up{color:#6fd697;font-weight:700}.dn{color:var(--red);font-weight:700}.mut{color:var(--mut)}
+.pl{display:flex;flex-wrap:wrap;gap:4px}.pl i{width:9px;height:24px;border-radius:3px;background:#ff7a1a}.pl i.u{background:none;border:1px solid var(--line)}.pl i.d{background:#f6f1ec}.pl i.d.u{background:none;border:2px solid #f6f1ec}.pl i.now{outline:2px solid var(--ink);outline-offset:1px}
 .ex{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:0 8px;padding:8px 0;border-bottom:1px solid var(--line)}.ex b{white-space:nowrap}.ex small{grid-column:2/-1}svg{width:100%;height:48px;color:var(--blue)}details summary{min-height:40px;cursor:pointer;color:var(--blue);font-weight:700}
 #done{padding-block:28px 64px;display:grid;gap:18px}ol{margin:0;padding-inline-start:24px}
-:focus-visible{outline:3px solid #ffc917;outline-offset:2px}
-</style></head><body>
+:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
+h1,.stats dd{color:#ff7a1a}button.ok,button.go.ok{background:#2fb866;border-color:#2fb866;color:#04140a;font-weight:700}.ok2{background:#10291a!important;border:1px solid #2fb866}.ok2 b{color:#6fd697}button:hover{border-color:#ff7a1a}</style></head><body>
 <header><div class="w top"><h1 id="hi">學員專區</h1><button id="out" hidden>登出</button></div></header>
 <div class="w"><div id="pv" class="note" style="margin-top:20px" hidden><p><b>預覽模式</b>：和學員看到的一樣，這裡填的不會存。</p><p style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" data-pv="blank">空白表單</button><button type="button" data-pv="done">填完後的樣子</button><a href="coach.html" style="color:var(--blue);align-self:center">回後台</a></p></div><section id="login" class="login" hidden><p id="lmsg"></p><button class="go" id="gin">用 Google 帳號登入</button><a href="privacy.html" style="color:var(--blue)">隱私權政策</a></section><p id="msg" class="note" role="status" style="margin-block:28px">讀取中…</p><div class="tabs" id="tabs" role="tablist" hidden><button role="tab" data-t="info">基本資料</button><button role="tab" data-t="test">檢測</button><button role="tab" data-t="plan">課表</button></div><div id="view" hidden></div>
 <form id="fm" novalidate hidden><p class="key"><b class="rq">*</b> 代表必填，其他沒有就空著。</p>
@@ -136,7 +135,7 @@ test(){const s=T.filter(t=>t.kind==='screen'),G={};for(const t of T)if(t.kind!==
  return `<article class="card"><div class="val"><h3>${E(a[0].item)}</h3><span><b>${E(a[0].value)}</b> ${E(a[0].unit)}</span></div><p class="mut">${E(a[0].date)}　${d===null?'第一次測':d===0?'和上次一樣':`和 ${E(a[1].date)} 比 <span class="${a[0].better==='none'?'':(d>0)===(a[0].better!=='low')?'up':'dn'}">${d>0?'+':''}${d} ${E(a[0].unit)}</span>`}</p>${vs.length>1?`<svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><polyline points="${vs.map((y,i)=>4+i*292/(vs.length-1)+','+(40-(hi===lo?.5:(y-lo)/(hi-lo))*32)).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`:''}</article>`}).join('')+
  (s.length?`<h2>動作篩檢</h2>${s.map(c=>`<article class="card"><h3>${E(c.item)}：${{g:'綠燈，可以直接練',y:'黃燈，邊練邊調整',r:'紅燈，請先看醫師'}[c.light]||''}</h3><p class="mut">${E(c.date)}</p>${c.note?`<p>發現：${E(c.note)}</p>`:''}${c.fix?`<p>接下來：${E(c.fix)}</p>`:''}</article>`).join('')}`:'')},
 plan(){if(!P.length)return '<p class="note">教練還沒放上課表。</p>';const t=today();return [...P].sort((a,b)=>rank(a,t)-rank(b,t)||a.start.localeCompare(b.start)).map(p=>{const now=rank(p,t)===0,w=p.start>t?0:wk(p),d=String(p.deload||'').match(/\d+/g)?.map(Number)||[];
- return `<article class="card ${now?'now':''}"><h2>${E(p.name)}</h2><p class="mut">${E(p.start)} 到 ${E(end(p))}${now?`，現在第 ${w} 週，共 ${E(p.weeks)} 週`:p.start>t?'，還沒開始':'，已結束'}${p.rpe?`，用力程度 ${E(p.rpe)} 分`:''}</p><div class="pl" aria-hidden="true">${Array.from({length:Math.min(52,+p.weeks||0)},(_,i)=>`<i class="${i<w?'':'u'} ${now&&i+1===w?'now':''} ${d.includes(i+1)?'d':''}"></i>`).join('')}</div>${d.length?`<p class="mut">黃色是減量週，練輕一點讓身體恢復</p>`:''}${p.focus?`<p><b>重點：</b>${E(p.focus)}</p>`:''}
+ return `<article class="card ${now?'now':''}"><h2>${E(p.name)}</h2><p class="mut">${E(p.start)} 到 ${E(end(p))}${now?`，現在第 ${w} 週，共 ${E(p.weeks)} 週`:p.start>t?'，還沒開始':'，已結束'}${p.rpe?`，用力程度 ${E(p.rpe)} 分`:''}</p><div class="pl" aria-hidden="true">${Array.from({length:Math.min(52,+p.weeks||0)},(_,i)=>`<i class="${i<w?'':'u'} ${now&&i+1===w?'now':''} ${d.includes(i+1)?'d':''}"></i>`).join('')}</div>${d.length?`<p class="mut">白色是減量週，練輕一點讓身體恢復</p>`:''}${p.focus?`<p><b>重點：</b>${E(p.focus)}</p>`:''}
  ${(p.days||[]).map(y=>`<details ${now?'open':''}><summary>${E(y.name)}</summary>${(y.ex||[]).map((x,n)=>`<div class="ex"><span class="mut">${n+1}</span><span>${E(x.name)}</span><b>${E(x.sets&&x.reps?x.sets+' × '+x.reps:x.sets?x.sets+' 組':x.reps||'')}</b><small>${E([x.rpe&&'用力程度 '+x.rpe+' 分',x.rest&&'休息 '+x.rest,x.note].filter(Boolean).join('，'))}</small></div>`).join('')}</details>`).join('')}</article>`}).join('')+'<p class="mut">用力程度是 0 到 10 分，10 是用盡全力。</p>'}};
 const rank=(p,t)=>p.start<=t&&t<=end(p)?0:p.start>t?1:2;
 function show(){$('fm').hidden=true;$('view').hidden=false;$('tabs').hidden=false;for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===tab);$('view').innerHTML=V[tab]()}
