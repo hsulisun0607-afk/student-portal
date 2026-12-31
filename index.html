@@ -78,7 +78,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizin
 <p id="err" role="alert" hidden></p>
 <button class="go" id="go">送出</button><button type="button" id="cancel" hidden>取消修改</button></form>
 </div>
-<script src="supabase.js"></script><script src="shared.js?v=d232c325"></script>
+<script src="supabase.js"></script><script src="shared.js?v=1ee8fee9"></script>
 <script>{
 const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
@@ -103,7 +103,7 @@ const none=x=>/^(無|沒有|都沒有|沒|否|no|none)[。.]?$/i.test(x)?'':x;
 const MAX=8,RQ=' <b class="rq">*</b>',sl=(id,l,o,own)=>`<label class="f"><span>${l}${RQ}</span><select id="${id}"><option value="">請選擇</option>${o.map(x=>`<option>${x}</option>`).join('')}${own?`<option value="其他">其他，自己寫</option></select><input id="${id}X" class="own" aria-label="${l}，自己寫" placeholder="自己寫" maxlength="40" hidden>`:'</select>'}</label>`,sv=id=>$(id).value==='其他'?v(id+'X'):v(id);
 const cards=(ask,box,more,pre,keys,body,extra)=>{let cnt=1;const el=(k,i)=>$(k.endsWith('X')?pre+k.slice(0,-1)+i+'X':pre+k+i),val=i=>keys.some(k=>el(k,i).value);
  $(box).innerHTML=Array.from({length:MAX},(_,i)=>`<div class="inj" id="${pre}card${i}" hidden><div class="h"><span>部位 ${i+1}</span><button type="button" data-rm="${i}">移除</button></div>${body(i)}</div>`).join('');
- const draw=()=>{const on=$(ask).value==='有';for(let i=0;i<MAX;i++)if(val(i))cnt=Math.max(cnt,i+1);$(box).hidden=!on;$(more).hidden=!on||cnt>=MAX;for(let i=0;i<MAX;i++){$(pre+'card'+i).hidden=i>=cnt;extra?.(i)}$(box).querySelectorAll('.own').forEach(e=>e.hidden=$(e.id.slice(0,-1)).value!=='其他')};
+ const draw=()=>{const on=$(ask).value==='有';if(!on)cnt=1;for(let i=0;i<MAX;i++)if(val(i))cnt=Math.max(cnt,i+1);$(box).hidden=!on;$(more).hidden=!on||cnt>=MAX;for(let i=0;i<MAX;i++){$(pre+'card'+i).hidden=i>=cnt;extra?.(i)}$(box).querySelectorAll('.own').forEach(e=>e.hidden=$(e.id.slice(0,-1)).value!=='其他')};
  $(box).addEventListener('change',e=>{if(e.target.value==='其他')$(e.target.id+'X')?.focus()});
  document.addEventListener('change',draw);$(more).addEventListener('click',()=>{cnt++;draw();$(pre+'part'+(cnt-1)).focus()});
  $(box).addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;for(let i=+b.dataset.rm;i<MAX;i++)for(const k of keys)el(k,i).value=i+1<MAX?el(k,i+1).value:'';if(cnt>1)cnt--;else $(ask).value='沒有';draw()});
@@ -135,14 +135,21 @@ let me=null,T=[],P=[],tab='info',warn='',dirty=false;
 $('fm').addEventListener('input',()=>dirty=true);addEventListener('beforeunload',e=>{if(dirty&&!PV)e.preventDefault()});
 const msg=t=>{$('msg').textContent=t;$('msg').hidden=!t};
 const PV=new URLSearchParams(location.search).has('preview');
-async function save(p,need){if(me.profile.consent)p.consent=me.profile.consent; // 簽過的同意不能由學員改，資料庫也會擋
- if(PV){me.profile=p;warn=need;dirty=false;tab='info';show();msg('預覽：學員送出後會看到這個畫面。這次填的沒有存起來。');scrollTo(0,0);return}$('go').disabled=true;try{await must(sb.rpc('save_my_profile',{p}));me.profile=p;warn=need;dirty=false;tab='info';show();msg('已送出，教練看得到了。之後可以隨時回來修改。');scrollTo(0,0)}
- catch{$('err').textContent='沒有送出成功，請確認網路後再按一次。你填的內容還在。';$('err').hidden=false}$('go').disabled=false}
+let PSAVE=null,PLOAD=null; // 預覽連到示範學員時才有：存回那一筆、讀那一筆
+const readMe=async()=>PLOAD?(await PLOAD())[0]:must(sb.from('students').select('*').single());
+async function save(p,need){const fail=t=>{$('err').textContent=t;$('err').hidden=false;$('go').disabled=false};
+ if(PV&&!PSAVE?.on()){me.profile=p;warn=need;dirty=false;tab='info';show();msg('預覽：學員送出後會看到這個畫面。這次填的沒有存起來。');scrollTo(0,0);return}
+ $('go').disabled=true;try{const cur=(await readMe()).profile||{};
+  // 教練剛按了「請學員重新簽」，而這一頁還是舊的：請他補簽，不能沿用舊簽名
+  if(me.profile.consent&&!cur.consent&&$('cons').hidden){me.profile.consent='';$('cons').hidden=false;$('signed').hidden=true;$('cons').scrollIntoView();return fail('教練請你重新簽署同意書，請在上面勾選、簽名後再送出。')}
+  if(cur.consent)p.consent=cur.consent; // 簽過的同意不能由學員改，資料庫也會擋
+  await(PV?PSAVE.save(p):must(sb.rpc('save_my_profile',{p})));me.profile=p;warn=need;dirty=false;tab='info';show();msg('已送出，教練看得到了。之後可以隨時回來修改。');scrollTo(0,0)}
+ catch{return fail('沒有送出成功，請確認網路後再按一次。你填的內容還在。')}$('go').disabled=false}
 function edit(){const r=me.profile.raw||{};for(const e of $('fm').querySelectorAll('input,select,textarea')){if(!e.id||!(e.id in r))continue;if(e.type==='checkbox')e.checked=r[e.id]===true;else e.value=e.id==='job'?jobNow(String(r.job)):String(r[e.id])}
  medFix();ynFix();for(const e of document.querySelectorAll('.own'))if(e.value)e.hidden=false;$('jobOther').hidden=$('job').value!=='其他';document.dispatchEvent(new Event('change'));showAge();
  $('ok').checked=false;$('sign').value='';const cs=me.profile.consent;$('cons').hidden=!!cs;$('signed').hidden=!cs;$('signed').textContent=cs?`個人資料同意書已在 ${zh(String(cs).slice(0,10))} 簽署。需要變更的話，請跟教練說。`:'';$('view').hidden=true;$('tabs').hidden=true;msg('');$('fm').hidden=false;$('cancel').hidden=!(me.profile.name&&me.profile.consent);dirty=false;scrollTo(0,0)}
 // 先抓最新的資料再修改，教練剛改的才不會被舊畫面蓋掉
-async function reEdit(){if(!PV)try{const s=await must(sb.from('students').select('*').single());me.profile=s.profile||{};me.avoid=s.avoid}catch{msg('現在讀不到資料，請確認網路後再試一次。');return}edit()}
+async function reEdit(){if(!PV||PLOAD)try{const s=await readMe();me.profile=s.profile||{};me.avoid=s.avoid}catch{msg('現在讀不到資料，請確認網路後再試一次。');return}edit()}
 const num=n=>+(+n).toFixed(2),D=s=>new Date(s+'T00:00'),today=()=>iso(new Date()),end=p=>{const d=D(p.start);d.setDate(d.getDate()+7*p.weeks-1);return iso(d)},wk=p=>Math.floor((D(today())-D(p.start))/6048e5+1e-6)+1;
 // 基本資料頁：個人資料、我的目標、訓練安排、健康與傷病（順序 Jacob 2026-12-31 指定）
 const rw=(k,h)=>h?`<div class="rw"><span class="mut">${k}</span><div>${h}</div></div>`:'',ln=a=>a.map(x=>`<span class="ln">${E(x)}</span>`).join(''),cd=(t,h)=>h?`<section class="cd"><h2>${t}</h2>${h}</section>`:'';
@@ -176,12 +183,13 @@ async function preview(){const w=n=>{const d=new Date();d.setDate(d.getDate()-7*
  const load=async()=>{const[s,t,p]=await Promise.all([must(sb.from('students').select('*').eq('id',ID).single()),must(sb.from('tests').select('data').eq('student_id',ID)),must(sb.from('plans').select('data').eq('student_id',ID))]);return[s,t,p]};
  const sample=()=>{const demo={"emg": "王小明、配偶、0900000000", "exp": "不到 1 年", "job": "久坐", "raw": {"n0": "2", "an0": "3", "exp": "不到 1 年", "job": "久坐", "op0": "有", "sex": "女", "ache": "有", "emgN": "王小明", "emgP": "0900000000", "emgR": "配偶", "freq": "2", "hurt": "有", "name": "示範學員", "solo": "每週 1 次", "birth": "1992-03-15", "part0": "右膝前十字韌帶", "sleep": "7", "when0": "2 年以上", "afeel0": "緊繃", "along0": "1 週到 3 個月", "apart0": "下背", "goals0": true, "goals2": true, "still0": "會", "vision": "爬玉山不會喘", "contact": "demo_line", "goalDate": "2027-06-30", "medical9": true, "symptoms6": true, "medsQ": "否", "limitQ": "否"}, "sex": "女", "freq": "2", "goal": "體態雕塑／減脂、變得更有力", "meds": "無", "name": "示範學員", "solo": "每週 1 次", "birth": "1992-03-15", "limit": "無", "sleep": "7", "injury": "右膝前十字韌帶，2 年以上，有開刀，還會痛 2/10", "vision": "爬玉山不會喘", "caution": "右膝前十字韌帶 還會痛 2/10（舊傷）\n下背 緊繃 3/10，1 週到 3 個月", "consent": "2026-12-31 示範", "contact": "demo_line", "medical": "無", "goalDate": "2027-06-30", "symptoms": "無"};T=[{item:'反向跳躍（CMJ）高度',unit:'cm',better:'high',value:33.5,date:w(1)},{item:'反向跳躍（CMJ）高度',unit:'cm',better:'high',value:30,date:w(9)},{kind:'screen',item:'FMS',light:'y',date:w(9),note:'左髖內轉受限',fix:'暖身加入髖關節活動度'}];
  P=[{name:'適應期',start:w(1),weeks:6,rpe:'5–6',deload:'6',focus:'先把動作做穩',days:[{name:'第一天',ex:[{name:'高腳杯深蹲',sets:'3',reps:'10',rpe:'6',rest:'90 秒',note:'膝蓋對齊腳尖'},{name:'啞鈴划船',sets:'3',reps:'10',rpe:'6',rest:'90 秒'}]}]}];me={profile:structuredClone(demo),avoid:'（範例）不能跳箱'}};
- const fresh=async()=>{const x=await load(),k=JSON.stringify(x);if(k!==last){last=k;if(view==='done'&&$('fm').hidden){fillData(...x);warn='';show()}}};
+ const open1=()=>me.profile.name&&me.profile.consent?show():edit(); // 跟真的學員一樣：沒簽同意書就先看到表單
+ const fresh=async()=>{const x=await load(),k=JSON.stringify(x);if(k!==last){last=k;if(view==='done'&&$('fm').hidden){fillData(...x);warn='';open1()}}};
  const blank=()=>{view='blank';me={profile:{}};for(const e of $('fm').querySelectorAll('input,select,textarea'))e.type==='checkbox'?e.checked=false:e.value='';warn='';edit()};
- const done=async()=>{view='done';warn='';tab='info';if(live){const x=await load();last=JSON.stringify(x);fillData(...x)}else sample();show();msg('')};
- if(/^[0-9a-f-]{36}$/.test(ID||''))try{const{data:{session}}=await sb.auth.getSession();if(session&&await must(sb.rpc('is_coach'))){await load();live=true}}catch{}
+ const done=async()=>{view='done';warn='';tab='info';if(live){const x=await load();last=JSON.stringify(x);fillData(...x);open1()}else{sample();show()}msg('')};
+ if(/^[0-9a-f-]{36}$/.test(ID||''))try{const{data:{session}}=await sb.auth.getSession();if(session&&await must(sb.rpc('is_coach'))){const r=(await load())[0];if(!r.user_id){live=true;PLOAD=load;PSAVE={on:()=>view==='done',save:async p=>{await must(sb.from('students').update({profile:p,updated_at:new Date().toISOString()}).eq('id',ID));last=''}}}}}catch{}
  $('pv').hidden=false;$('pv').addEventListener('click',e=>{const k=e.target.dataset.pv;if(k)k==='blank'?blank():done()});
- if(live){const n=cleanProfile((await load())[0].profile).name;$('pv').querySelector('p').innerHTML=`<b>預覽模式</b>：${E(n||'示範學員')}的資料，會跟後台同步。在這裡改的不會存。`;await done();const tick=()=>{if(!document.hidden)fresh().catch(()=>{})};document.addEventListener('visibilitychange',tick);setInterval(tick,8000)}else blank()}
+ if(live){const n=cleanProfile((await load())[0].profile).name;$('pv').querySelector('p').innerHTML=`<b>預覽模式</b>：${E(n||'示範學員')}的資料，跟後台雙向同步。按「修改基本資料」送出會真的存起來；「空白表單」不會存。`;await done();const tick=()=>{if(!document.hidden)fresh().catch(()=>{})};document.addEventListener('visibilitychange',tick);setInterval(tick,8000)}else blank()}
 (async()=>{if(PV)return preview();const{data:{session}}=await sb.auth.getSession();
  if(!session){msg('');$('login').hidden=false;const bad=new URLSearchParams(location.search).get('error');
   $('lmsg').textContent=bad?'登入沒有成功，請再試一次。':'登入後可以填寫基本資料、看自己的檢測結果和課表。只有你和教練看得到你的資料。';
@@ -193,4 +201,4 @@ async function preview(){const w=n=>{const d=new Date();d.setDate(d.getDate()-7*
   if(me.profile.name&&me.profile.consent)show();else edit()}
  catch{msg('現在讀不到資料。請確認網路，再重新打開這一頁；如果一直這樣，請告訴教練。')}})();
 
-}</script><script>(()=>{const V='d232c325';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='1ee8fee9';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
