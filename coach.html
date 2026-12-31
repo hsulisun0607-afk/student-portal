@@ -92,12 +92,12 @@ a{color:var(--blue)}
 <label class="f"><span>有時間自主訓練嗎？</span><select id="solo"><option value="">請選擇</option><option>沒有</option><option>每週 1 次</option><option>每週 2 次</option><option>每週 3 次以上</option></select></label>
 </section>
 <section><h2>健康與傷病</h2><p>請照實填。這些不會讓你不能運動，而是讓教練知道怎麼練才安全。</p>
+<label class="f">平均每天睡幾小時<input id="sleep" type="number" step="0.5" min="0" max="24" inputmode="decimal"></label>
 <fieldset data-k="symptoms"><legend>最近有沒有這些狀況？<small>休息或活動時都算</small></legend></fieldset>
 <fieldset data-k="medical"><legend>醫師有沒有說過你有這些疾病？</legend></fieldset>
 <label class="f"><span>其他疾病</span><input id="medOther" placeholder="沒有則填無"></label>
 <label class="f"><span>目前固定吃的藥</span><input id="meds" placeholder="沒有則填無"></label>
 <label class="f"><span>醫師有沒有要你限制運動？</span><small>有的話，請寫限制什麼</small><input id="limit" placeholder="沒有則填無"></label>
-<label class="f">平均每天睡幾小時<input id="sleep" type="number" step="0.5" min="0" max="24" inputmode="decimal"></label>
 <label class="f"><span>有受過傷或開過刀嗎？</span><select id="hurt"><option value="">請選擇</option><option>沒有</option><option>有</option></select></label>
 <div id="injs" class="cards" hidden></div>
 <button type="button" id="more" hidden>＋ 再加一個部位</button>
@@ -199,7 +199,7 @@ function info(s){const g=(t,a)=>{const b=a.filter(x=>x[1]);return `<section clas
  g('學員資料',[['名字',s.unnamed?'':s.name],['生理性別',s.sex],['年齡',age(s.birth)],['工作和平常活動',s.job],['LINE ID',s.contact],['緊急聯絡人',s.emg]])+
  g('目標',[['現在最想達成什麼',s.goal],['希望什麼時候達成',s.goalDate],['期待看到什麼樣的自己',s.vision]])+
  g('運動經驗與時間',[['訓練經驗',s.exp],['每週可以上課幾次',s.freq&&s.freq+' 次'],['有時間自主訓練嗎',s.solo]])+
- g('健康與傷病',[['最近的狀況',s.symptoms],['疾病',s.medical],['目前固定吃的藥',s.meds],['醫師的運動限制',s.limit],['平均每天睡眠',s.sleep&&s.sleep+' 小時'],['受傷與開刀',s.injury],['目前疼痛或不適',s.caution]])+
+ g('健康與傷病',[['平均每天睡眠',s.sleep&&s.sleep+' 小時'],['最近的狀況',s.symptoms],['疾病',s.medical],['目前固定吃的藥',s.meds],['醫師的運動限制',s.limit],['受傷與開刀',s.injury],['目前疼痛或不適',s.caution]])+
  (s.say?g('想讓教練知道的事',[['想說的話',s.say]]):'')+
  g('教練填的',[['狀態',s.status],['開始日期',s.start],['場地與器材',s.gear],['要避免的動作',s.avoid],['醫師同意日期',s.cleared],['個人資料同意',s.consent],['Email',s.email&&s.email+(s.joined?'（已登入過）':'（還沒登入）')],['教練備註（學員看不到）',s.note]])+
  (/^https:\/\//.test(s.link||'')?`<p><a href="${E(s.link)}">打開連結</a></p>`:'')}

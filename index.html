@@ -56,12 +56,12 @@ button{min-height:52px;padding:0 20px;border:1px solid var(--line);border-radius
 <label class="f"><span>有時間自主訓練嗎？ <b class="rq">*</b></span><select id="solo"><option value="">請選擇</option><option>沒有</option><option>每週 1 次</option><option>每週 2 次</option><option>每週 3 次以上</option></select></label>
 </section>
 <section><h2>健康與傷病</h2><p>請照實填。這些不會讓你不能運動，而是讓教練知道怎麼練才安全。</p>
+<label class="f">平均每天睡幾小時<input id="sleep" type="number" step="0.5" min="0" max="24" inputmode="decimal"></label>
 <fieldset data-k="symptoms"><legend>最近有沒有這些狀況？ <b class="rq">*</b><small>休息或活動時都算</small></legend></fieldset>
 <fieldset data-k="medical"><legend>醫師有沒有說過你有這些疾病？ <b class="rq">*</b></legend></fieldset>
 <label class="f"><span>其他疾病 <b class="rq">*</b></span><input id="medOther" placeholder="沒有則填無"></label>
 <label class="f"><span>目前固定吃的藥 <b class="rq">*</b></span><input id="meds" placeholder="沒有則填無"></label>
 <label class="f"><span>醫師有沒有要你限制運動？ <b class="rq">*</b></span><small>有的話，請寫限制什麼</small><input id="limit" placeholder="沒有則填無"></label>
-<label class="f">平均每天睡幾小時<input id="sleep" type="number" step="0.5" min="0" max="24" inputmode="decimal"></label>
 <label class="f"><span>有受過傷或開過刀嗎？ <b class="rq">*</b></span><select id="hurt"><option value="">請選擇</option><option>沒有</option><option>有</option></select></label>
 <div id="injs" class="cards" hidden></div>
 <button type="button" id="more" hidden>＋ 再加一個部位</button>
@@ -129,7 +129,7 @@ function edit(){const r=me.profile.raw||{};for(const e of $('fm').querySelectorA
  $('ok').checked=false;$('sign').value='';$('view').hidden=true;$('tabs').hidden=true;msg('');$('fm').hidden=false;$('cancel').hidden=!me.profile.name;dirty=false;scrollTo(0,0)}
 const row=(l,x)=>x?`<div><dt>${l}</dt><dd>${E(x)}</dd></div>`:'';
 const num=n=>+(+n).toFixed(2),D=s=>new Date(s+'T00:00'),today=()=>iso(new Date()),end=p=>{const d=D(p.start);d.setDate(d.getDate()+7*p.weeks-1);return iso(d)},wk=p=>Math.floor((D(today())-D(p.start))/6048e5+1e-6)+1;
-const V={info(){const p=me.profile,c=cleanProfile(p);return `${warn?`<p class="warn">${E(warn)}</p>`:''}<button class="go" data-edit>修改基本資料</button><dl>${row('名字',c.name)}${row('生理性別',c.sex)}${row('出生年月日',c.birth)}${row('工作和平常活動',c.job)}${row('LINE ID',c.contact)}${row('緊急聯絡人',c.emg)}${row('最想達成',c.goal)}${row('希望達成日期',c.goalDate)}${row('期待看到的自己',c.vision)}${row('訓練經驗',c.exp)}${row('每週上課',c.freq&&c.freq+' 次')}${row('自主訓練',c.solo)}${row('近期狀況',c.symptoms)}${row('疾病',c.medical)}${row('用藥',c.meds)}${row('醫師的運動限制',c.limit)}${row('每天睡眠',c.sleep&&c.sleep+' 小時')}${row('受傷與開刀',c.injury)}${row('目前疼痛或不適',c.caution)}${row('想跟教練說',c.say)}</dl>`},
+const V={info(){const p=me.profile,c=cleanProfile(p);return `${warn?`<p class="warn">${E(warn)}</p>`:''}<button class="go" data-edit>修改基本資料</button><dl>${row('名字',c.name)}${row('生理性別',c.sex)}${row('出生年月日',c.birth)}${row('工作和平常活動',c.job)}${row('LINE ID',c.contact)}${row('緊急聯絡人',c.emg)}${row('最想達成',c.goal)}${row('希望達成日期',c.goalDate)}${row('期待看到的自己',c.vision)}${row('訓練經驗',c.exp)}${row('每週上課',c.freq&&c.freq+' 次')}${row('自主訓練',c.solo)}${row('每天睡眠',c.sleep&&c.sleep+' 小時')}${row('近期狀況',c.symptoms)}${row('疾病',c.medical)}${row('用藥',c.meds)}${row('醫師的運動限制',c.limit)}${row('受傷與開刀',c.injury)}${row('目前疼痛或不適',c.caution)}${row('想跟教練說',c.say)}</dl>`},
 test(){const s=T.filter(t=>t.kind==='screen'),G={};for(const t of T)if(t.kind!=='screen')(G[t.item+'|'+t.unit]??=[]).push(t);if(!T.length)return '<p class="note">還沒有檢測紀錄。做完檢測後，結果會出現在這裡。</p>';
  return Object.values(G).map(a=>{const d=a[1]?num(a[0].value-a[1].value):null,vs=[...a].reverse().map(x=>+x.value),lo=Math.min(...vs),hi=Math.max(...vs);
  return `<article class="card"><div class="val"><h3>${E(a[0].item)}</h3><span><b>${E(a[0].value)}</b> ${E(a[0].unit)}</span></div><p class="mut">${E(a[0].date)}　${d===null?'第一次測':d===0?'和上次一樣':`和 ${E(a[1].date)} 比 <span class="${a[0].better==='none'?'':(d>0)===(a[0].better!=='low')?'up':'dn'}">${d>0?'+':''}${d} ${E(a[0].unit)}</span>`}</p>${vs.length>1?`<svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><polyline points="${vs.map((y,i)=>4+i*292/(vs.length-1)+','+(40-(hi===lo?.5:(y-lo)/(hi-lo))*32)).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`:''}</article>`}).join('')+
