@@ -15,3 +15,6 @@ const FIELD=i=>/^goal(s\d+|sX|Other)$/.test(i)?'goal':/^symptoms(\d+|X|Other)$/.
 // 疼痛分數只在顯示時換成白話：0–3 輕微、4–6 中等、7–10 嚴重（資料裡仍存 2/10）
 const painWord=n=>`${+n===0?'不太會':+n<4?'輕微':+n<7?'中等':'嚴重'}（${+n} 分）`;
 const painText=t=>String(t??'').replace(/，還會痛 (\d|10)\/10/g,(m,n)=>'，疼痛'+painWord(n)).replace(/ 還會痛(?: (\d|10)\/10)?（舊傷）/g,(m,n)=>(n?'，'+painWord(n):'，會痛')+'，舊傷').replace(/\s*\b(\d|10)\/10\b/g,(m,n)=>'，'+painWord(n));
+// iPhone 的空白日期格什麼都不顯示：標記起來，由樣式補上提示字
+const markDates=()=>document.querySelectorAll('input[type=date]').forEach(e=>e.toggleAttribute('data-empty',!e.value));
+for(const t of['input','change'])document.addEventListener(t,markDates);addEventListener('load',markDates);
