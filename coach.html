@@ -63,6 +63,7 @@ form{display:grid;gap:14px}form h2{font-size:22px;font-weight:900}label{display:
 a{color:var(--blue)}
 .lk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:500;color:inherit;background:var(--bg)}
 .ok2{background:var(--soft);border-radius:10px;padding:12px 14px;margin-bottom:12px;display:grid;gap:10px;justify-items:start;white-space:pre-wrap;overflow-wrap:anywhere}
+dd .pts{list-style:disc;padding-inline-start:1.15em;display:grid;gap:3px;white-space:normal}.pts li::marker{color:#ff9d52}.info .wide{grid-column:1/-1}
 .notes{background:#43191d;border-radius:12px;padding:14px 16px;margin-bottom:18px;display:grid;gap:12px;justify-items:start}.notes.fine{background:var(--soft)}.notes h2{font-size:20px;font-weight:900}.notes dl{display:grid;gap:8px;width:100%}.notes dl:empty{display:none}.notes dl>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}.notes dt{color:var(--mut)}.notes dd{white-space:pre-wrap;overflow-wrap:anywhere}.agreed b{color:var(--green)}
 #sd{width:min(620px,calc(100vw - 16px));padding-bottom:0}#sf,#sq{display:grid;gap:32px}#stitle{font-size:26px}
 #sf section{display:grid;gap:18px;border-top:3px solid var(--ink);padding-top:12px}#sf section h2{font-size:22px}#sf label{font-weight:700}#sf input,#sf select,#sf textarea{font-weight:400}#sf small{display:block;font-weight:400;color:var(--mut);font-size:14px}
@@ -108,7 +109,7 @@ a{color:var(--blue)}
 <button type="button" id="moreA" hidden>＋ 再加一個部位</button></section>
 <section><h2>還有什麼想讓教練知道？</h2><label class="f">想說的話<textarea id="note" rows="2"></textarea></label></section>
 </div><section id="coachOnly"></section><div class="btns sbar"><button type="button" class="bad" id="sdel" data-a="del" style="margin-inline-end:auto">刪除</button><button type="button" data-a="sclose">取消</button><button class="go" id="ssv">儲存</button></div></form></dialog><div id="toast" role="status" hidden></div>
-<script src="supabase.js"></script><script src="shared.js?v=1bed056e"></script><script src="coach.js?v=1bed056e"></script>
+<script src="supabase.js"></script><script src="shared.js?v=62f623e8"></script><script src="coach.js?v=62f623e8"></script>
 <script>const INTAKE=(()=>{const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
 symptoms:['胸口、脖子、下巴或手臂會痛或悶','休息、躺著或輕鬆活動就會喘，或特別累','頭暈或昏倒過','腳踝水腫','心跳很快或不規則','走路時小腿痛，休息就好',NONE],
@@ -153,7 +154,9 @@ const collect=()=>{const J=[],K=[],or=(a,s)=>a.filter(Boolean).join(s),pt=x=>x?x
  injury:J.length?J.map((x,i)=>(J.length>1?i+1+'. ':'')+or([x.p||'部位沒填',x.w,x.o&&(x.o==='有'?'有開刀':'沒開刀'),x.s&&(x.s==='會'?'還會痛'+(x.n?' '+pt(x.n):''):'現在不痛')],'，')).join('\n'):v('hurt')==='有'?'有，細節還沒填':v('hurt')&&'無',
  caution:pain.join('\n')||(v('ache')==='有'?'有，細節還沒填':v('ache')&&'無'),say:v('note')}};
 const raw=()=>Object.fromEntries(ctl().map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]).filter(x=>x[1]));
-return{fill,collect,raw};
+// 把「、」連起來的答案拆成一項一項；選項本身有「、」的先整段取出
+const split=(k,t)=>{t=String(t||'');const o=[];for(const x of OPT[k]||[])if(x!==NONE&&t.includes(x)){o.push(x);t=t.replace(x,'\n')}return[...o,...t.split(/[、；\n]+/).map(x=>x.trim()).filter(Boolean)]};
+return{fill,collect,raw,split};
 })();</script>
 <script>{
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -193,20 +196,23 @@ function card(s){const c=cur(s.id),t=by('tests',s.id).sort(desc)[0];
 function spark(a){if(a.length<2)return'';const v=a.map(x=>+x.value),lo=Math.min(...v),hi=Math.max(...v),P=v.map((y,i)=>[4+i*292/(v.length-1),40-(hi===lo?.5:(y-lo)/(hi-lo))*32]);return `<svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><polyline points="${P.map(p=>p.join()).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`}
 function diff(a,b){const d=num(a.value-b.value);if(!d)return'<b class="keep">維持</b>';return `<span class="${a.better==='none'?'':(d>0)===(a.better!=='low')?'up':'dn'}">${d>0?'+':''}${d} ${E(a.unit)}</span>`}
 const ed=(k,x)=>`<button class="txt" data-a="${k}" data-id="${E(x.id)}">編輯</button>`;
-function notes(s){const f=x=>none(x)?'':x,h=health(s,true),day=okd(s),H=[['醫師限制',f(s.limit)],['近期症狀',f(s.symptoms)],['疾病',f(s.medical)]].filter(x=>x[1]),R=[['疼痛或不適',f(s.caution)],['避免的動作',f(s.avoid)]].filter(x=>x[1]);if(!h&&!R.length)return'';
- const li=(x,b)=>`<div><dt>${x[0]}</dt><dd>${b?`<b>${E(x[1])}</b>`:E(x[1])}</dd></div>`,btn=(t,c)=>`<button class="${c}" data-a="clear" data-id="${E(s.id)}">${t}</button>`;
- return `<section class="notes ${h&&!day||R.length?'':'fine'}"><h2>注意事項</h2><dl>${h&&!day?H.map(x=>li(x,1)).join(''):''}${R.map(x=>li(x)).join('')}</dl>${!h?'':day?`<p class="agreed"><b>${zhDay(day)}醫師已同意</b><br><span class="mut sm">${E(H.map(x=>x.join('：').replace('醫師限制：','原本限制：').replace('近期症狀：','原本症狀：')).join('；'))}</span></p>${btn('取消同意','')}`:btn('醫師已同意','go ok')}</section>`}
+const lines=t=>String(t||'').split('\n').map(x=>x.replace(/^\d+\. /,'')).filter(Boolean),pts=(a,b)=>`<ul class="pts">${a.map(x=>`<li>${b?`<b>${E(x)}</b>`:E(x)}</li>`).join('')}</ul>`;
+function notes(s){const f=x=>none(x)?'':x,h=health(s,true),day=okd(s),H=[['醫師限制',f(s.limit)],['近期症狀',f(s.symptoms),'symptoms'],['疾病',f(s.medical),'medical']].filter(x=>x[1]),R=[['疼痛或不適',f(s.caution)],['避免的動作',f(s.avoid)]].filter(x=>x[1]);if(!h&&!R.length)return'';
+ const li=(x,b)=>`<div><dt>${x[0]}</dt><dd>${pts(x[0]==='疼痛或不適'?lines(x[1]):INTAKE.split(x[2],x[1]),b)}</dd></div>`,btn=(t,c)=>`<button class="${c}" data-a="clear" data-id="${E(s.id)}">${t}</button>`;
+ return `<section class="notes ${h&&!day||R.length?'':'fine'}"><h2>注意事項</h2><dl>${h&&!day?H.map(x=>li(x,1)).join(''):''}${R.map(x=>li(x)).join('')}</dl>${!h?'':day?`<p class="agreed"><b>${zhDay(day)}醫師已同意</b><br><span class="mut sm">${E(H.map(x=>x.slice(0,2).join('：').replace('醫師限制：','原本限制：').replace('近期症狀：','原本症狀：')).join('；'))}</span></p>${btn('取消同意','')}`:btn('醫師已同意','go ok')}</section>`}
 function detail(s){return `<button class="txt" data-a="back" style="padding:0">← 全部學員</button><h2 style="font-size:32px;font-weight:900;overflow-wrap:anywhere">${E(s.name)}</h2>
  <div class="tabs" role="tablist">${[['info','基本資料'],['test','檢測評估'],['plan','週期課表']].map(t=>`<button role="tab" id="tab-${t[0]}" aria-selected="${tab===t[0]}" data-a="tab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>
  ${notes(s)}${{info,test:tests,plan}[tab](s)}`}
 const ageOf=b=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(b||'');if(!m)return null;const d=new Date();return d.getFullYear()-m[1]-((d.getMonth()+1)*100+d.getDate()<m[2]*100+ +m[3]?1:0)};
 const age=b=>{const a=ageOf(b);return a===null?b||'':a+' 歲（'+b+' 生）'};
+function sick(s){const old=String(s.caution||'').split('\n'),pain=old.filter(x=>x&&!x.endsWith('（舊傷）')).join('\n')||(s.caution?'無':''),A=[['最近的狀況',s.symptoms,0,'symptoms'],['疾病',s.medical,0,'medical'],['固定吃的藥',s.meds],['醫師的運動限制',okd(s)?zhDay(okd(s))+'醫師已同意':s.limit],['受傷與開刀',s.injury,1],['其他疼痛或不適',pain,1]].filter(x=>x[1]),no=A.filter(x=>none(x[1])),R=[...(s.sleep?[['平均每天睡眠',s.sleep+' 小時']]:[]),...A.filter(x=>!none(x[1]))];
+ return `<section class="sec"><h2>健康與傷病</h2>${R.length?`<dl class="info">${R.map(x=>`<div${x[2]?' class="wide"':''}><dt>${x[0]}</dt><dd>${x[2]?pts(lines(x[1])):x[3]?pts(INTAKE.split(x[3],x[1])):E(x[1])}</dd></div>`).join('')}</dl>`:''}${no.length?`<p class="mut">${no.map(x=>x[0]).join('、')}：都沒有</p>`:''}${R.length||no.length?'':'<p class="mut">還沒填。</p>'}</section>`}
 function info(s){const g=(t,a)=>{const b=a.filter(x=>x[1]);return `<section class="sec"><h2>${t}</h2>${b.length?`<dl class="info">${b.map(x=>`<div><dt>${x[0]}</dt><dd>${E(x[1])}</dd></div>`).join('')}</dl>`:'<p class="mut">還沒填。</p>'}</section>`};
  return `<button class="go" data-a="student" data-id="${E(s.id)}">編輯基本資料</button>`+
  g('學員資料',[['名字',s.unnamed?'':s.name],['生理性別',s.sex],['年齡',age(s.birth)],['生活型態',s.job],['LINE ID',s.contact],['緊急聯絡人',s.emg]])+
  g('目標',[['現在最想達成什麼',s.goal],['希望什麼時候達成',s.goalDate],['期待看到什麼樣的自己',s.vision]])+
  g('運動經驗與時間',[['訓練經驗',s.exp],['每週可以上課幾次',s.freq&&s.freq+' 次'],['有時間自主訓練嗎',s.solo]])+
- g('健康與傷病',[['平均每天睡眠',s.sleep&&s.sleep+' 小時'],['最近的狀況',s.symptoms],['疾病',s.medical],['目前固定吃的藥',s.meds],['醫師的運動限制',okd(s)?zhDay(okd(s))+'醫師已同意':s.limit],['受傷與開刀',s.injury],['目前疼痛或不適',s.caution]])+
+ sick(s)+
  (s.say?g('想讓教練知道的事',[['想說的話',s.say]]):'')+(s.consent?g('個人資料同意',[['日期和簽名',s.consent]]):'')+
  g('教練填的',[['狀態',s.status],['開始日期',s.start],['上課場地',s.gear],['要避免的動作',s.avoid],['Email',s.email&&s.email+(s.joined?'（已登入過）':'（還沒登入）')],['教練備註（學員看不到）',s.note]])}
 const scr=c=>{const g=LIGHT[c.light]||LIGHT.g;return `<div><b class="${g[2]}">${g[0]}</b>　${E(c.item)}　<span class="mut sm">${E(c.date)}</span>${c.note?`<br>發現：${E(c.note)}`:''}${c.fix?`<br>對策：${E(c.fix)}`:''}</div>`};
@@ -314,4 +320,4 @@ async function start(d){d=d||{};if(d.q)$('q').value=d.q;if(d.tab)tab=d.tab;if(d.
   ()=>{clearTimeout(late);$('msg').hidden=false;$('msg').textContent='讀取中斷了，請重新打開這一頁。'})}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,fs:$('fs').value,tab,F,v:F?vals():null}));
 hot?.ready?hot.ready(start):start(hot?.data);
-}</script><script>(()=>{const V='1bed056e';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='62f623e8';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
