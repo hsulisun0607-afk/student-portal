@@ -261,6 +261,10 @@ $('dlg').addEventListener('submit',async e=>{e.preventDefault();const f=F;if(f.t
  const id=f.id||nid(),{id:_,...o}=old||{};if(k!=='students')v.sid=f.sid;$('sv').disabled=true;
  if(await run(()=>put(k,id,{...o,...v,at:o.at||Date.now()}))){close();say('已儲存');}else if($('sv'))$('sv').disabled=false});
 
+// 複製：瀏覽器擋住時換舊方法，再不行就把文字顯示出來讓人自己複製
+async function clip(t,ok){try{await navigator.clipboard.writeText(t);say(ok);return}catch{}
+ const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.focus();a.select();let y=false;try{y=document.execCommand('copy')}catch{}a.remove();if(y){say(ok);return}
+ $('dlg').innerHTML=`<div style="display:grid;gap:14px"><h2 style="font-size:22px">請自己複製這段文字</h2><p class="mut">文字已經選好。電腦按 ⌘C（Windows 按 Ctrl+C），手機長按選「拷貝」。</p><textarea id="ct" readonly rows="9">${E(t)}</textarea><div class="btns"><button class="go" data-a="close">關閉</button></div></div>`;$('dlg').showModal();$('ct').focus();$('ct').select()}
 // 編輯學員：和學員自己填的是同一份題目
 let sd0=null,dirtyS=false;$('sf').addEventListener('input',()=>dirtyS=true);$('sf').addEventListener('change',e=>{if(e.isTrusted)dirtyS=true});
 const leave=()=>!dirtyS||confirm('剛才填的還沒儲存，要放棄嗎？');
@@ -275,12 +279,12 @@ $('sf').addEventListener('submit',async e=>{e.preventDefault();const f=F,bad=[..
  for(const x of $('coachOnly').querySelectorAll('[name]'))o[x.name]=x.value.trim();
  $('ssv').disabled=true;if(await run(()=>put('students',id,{...o,raw:INTAKE.raw(),at:o.at||Date.now()}))){dirtyS=false;close();say('已儲存')}else $('ssv').disabled=false});
 const act={async refresh(){try{await COACH.load();say('已更新')}catch{say('讀不到資料，請確認網路')}},open:d=>{tab=d.t||'info';go(d.id)},tab:d=>{tab=d.t;render();$('tab-'+tab).focus()},jump:d=>$('p-'+d.id).scrollIntoView({block:'start'}),back:()=>go(null),close,hide:()=>$('toast').hidden=true,
- student:d=>intake(d.id),sclose:()=>leave()&&close(),async invite(){const t='嗨！開始訓練前，請先用 Google 帳號登入，填好基本資料：\n'+FORM+'\n之後的檢測結果和課表，也在同一個網址看，謝謝！';try{await navigator.clipboard.writeText(t);say('已複製邀請訊息，可以貼到 LINE')}catch{say('這個瀏覽器不讓我複製')}},phase:d=>form('phase',d.id,d.sid),day:d=>dayForm(d.id,d.i),screen:d=>form('screen',d.id,d.sid),test:d=>form('test',d.id,d.sid),
+ student:d=>intake(d.id),sclose:()=>leave()&&close(),async invite(){const t='嗨！開始訓練前，請先用 Google 帳號登入，填好基本資料：\n'+FORM+'\n之後的檢測結果和課表，也在同一個網址看，謝謝！';await clip(t,'已複製邀請訊息，可以貼到 LINE')},phase:d=>form('phase',d.id,d.sid),day:d=>dayForm(d.id,d.i),screen:d=>form('screen',d.id,d.sid),test:d=>form('test',d.id,d.sid),
  radd(){$('rows').insertAdjacentHTML('beforeend',rowH());$('rows').lastElementChild.querySelector('input').focus()},rdel:(d,b)=>b.closest('.r').remove(),
  rup(d,b){const r=b.closest('.r');r.previousElementSibling?.before(r)},rdown(d,b){const r=b.closest('.r');r.nextElementSibling?.after(r)},
  async ddel(d,b){if(!confirmDel){confirmDel=true;b.textContent='再按一次確認刪除';return}const f=F;await saveDays(f.id,x=>x.splice(f.i,1),'已刪除')},
  async dup(d,b){b.disabled=true;const{id:_,...o}=S.plans.find(p=>p.id===d.id),id=nid();if(await run(()=>put('plans',id,{...o,name:o.name+'（下一階段）',start:addD(end(plans(o.sid).at(-1)),1),at:Date.now()})))say('已複製，記得改名稱和強度',()=>db.doc('plans/'+id).delete());b.disabled=false},
- async copy(d){const p=S.plans.find(x=>x.id===d.id),t=p.name+'\n'+p.days.map(y=>'\n'+y.name+'\n'+y.ex.map((x,i)=>`${i+1}. ${[x.name,...spec(x),x.note].filter(Boolean).join('｜')}`).join('\n')).join('\n');try{await navigator.clipboard.writeText(t);say('已複製，可以貼到 LINE')}catch{say('這個瀏覽器不讓我複製')}},
+ async copy(d){const p=S.plans.find(x=>x.id===d.id),t=p.name+'\n'+p.days.map(y=>'\n'+y.name+'\n'+y.ex.map((x,i)=>`${i+1}. ${[x.name,...spec(x),x.note].filter(Boolean).join('｜')}`).join('\n')).join('\n');await clip(t,'已複製，可以貼到 LINE')},
  async undo(){const f=undo;$('toast').hidden=true;if(f&&await run(f))say('已復原')},
  async del(d,b){const[k]=FORMS[F.type],id=F.id,kids=k==='students'?['tests','plans'].flatMap(c=>by(c,id).map(x=>c+'/'+x.id)):[];
   if(!confirmDel){confirmDel=true;b.textContent=k==='students'?`再按一次，永久刪除（含 ${kids.length} 筆紀錄）`:'再按一次確認刪除';return}
