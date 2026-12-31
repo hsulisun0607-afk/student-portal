@@ -11,4 +11,4 @@ const signOut=async()=>{await sb.auth.signOut();location.href=location.pathname}
 const must=async q=>{const{data,error}=await q;if(error)throw error;return data};
 
 // 表單裡每一格屬於哪一題
-const FIELD=i=>/^goal(s\d+|sX|Other)$/.test(i)?'goal':/^symptoms(\d+|X|Other)$/.test(i)?'symptoms':/^(medical\d+|medOther)$/.test(i)?'medical':/^job/.test(i)?'job':/^emg/.test(i)?'emg':/^(hurt|(part|when|op|still|n)\d+)$/.test(i)?'injury':/^(ache|a(part|feel|long|n)\d+X?)$/.test(i)?'caution':i==='note'?'say':i;
+const FIELD=i=>/^goal(s\d+|sX|Other)$/.test(i)?'goal':/^symptoms(\d+|X|Other)$/.test(i)?'symptoms':/^(medical(?:\d+|X)|medOther)$/.test(i)?'medical':/^job/.test(i)?'job':/^emg/.test(i)?'emg':/^(hurt|(part|when|op|still|n)\d+)$/.test(i)?'injury':/^(ache|a(part|feel|long|n)\d+X?)$/.test(i)?'caution':i==='note'?'say':i;
