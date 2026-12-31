@@ -13,6 +13,8 @@ const COACH=(()=>{const subs={},rows=new Map();let D={students:[],tests:[],plans
  async function set(k,id,o){if(k==='students'){const r=rows.get(id),base=r?cleanProfile(r.profile):{},ov={};
    for(const[f,x]of Object.entries(o))if(!['email','joined','filled','unnamed','raw'].includes(f)&&!(f==='name'&&o.unnamed&&x===(r?.email||'未填名字'))&&(x??'')!==(base[f]??''))ov[f]=[x??'',base[f]??''];
    const email=(o.email||'').trim()||null;if(!r)await must(sb.from('students').insert({id,email}));else if(!r.user_id&&email!==r.email)await must(sb.from('students').update({email}).eq('id',id));
+   // 學員那邊也看得到同意日期（只給日期，不給教練筆記）
+   const day=clrDay(o.cleared,o),pub=day?day+' '+clrSig(base):null;if(r&&(r.cleared??null)!==pub)await must(sb.from('students').update({cleared:pub}).eq('id',id));
    await must(sb.from('coach_records').upsert({student_id:id,data:{ov,raw:o.raw||{}}}))}
   else{const{sid,note,...data}=o,priv=data.kind!=='screen';if(!priv)data.note=note||'';await must(sb.from(k).upsert({id,student_id:sid,data}));
    if(priv)await must(note?sb.from('private_notes').upsert({ref_id:id,student_id:sid,note}):sb.from('private_notes').delete().eq('ref_id',id))}

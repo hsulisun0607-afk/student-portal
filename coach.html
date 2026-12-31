@@ -108,7 +108,7 @@ a{color:var(--blue)}
 <button type="button" id="moreA" hidden>＋ 再加一個部位</button></section>
 <section><h2>還有什麼想讓教練知道？</h2><label class="f">想說的話<textarea id="note" rows="2"></textarea></label></section>
 </div><section id="coachOnly"></section><div class="btns sbar"><button type="button" class="bad" id="sdel" data-a="del" style="margin-inline-end:auto">刪除</button><button type="button" data-a="sclose">取消</button><button class="go" id="ssv">儲存</button></div></form></dialog><div id="toast" role="status" hidden></div>
-<script src="supabase.js"></script><script src="shared.js?v=3"></script><script src="coach.js?v=3"></script>
+<script src="supabase.js"></script><script src="shared.js?v=4"></script><script src="coach.js?v=4"></script>
 <script>const INTAKE=(()=>{const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
 symptoms:['胸口、脖子、下巴或手臂會痛或悶','休息、躺著或輕鬆活動就會喘，或特別累','頭暈或昏倒過','腳踝水腫','心跳很快或不規則','走路時小腿痛，休息就好',NONE],
@@ -174,7 +174,7 @@ const needT=id=>{const t=by('tests',id).filter(t=>!['體重','體脂率'].includ
 const needP=id=>{const c=cur(id),n=plans(id).find(p=>p.start>today());if(c){const left=-days(end(c));return !n&&left<7?`${c.name}剩 ${left+1} 天，該排下一階段`:''}return n?'':plans(id).length?'上一階段已結束，該排下一階段':'還沒排週期課表'};
 const care=s=>[none(s.caution)?'':s.caution,none(s.avoid)?'':'避免：'+s.avoid].filter(Boolean).join('\n');
 const none=x=>!x||/^(無|沒有|沒|否)[。.]?$/.test(String(x).trim()),FORM=new URL('./?openExternalBrowser=1',location.href).href;
-const sig=s=>[s.symptoms,s.medical,s.limit].map(x=>none(x)?'':String(x)).join('|'),okd=s=>{const c=String(s.cleared||'');return c.slice(11)===sig(s)&&/^\d{4}-\d\d-\d\d /.test(c)?c.slice(0,10):''},health=(s,all)=>!all&&okd(s)?null:!none(s.symptoms)||!none(s.limit)?['dn','先看醫師，確認可以運動再開始',[!none(s.symptoms)&&'近期症狀：'+s.symptoms,!none(s.limit)&&'醫師限制：'+s.limit].filter(Boolean).join('；')]:!none(s.medical)?['un','開始前，先請學員問過醫師','疾病或狀況：'+s.medical]:null;
+const sig=clrSig,okd=s=>clrDay(s.cleared,s),health=(s,all)=>!all&&okd(s)?null:!none(s.symptoms)||!none(s.limit)?['dn','先看醫師，確認可以運動再開始',[!none(s.symptoms)&&'近期症狀：'+s.symptoms,!none(s.limit)&&'醫師限制：'+s.limit].filter(Boolean).join('；')]:!none(s.medical)?['un','開始前，先請學員問過醫師','疾病或狀況：'+s.medical]:null;
 function todos(){const o=[];for(const s of S.students){if(s.status!=='進行中')continue;const add=(c,t,b)=>t&&o.push([s,c,t,b]);
  add(...(h=>h?[h[0],h[1],'info']:['','',''])(health(s)));add('un',needT(s.id),'test');add('dn',needP(s.id),'plan');const c=cur(s.id);if(c&&del(c).includes(wk(c)))add('mut','這週是減量週','plan')}return o}
 
@@ -201,7 +201,7 @@ function info(s){const g=(t,a)=>{const b=a.filter(x=>x[1]);return `<section clas
  g('學員資料',[['名字',s.unnamed?'':s.name],['生理性別',s.sex],['年齡',age(s.birth)],['生活型態',s.job],['LINE ID',s.contact],['緊急聯絡人',s.emg]])+
  g('目標',[['現在最想達成什麼',s.goal],['希望什麼時候達成',s.goalDate],['期待看到什麼樣的自己',s.vision]])+
  g('運動經驗與時間',[['訓練經驗',s.exp],['每週可以上課幾次',s.freq&&s.freq+' 次'],['有時間自主訓練嗎',s.solo]])+
- g('健康與傷病',[['平均每天睡眠',s.sleep&&s.sleep+' 小時'],['最近的狀況',s.symptoms],['疾病',s.medical],['目前固定吃的藥',s.meds],['醫師的運動限制',okd(s)?okd(s).replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1 年 $2 月 $3 日醫師已同意'):s.limit],['受傷與開刀',s.injury],['目前疼痛或不適',s.caution]])+
+ g('健康與傷病',[['平均每天睡眠',s.sleep&&s.sleep+' 小時'],['最近的狀況',s.symptoms],['疾病',s.medical],['目前固定吃的藥',s.meds],['醫師的運動限制',okd(s)?zhDay(okd(s))+'醫師已同意':s.limit],['受傷與開刀',s.injury],['目前疼痛或不適',s.caution]])+
  (s.say?g('想讓教練知道的事',[['想說的話',s.say]]):'')+(s.consent?g('個人資料同意',[['日期和簽名',s.consent]]):'')+
  g('教練填的',[['狀態',s.status],['開始日期',s.start],['上課場地',s.gear],['要避免的動作',s.avoid],['Email',s.email&&s.email+(s.joined?'（已登入過）':'（還沒登入）')],['教練備註（學員看不到）',s.note]])}
 const scr=c=>{const g=LIGHT[c.light]||LIGHT.g;return `<div><b class="${g[2]}">${g[0]}</b>　${E(c.item)}　<span class="mut sm">${E(c.date)}</span>${c.note?`<br>發現：${E(c.note)}`:''}${c.fix?`<br>對策：${E(c.fix)}`:''}</div>`};

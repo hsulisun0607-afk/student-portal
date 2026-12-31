@@ -8,7 +8,8 @@ create table public.students (
   user_id uuid unique references auth.users(id) on delete set null,
   email text,
   profile jsonb not null default '{}'::jsonb,          -- 學員自己填的基本資料
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  cleared text                                         -- 醫師同意日期＋當時的答案；教練寫，學員只能看
 );
 create unique index students_email_key on public.students (lower(email)) where email is not null;
 
