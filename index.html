@@ -77,7 +77,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <p id="err" role="alert" hidden></p>
 <button class="go" id="go">送出</button><button type="button" id="cancel" hidden>取消修改</button></form>
 </div>
-<script src="supabase.js"></script><script src="shared.js?v=cdf50ecd"></script>
+<script src="supabase.js"></script><script src="shared.js?v=5e554300"></script>
 <script>{
 const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
@@ -138,7 +138,9 @@ async function save(p,need){if(PV){me.profile=p;warn=need;dirty=false;tab='info'
  catch{$('err').textContent='沒有送出成功，請確認網路後再按一次。你填的內容還在。';$('err').hidden=false}$('go').disabled=false}
 function edit(){const r=me.profile.raw||{};for(const e of $('fm').querySelectorAll('input,select,textarea')){if(!e.id||!(e.id in r))continue;if(e.type==='checkbox')e.checked=r[e.id]===true;else e.value=e.id==='job'?jobNow(String(r.job)):String(r[e.id])}
  medFix();ynFix();for(const e of document.querySelectorAll('.own'))if(e.value)e.hidden=false;$('jobOther').hidden=$('job').value!=='其他';document.dispatchEvent(new Event('change'));showAge();
- $('ok').checked=false;$('sign').value='';$('view').hidden=true;$('tabs').hidden=true;msg('');$('fm').hidden=false;$('cancel').hidden=!me.profile.name;dirty=false;scrollTo(0,0)}
+ $('ok').checked=false;$('sign').value='';$('view').hidden=true;$('tabs').hidden=true;msg('');$('fm').hidden=false;$('cancel').hidden=!(me.profile.name&&me.profile.consent);dirty=false;scrollTo(0,0)}
+// 先抓最新的資料再修改，教練剛改的才不會被舊畫面蓋掉
+async function reEdit(){if(!PV)try{const s=await must(sb.from('students').select('*').single());me.profile=s.profile||{};me.avoid=s.avoid}catch{msg('現在讀不到資料，請確認網路後再試一次。');return}edit()}
 const row=(l,x)=>x?`<div><dt>${l}</dt><dd>${E(x)}</dd></div>`:'';
 const num=n=>+(+n).toFixed(2),D=s=>new Date(s+'T00:00'),today=()=>iso(new Date()),end=p=>{const d=D(p.start);d.setDate(d.getDate()+7*p.weeks-1);return iso(d)},wk=p=>Math.floor((D(today())-D(p.start))/6048e5+1e-6)+1;
 const V={info(){const p=me.profile,c=cleanProfile(p);return `${warn?`<p class="warn">${E(warn)}</p>`:''}<button class="go" data-edit>修改基本資料</button><dl>${row('名字',c.name)}${row('生理性別',c.sex)}${row('出生年月日',c.birth)}${row('生活型態',c.job)}${row('LINE ID',c.contact)}${row('緊急聯絡人',c.emg)}${row('最想達成',c.goal)}${row('希望達成日期',c.goalDate)}${row('期待看到的自己',c.vision)}${row('訓練經驗',c.exp)}${row('每週上課',c.freq&&c.freq+' 次')}${row('自主訓練',c.solo)}${row('每天睡眠',c.sleep&&c.sleep+' 小時')}${row('近期狀況',c.symptoms)}${row('疾病',c.medical)}${row('用藥',c.meds)}${row('醫囑限制',c.limit)}${row('受傷與開刀',painText(c.injury))}${row('目前疼痛或不適',painText(c.caution))}${row('想跟教練說',c.say)}</dl>`},
@@ -152,7 +154,7 @@ plan(){if(!P.length)return '<p class="note">教練還沒放上課表。</p>';con
 const rank=(p,t)=>p.start<=t&&t<=end(p)?0:p.start>t?1:2;
 function show(){$('fm').hidden=true;$('view').hidden=false;$('tabs').hidden=false;for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===tab);$('view').innerHTML=(me.avoid&&tab!=='test'?`<p class="warn" style="white-space:pre-wrap"><b>先不要做的動作</b>\n${E(me.avoid)}</p>`:'')+V[tab]()}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;msg('');show()}});
-$('view').addEventListener('click',e=>{if(e.target.closest('[data-edit]'))edit()});$('cancel').addEventListener('click',show);
+$('view').addEventListener('click',e=>{if(e.target.closest('[data-edit]'))reEdit()});$('cancel').addEventListener('click',show);
 $('gin').addEventListener('click',async()=>{const{error}=await signIn();if(error)$('lmsg').textContent='登入沒有成功，請再試一次。'});$('out').addEventListener('click',()=>{dirty=false;signOut()});
 // 預覽：給教練看學員的畫面，不登入、不讀也不寫資料庫
 function preview(){const w=n=>{const d=new Date();d.setDate(d.getDate()-7*n);return iso(d)};
@@ -169,7 +171,7 @@ function preview(){const w=n=>{const d=new Date();d.setDate(d.getDate()-7*n);ret
  try{if(await must(sb.rpc('is_coach'))){$('msg').innerHTML='你是教練。<a href="?preview">預覽學員的畫面</a>　<a href="coach.html">前往教練後台</a>';return}
   await must(sb.rpc('open_my_record'));const[s,t,p]=await Promise.all([must(sb.from('students').select('*').single()),must(sb.from('tests').select('data')),must(sb.from('plans').select('data'))]);
   me={profile:s.profile||{},avoid:s.avoid};T=t.map(x=>x.data).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0));P=p.map(x=>x.data).filter(x=>x.start&&x.weeks);msg('');
-  if(me.profile.name){$('hi').textContent=String(me.profile.name)+'，你好';show()}else edit()}
+  if(me.profile.name&&me.profile.consent){$('hi').textContent=String(me.profile.name)+'，你好';show()}else edit()}
  catch{msg('現在讀不到資料。請確認網路，再重新打開這一頁；如果一直這樣，請告訴教練。')}})();
 
-}</script><script>(()=>{const V='cdf50ecd';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='5e554300';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
