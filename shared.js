@@ -11,7 +11,3 @@ const must=async q=>{const{data,error}=await q;if(error)throw error;return data}
 
 // 表單裡每一格屬於哪一題
 const FIELD=i=>/^goal(s\d+|sX|Other)$/.test(i)?'goal':/^symptoms(\d+|X|Other)$/.test(i)?'symptoms':/^(medical\d+|medOther)$/.test(i)?'medical':/^job/.test(i)?'job':/^emg/.test(i)?'emg':/^(hurt|(part|when|op|still|n)\d+)$/.test(i)?'injury':/^(ache|a(part|feel|long|n)\d+X?)$/.test(i)?'caution':i==='note'?'say':i;
-// 醫師同意：存「日期 當時的答案」，答案改了就失效
-const clrSig=p=>[p?.symptoms,p?.medical,p?.limit].map(x=>!x||/^(無|沒有|沒|否)[。.]?$/.test(String(x).trim())?'':String(x)).join('|');
-const clrDay=(c,p)=>{c=String(c||'');return /^\d{4}-\d\d-\d\d /.test(c)&&c.slice(11)===clrSig(p)?c.slice(0,10):''};
-const zhDay=d=>d.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1 年 $2 月 $3 日');
