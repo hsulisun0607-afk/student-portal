@@ -63,6 +63,7 @@ form{display:grid;gap:14px}form h2{font-size:22px;font-weight:900}label{display:
 a{color:var(--blue)}
 .lk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:500;color:inherit;background:var(--bg)}
 .ok2{background:var(--soft);border-radius:10px;padding:12px 14px;margin-bottom:12px;display:grid;gap:10px;justify-items:start;white-space:pre-wrap;overflow-wrap:anywhere}
+.notes{background:#43191d;border-radius:12px;padding:14px 16px;margin-bottom:18px;display:grid;gap:12px;justify-items:start}.notes.fine{background:var(--soft)}.notes h2{font-size:20px;font-weight:900}.notes dl{display:grid;gap:8px;width:100%}.notes dl:empty{display:none}.notes dl>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}.notes dt{color:var(--mut)}.notes dd{white-space:pre-wrap;overflow-wrap:anywhere}.agreed b{color:var(--green)}
 #sd{width:min(620px,calc(100vw - 16px));padding-bottom:0}#sf,#sq{display:grid;gap:32px}#stitle{font-size:26px}
 #sf section{display:grid;gap:18px;border-top:3px solid var(--ink);padding-top:12px}#sf section h2{font-size:22px}#sf label{font-weight:700}#sf input,#sf select,#sf textarea{font-weight:400}#sf small{display:block;font-weight:400;color:var(--mut);font-size:14px}
 #sf fieldset{border:0;padding:0;margin:0;gap:8px}#sf legend{font-weight:700;font-size:16px;padding:0;margin-bottom:8px}#sf .rq{color:var(--red)}#sf input[type=date]{height:44px}#sf .two{align-items:end}
@@ -107,7 +108,7 @@ a{color:var(--blue)}
 <button type="button" id="moreA" hidden>＋ 再加一個部位</button></section>
 <section><h2>還有什麼想讓教練知道？</h2><label class="f">想說的話<textarea id="note" rows="2"></textarea></label></section>
 </div><section id="coachOnly"></section><div class="btns sbar"><button type="button" class="bad" id="sdel" data-a="del" style="margin-inline-end:auto">刪除</button><button type="button" data-a="sclose">取消</button><button class="go" id="ssv">儲存</button></div></form></dialog><div id="toast" role="status" hidden></div>
-<script src="supabase.js"></script><script src="shared.js?v=d0b77a34"></script><script src="coach.js?v=d0b77a34"></script>
+<script src="supabase.js"></script><script src="shared.js?v=69714f91"></script><script src="coach.js?v=69714f91"></script>
 <script>const INTAKE=(()=>{const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
 symptoms:['胸口、脖子、下巴或手臂會痛或悶','休息、躺著或輕鬆活動就會喘，或特別累','頭暈或昏倒過','腳踝水腫','心跳很快或不規則','走路時小腿痛，休息就好',NONE],
@@ -192,9 +193,12 @@ function card(s){const c=cur(s.id),t=by('tests',s.id).sort(desc)[0];
 function spark(a){if(a.length<2)return'';const v=a.map(x=>+x.value),lo=Math.min(...v),hi=Math.max(...v),P=v.map((y,i)=>[4+i*292/(v.length-1),40-(hi===lo?.5:(y-lo)/(hi-lo))*32]);return `<svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><polyline points="${P.map(p=>p.join()).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`}
 function diff(a,b){const d=num(a.value-b.value);if(!d)return'<b class="keep">維持</b>';return `<span class="${a.better==='none'?'':(d>0)===(a.better!=='low')?'up':'dn'}">${d>0?'+':''}${d} ${E(a.unit)}</span>`}
 const ed=(k,x)=>`<button class="txt" data-a="${k}" data-id="${E(x.id)}">編輯</button>`;
+function notes(s){const f=x=>none(x)?'':x,h=health(s,true),day=okd(s),H=[['醫師限制',f(s.limit)],['近期症狀',f(s.symptoms)],['疾病',f(s.medical)]].filter(x=>x[1]),R=[['疼痛或不適',f(s.caution)],['避免的動作',f(s.avoid)]].filter(x=>x[1]);if(!h&&!R.length)return'';
+ const li=(x,b)=>`<div><dt>${x[0]}</dt><dd>${b?`<b>${E(x[1])}</b>`:E(x[1])}</dd></div>`,btn=(t,c)=>`<button class="${c}" data-a="clear" data-id="${E(s.id)}">${t}</button>`;
+ return `<section class="notes ${h&&!day||R.length?'':'fine'}"><h2>注意事項</h2><dl>${h&&!day?H.map(x=>li(x,1)).join(''):''}${R.map(x=>li(x)).join('')}</dl>${!h?'':day?`<p class="agreed"><b>${zhDay(day)}醫師已同意</b><br><span class="mut sm">同意前填的　${E(H.map(x=>x.join('：')).join('；'))}</span></p>${btn('取消同意','')}`:btn('醫師已同意','go ok')}</section>`}
 function detail(s){return `<button class="txt" data-a="back" style="padding:0">← 全部學員</button><h2 style="font-size:32px;font-weight:900;overflow-wrap:anywhere">${E(s.name)}</h2>
  <div class="tabs" role="tablist">${[['info','基本資料'],['test','檢測評估'],['plan','週期課表']].map(t=>`<button role="tab" id="tab-${t[0]}" aria-selected="${tab===t[0]}" data-a="tab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>
- ${(h=>!h?'':okd(s)?`<div class="ok2"><p><b>醫師已同意運動</b>（${E(okd(s))} 確認）<br><span class="mut">同意前填的　${E(h[2])}</span></p><button data-a="clear" data-id="${E(s.id)}">取消同意</button></div>`:`<div class="warn" style="margin-bottom:12px"><b>${h[1]}</b><br>${E(h[2])}<div style="margin-top:10px"><button class="go ok" data-a="clear" data-id="${E(s.id)}">醫師已同意</button></div></div>`)(health(s,true))}${care(s)?`<p class="warn" style="margin-bottom:18px"><b>目前要注意</b><br>${E(care(s))}</p>`:''}${{info,test:tests,plan}[tab](s)}`}
+ ${notes(s)}${{info,test:tests,plan}[tab](s)}`}
 const ageOf=b=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(b||'');if(!m)return null;const d=new Date();return d.getFullYear()-m[1]-((d.getMonth()+1)*100+d.getDate()<m[2]*100+ +m[3]?1:0)};
 const age=b=>{const a=ageOf(b);return a===null?b||'':a+' 歲（'+b+' 生）'};
 function info(s){const g=(t,a)=>{const b=a.filter(x=>x[1]);return `<section class="sec"><h2>${t}</h2>${b.length?`<dl class="info">${b.map(x=>`<div><dt>${x[0]}</dt><dd>${E(x[1])}</dd></div>`).join('')}</dl>`:'<p class="mut">還沒填。</p>'}</section>`};
@@ -310,4 +314,4 @@ async function start(d){d=d||{};if(d.q)$('q').value=d.q;if(d.tab)tab=d.tab;if(d.
   ()=>{clearTimeout(late);$('msg').hidden=false;$('msg').textContent='讀取中斷了，請重新打開這一頁。'})}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,fs:$('fs').value,tab,F,v:F?vals():null}));
 hot?.ready?hot.ready(start):start(hot?.data);
-}</script><script>(()=>{const V='d0b77a34';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='69714f91';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
