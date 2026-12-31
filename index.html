@@ -78,7 +78,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizin
 <p id="err" role="alert" hidden></p>
 <button class="go" id="go">送出</button><button type="button" id="cancel" hidden>取消修改</button></form>
 </div>
-<script src="supabase.js"></script><script src="shared.js?v=04a394b0"></script>
+<script src="supabase.js"></script><script src="shared.js?v=1f65881a"></script>
 <script>{
 const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
@@ -134,10 +134,7 @@ const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),iso=d=>
 let me=null,T=[],P=[],tab='info',warn='',dirty=false;
 $('fm').addEventListener('input',()=>dirty=true);addEventListener('beforeunload',e=>{if(dirty&&!PV)e.preventDefault()});
 const msg=t=>{$('msg').textContent=t;$('msg').hidden=!t};
-const PV=new URLSearchParams(location.search).has('preview'),AS=new URLSearchParams(location.search).get('as');
-// 教練從後台打開某位學員的真實畫面：只能看
-async function viewAs(){const[s,t,p]=await Promise.all([must(sb.from('students').select('*').eq('id',AS).single()),must(sb.from('tests').select('data').eq('student_id',AS)),must(sb.from('plans').select('data').eq('student_id',AS))]);
- fillData(s,t,p);const n=cleanProfile(me.profile).name;$('pv').innerHTML=`<p><b>${E(n||'這位學員')}看到的畫面</b>：真實資料，只能看，不能改。</p><p style="margin-top:8px"><a href="coach.html#${E(AS)}" style="color:var(--blue)">回後台</a></p>`;$('pv').hidden=false;n?(msg(''),show()):msg('這位學員還沒填資料。')}
+const PV=new URLSearchParams(location.search).has('preview');
 async function save(p,need){if(me.profile.consent)p.consent=me.profile.consent; // 簽過的同意不能由學員改，資料庫也會擋
  if(PV){me.profile=p;warn=need;dirty=false;tab='info';show();msg('預覽：學員送出後會看到這個畫面。這次填的沒有存起來。');scrollTo(0,0);return}$('go').disabled=true;try{await must(sb.rpc('save_my_profile',{p}));me.profile=p;warn=need;dirty=false;tab='info';show();msg('已送出，教練看得到了。之後可以隨時回來修改。');scrollTo(0,0)}
  catch{$('err').textContent='沒有送出成功，請確認網路後再按一次。你填的內容還在。';$('err').hidden=false}$('go').disabled=false}
@@ -160,7 +157,7 @@ const V={info(){const c=cleanProfile(me.profile),a=ageOf(c.birth),pain=String(c.
  ${cd('訓練安排',rw('訓練經驗',E(c.exp))+rw('每週上課',c.freq&&E(c.freq)+' 次')+rw('自主訓練',E(c.solo))+rw('睡眠',c.sleep&&E(c.sleep)+' 小時'))}
  ${cd('健康與傷病',rw('受傷與開刀',ln(nl(c.injury)))+rw('目前不適',ln(nl(pain)))+rw('近期狀況',ln(opts('symptoms',c.symptoms)))+rw('疾病',ln(opts('medical',c.medical)))+rw('用藥',E(c.meds))+rw('醫囑限制',E(c.limit)))}
  ${cd('想跟教練說的話',c.say&&`<p class="pre">${E(c.say)}</p>`)}
- ${AS?'':'<button type="button" class="ghost" data-edit>修改基本資料</button>'}`},
+ <button type="button" class="ghost" data-edit>修改基本資料</button>`},
 test(){const s=T.filter(t=>t.kind==='screen'),G={};for(const t of T)if(t.kind!=='screen')(G[t.item+'|'+t.unit]??=[]).push(t);if(!T.length)return '<p class="note">還沒有檢測紀錄。做完檢測後，結果會出現在這裡。</p>';
  return Object.values(G).map(a=>{const d=a[1]?num(a[0].value-a[1].value):null,vs=[...a].reverse().map(x=>+x.value),lo=Math.min(...vs),hi=Math.max(...vs);
  return `<article class="card"><div class="val"><h3>${E(a[0].item)}</h3><span><b>${E(a[0].value)}</b> ${E(a[0].unit)}</span></div><p class="mut">${E(a[0].date)}　${d===null?'第一次測':d===0?'和上次一樣':`和 ${E(a[1].date)} 比 <span class="${a[0].better==='none'?'':(d>0)===(a[0].better!=='low')?'up':'dn'}">${d>0?'+':''}${d} ${E(a[0].unit)}</span>`}</p>${vs.length>1?`<svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><polyline points="${vs.map((y,i)=>4+i*292/(vs.length-1)+','+(40-(hi===lo?.5:(y-lo)/(hi-lo))*32)).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`:''}</article>`}).join('')+
@@ -186,10 +183,10 @@ function preview(){const w=n=>{const d=new Date();d.setDate(d.getDate()-7*n);ret
   $('lmsg').textContent=bad?'登入沒有成功，請再試一次。':'登入後可以填寫基本資料、看自己的檢測結果和課表。只有你和教練看得到你的資料。';
   if(inLine){$('gin').hidden=true;$('lmsg').innerHTML=`LINE 裡面不能用 Google 登入。請按這裡，改用手機的瀏覽器打開：<br><a href="${E(location.origin+location.pathname)}?openExternalBrowser=1">用瀏覽器打開</a>`}return}
  $('out').hidden=false;
- try{if(await must(sb.rpc('is_coach'))){if(AS)return await viewAs();$('msg').innerHTML='你是教練。<a href="?preview">預覽學員的畫面</a>　<a href="coach.html">前往教練後台</a>';return}
+ try{if(await must(sb.rpc('is_coach'))){$('msg').innerHTML='你是教練。<a href="?preview">預覽學員的畫面</a>　<a href="coach.html">前往教練後台</a>';return}
   await must(sb.rpc('open_my_record'));const[s,t,p]=await Promise.all([must(sb.from('students').select('*').single()),must(sb.from('tests').select('data')),must(sb.from('plans').select('data'))]);
   fillData(s,t,p);msg('');
   if(me.profile.name&&me.profile.consent)show();else edit()}
  catch{msg('現在讀不到資料。請確認網路，再重新打開這一頁；如果一直這樣，請告訴教練。')}})();
 
-}</script><script>(()=>{const V='04a394b0';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='1f65881a';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
