@@ -63,6 +63,7 @@ form{display:grid;gap:14px}form h2{font-size:22px;font-weight:900}label{display:
 #toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:#12172a;color:#fff;border:1px solid #545b70;border-radius:10px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px)}#toast button{background:none;border:0;color:#ffc917;font-weight:700}
 a{color:var(--blue)}
 .lk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:500;color:inherit;background:var(--bg)}
+.ok2{background:var(--soft);border-radius:10px;padding:12px 14px;margin-bottom:12px;display:grid;gap:10px;justify-items:start;white-space:pre-wrap;overflow-wrap:anywhere}
 #sd{width:min(620px,calc(100vw - 16px));padding-bottom:0}#sf,#sq{display:grid;gap:32px}#stitle{font-size:26px}
 #sf section{display:grid;gap:18px;border-top:3px solid var(--ink);padding-top:12px}#sf section h2{font-size:22px}#sf label{font-weight:700}#sf input,#sf select,#sf textarea{font-weight:400}#sf small{display:block;font-weight:400;color:var(--mut);font-size:14px}
 #sf fieldset{border:0;padding:0;margin:0;gap:8px}#sf legend{font-weight:700;font-size:16px;padding:0;margin-bottom:8px}#sf .rq{color:var(--red)}#sf input[type=date]{height:44px}#sf .two{align-items:end}
@@ -173,7 +174,7 @@ const needT=id=>{const t=by('tests',id).filter(t=>!['體重','體脂率'].includ
 const needP=id=>{const c=cur(id),n=plans(id).find(p=>p.start>today());if(c){const left=-days(end(c));return !n&&left<7?`${c.name}剩 ${left+1} 天，該排下一階段`:''}return n?'':plans(id).length?'上一階段已結束，該排下一階段':'還沒排週期課表'};
 const care=s=>[none(s.caution)?'':s.caution,none(s.avoid)?'':'避免：'+s.avoid].filter(Boolean).join('\n');
 const none=x=>!x||/^(無|沒有|沒|否)[。.]?$/.test(String(x).trim()),FORM=new URL('./?openExternalBrowser=1',location.href).href;
-const health=s=>s.cleared?null:!none(s.symptoms)||!none(s.limit)?['dn','先看醫師，確認可以運動再開始',[!none(s.symptoms)&&'近期症狀：'+s.symptoms,!none(s.limit)&&'醫師限制：'+s.limit].filter(Boolean).join('；')]:!none(s.medical)?['un','開始前，先請學員問過醫師','疾病或狀況：'+s.medical]:null;
+const sig=s=>[s.symptoms,s.medical,s.limit].map(x=>none(x)?'':String(x)).join('|'),okd=s=>{const c=String(s.cleared||'');return c.slice(11)===sig(s)&&/^\d{4}-\d\d-\d\d /.test(c)?c.slice(0,10):''},health=(s,all)=>!all&&okd(s)?null:!none(s.symptoms)||!none(s.limit)?['dn','先看醫師，確認可以運動再開始',[!none(s.symptoms)&&'近期症狀：'+s.symptoms,!none(s.limit)&&'醫師限制：'+s.limit].filter(Boolean).join('；')]:!none(s.medical)?['un','開始前，先請學員問過醫師','疾病或狀況：'+s.medical]:null;
 function todos(){const o=[];for(const s of S.students){if(s.status!=='進行中')continue;const add=(c,t,b)=>t&&o.push([s,c,t,b]);
  add(...(h=>h?[h[0],h[1],'info']:['','',''])(health(s)));add('un',needT(s.id),'test');add('dn',needP(s.id),'plan');const c=cur(s.id);if(c&&del(c).includes(wk(c)))add('mut','這週是減量週','plan')}return o}
 
@@ -192,7 +193,7 @@ function diff(a,b){const d=num(a.value-b.value);if(!d)return'<b class="keep">維
 const ed=(k,x)=>`<button class="txt" data-a="${k}" data-id="${E(x.id)}">編輯</button>`;
 function detail(s){return `<button class="txt" data-a="back" style="padding:0">← 全部學員</button><h2 style="font-size:32px;font-weight:900;overflow-wrap:anywhere">${E(s.name)}</h2>
  <div class="tabs" role="tablist">${[['info','基本資料'],['test','檢測評估'],['plan','週期課表']].map(t=>`<button role="tab" id="tab-${t[0]}" aria-selected="${tab===t[0]}" data-a="tab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>
- ${(h=>h?`<p class="warn" style="margin-bottom:12px"><b>${h[1]}</b><br>${E(h[2])}<br><span class="sm">這則提醒會一直顯示，直到這幾題的答案改成「無」。</span></p>`:'')(health(s))}${care(s)?`<p class="warn" style="margin-bottom:18px"><b>目前要注意</b><br>${E(care(s))}</p>`:''}${{info,test:tests,plan}[tab](s)}`}
+ ${(h=>!h?'':okd(s)?`<div class="ok2"><p><b>醫師已同意運動</b>（${E(okd(s))} 確認）<br>${E(h[2])}</p><button data-a="clear" data-id="${E(s.id)}">取消同意</button></div>`:`<div class="warn" style="margin-bottom:12px"><b>${h[1]}</b><br>${E(h[2])}<div style="margin-top:10px"><button data-a="clear" data-id="${E(s.id)}">醫師已同意</button></div></div>`)(health(s,true))}${care(s)?`<p class="warn" style="margin-bottom:18px"><b>目前要注意</b><br>${E(care(s))}</p>`:''}${{info,test:tests,plan}[tab](s)}`}
 const ageOf=b=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(b||'');if(!m)return null;const d=new Date();return d.getFullYear()-m[1]-((d.getMonth()+1)*100+d.getDate()<m[2]*100+ +m[3]?1:0)};
 const age=b=>{const a=ageOf(b);return a===null?b||'':a+' 歲（'+b+' 生）'};
 function info(s){const g=(t,a)=>{const b=a.filter(x=>x[1]);return `<section class="sec"><h2>${t}</h2>${b.length?`<dl class="info">${b.map(x=>`<div><dt>${x[0]}</dt><dd>${E(x[1])}</dd></div>`).join('')}</dl>`:'<p class="mut">還沒填。</p>'}</section>`};
@@ -278,7 +279,7 @@ $('sf').addEventListener('submit',async e=>{e.preventDefault();const f=F,bad=[..
  for(const k in c)if(!old||c[k]!==sd0[k])o[k]=c[k];if(old?.unnamed)o.name=c.name;
  for(const x of $('coachOnly').querySelectorAll('[name]'))o[x.name]=x.value.trim();
  $('ssv').disabled=true;if(await run(()=>put('students',id,{...o,raw:INTAKE.raw(),at:o.at||Date.now()}))){dirtyS=false;close();say('已儲存')}else $('ssv').disabled=false});
-const act={async refresh(){try{await COACH.load();say('已更新')}catch{say('讀不到資料，請確認網路')}},open:d=>{tab=d.t||'info';go(d.id)},tab:d=>{tab=d.t;render();$('tab-'+tab).focus()},jump:d=>$('p-'+d.id).scrollIntoView({block:'start'}),back:()=>go(null),close,hide:()=>$('toast').hidden=true,
+const act={async refresh(){try{await COACH.load();say('已更新')}catch{say('讀不到資料，請確認網路')}},open:d=>{tab=d.t||'info';go(d.id)},tab:d=>{tab=d.t;render();$('tab-'+tab).focus()},jump:d=>$('p-'+d.id).scrollIntoView({block:'start'}),back:()=>go(null),async clear(d,b){const x=S.students.find(r=>r.id===d.id);if(!x)return;b.disabled=true;const{id,...o}=x,was=o.cleared||'',c=okd(x)?'':today()+' '+sig(x);if(await run(()=>put('students',id,{...o,cleared:c})))say(c?'已記錄醫師同意，首頁不再提醒':'已取消，會再次提醒',()=>{const{id:_,...n}=S.students.find(r=>r.id===id);return put('students',id,{...n,cleared:was})});else b.disabled=false},close,hide:()=>$('toast').hidden=true,
  student:d=>intake(d.id),sclose:()=>leave()&&close(),async invite(){const t='嗨！開始訓練前，請先用 Google 帳號登入，填好基本資料：\n'+FORM+'\n之後的檢測結果和課表，也在同一個網址看，謝謝！';await clip(t,'已複製邀請訊息，可以貼到 LINE')},phase:d=>form('phase',d.id,d.sid),day:d=>dayForm(d.id,d.i),screen:d=>form('screen',d.id,d.sid),test:d=>form('test',d.id,d.sid),
  radd(){$('rows').insertAdjacentHTML('beforeend',rowH());$('rows').lastElementChild.querySelector('input').focus()},rdel:(d,b)=>b.closest('.r').remove(),
  rup(d,b){const r=b.closest('.r');r.previousElementSibling?.before(r)},rdown(d,b){const r=b.closest('.r');r.nextElementSibling?.after(r)},
