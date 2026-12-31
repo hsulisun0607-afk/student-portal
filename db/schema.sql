@@ -66,12 +66,15 @@ begin
   return sid;
 end $$;
 
--- 學員只能改 profile，不能改歸屬或 Email
+-- 學員只能改 profile，不能改歸屬、Email，簽過的個資同意也不能改
 create function public.save_my_profile(p jsonb) returns void
 language plpgsql security definer set search_path = '' as $$
+declare old text;
 begin
   if auth.uid() is null then raise exception 'not signed in'; end if;
   if jsonb_typeof(p) is distinct from 'object' or pg_column_size(p) > 60000 then raise exception 'bad profile'; end if;
+  select profile->>'consent' into old from public.students where user_id = auth.uid();
+  if coalesce(old, '') <> '' then p := jsonb_set(p, '{consent}', to_jsonb(old)); end if;  -- 簽過的同意只有教練能動
   update public.students set profile = p, updated_at = now() where user_id = auth.uid();
   if not found then raise exception 'no record'; end if;
 end $$;
