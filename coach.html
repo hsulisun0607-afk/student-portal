@@ -192,7 +192,7 @@ function diff(a,b){const d=num(a.value-b.value);if(!d)return'<b class="keep">維
 const ed=(k,x)=>`<button class="txt" data-a="${k}" data-id="${E(x.id)}">編輯</button>`;
 function detail(s){return `<button class="txt" data-a="back" style="padding:0">← 全部學員</button><h2 style="font-size:32px;font-weight:900;overflow-wrap:anywhere">${E(s.name)}</h2>
  <div class="tabs" role="tablist">${[['info','基本資料'],['test','檢測評估'],['plan','週期課表']].map(t=>`<button role="tab" id="tab-${t[0]}" aria-selected="${tab===t[0]}" data-a="tab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>
- ${(h=>h?`<p class="warn" style="margin-bottom:12px"><b>${h[1]}</b><br>${E(h[2])}<br><span class="sm">醫師同意後，到「編輯基本資料」填同意日期，這則提醒就會消失。</span></p>`:'')(health(s))}${care(s)?`<p class="warn" style="margin-bottom:18px"><b>目前要注意</b><br>${E(care(s))}</p>`:''}${{info,test:tests,plan}[tab](s)}`}
+ ${(h=>h?`<p class="warn" style="margin-bottom:12px"><b>${h[1]}</b><br>${E(h[2])}<br><span class="sm">這則提醒會一直顯示，直到這幾題的答案改成「無」。</span></p>`:'')(health(s))}${care(s)?`<p class="warn" style="margin-bottom:18px"><b>目前要注意</b><br>${E(care(s))}</p>`:''}${{info,test:tests,plan}[tab](s)}`}
 const ageOf=b=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(b||'');if(!m)return null;const d=new Date();return d.getFullYear()-m[1]-((d.getMonth()+1)*100+d.getDate()<m[2]*100+ +m[3]?1:0)};
 const age=b=>{const a=ageOf(b);return a===null?b||'':a+' 歲（'+b+' 生）'};
 function info(s){const g=(t,a)=>{const b=a.filter(x=>x[1]);return `<section class="sec"><h2>${t}</h2>${b.length?`<dl class="info">${b.map(x=>`<div><dt>${x[0]}</dt><dd>${E(x[1])}</dd></div>`).join('')}</dl>`:'<p class="mut">還沒填。</p>'}</section>`};
@@ -202,7 +202,7 @@ function info(s){const g=(t,a)=>{const b=a.filter(x=>x[1]);return `<section clas
  g('運動經驗與時間',[['訓練經驗',s.exp],['每週可以上課幾次',s.freq&&s.freq+' 次'],['有時間自主訓練嗎',s.solo]])+
  g('健康與傷病',[['平均每天睡眠',s.sleep&&s.sleep+' 小時'],['最近的狀況',s.symptoms],['疾病',s.medical],['目前固定吃的藥',s.meds],['醫師的運動限制',s.limit],['受傷與開刀',s.injury],['目前疼痛或不適',s.caution]])+
  (s.say?g('想讓教練知道的事',[['想說的話',s.say]]):'')+(s.consent?g('個人資料同意',[['日期和簽名',s.consent]]):'')+
- g('教練填的',[['狀態',s.status],['開始日期',s.start],['上課場地',s.gear],['要避免的動作',s.avoid],['醫師同意日期',s.cleared],['Email',s.email&&s.email+(s.joined?'（已登入過）':'（還沒登入）')],['教練備註（學員看不到）',s.note]])}
+ g('教練填的',[['狀態',s.status],['開始日期',s.start],['上課場地',s.gear],['要避免的動作',s.avoid],['Email',s.email&&s.email+(s.joined?'（已登入過）':'（還沒登入）')],['教練備註（學員看不到）',s.note]])}
 const scr=c=>{const g=LIGHT[c.light]||LIGHT.g;return `<div><b class="${g[2]}">${g[0]}</b>　${E(c.item)}　<span class="mut sm">${E(c.date)}</span>${c.note?`<br>發現：${E(c.note)}`:''}${c.fix?`<br>對策：${E(c.fix)}`:''}</div>`};
 const latest=id=>[...new Map(by('tests',id).filter(t=>t.kind==='screen').sort(desc).reverse().map(t=>[t.item,t])).values()].sort(desc);
 function tests(s){const T=by('tests',s.id).sort(desc),G={},C=latest(s.id),old=T.filter(t=>t.kind==='screen'&&!C.includes(t));
@@ -271,7 +271,7 @@ const leave=()=>!dirtyS||confirm('剛才填的還沒儲存，要放棄嗎？');
 $('sd').addEventListener('cancel',e=>{if(!leave())e.preventDefault()});$('sd').addEventListener('close',()=>{F=null;dirtyS=false});
 function intake(id){const x=S.students.find(r=>r.id===id);if(!x)return;F={type:'student',id:x.id||null,sid:null};confirmDel=false;
  INTAKE.fill(x.raw||{},x.unnamed?{...x,name:''}:x);sd0=INTAKE.collect();
- $('stitle').textContent='編輯學員';$('coachOnly').innerHTML=`<h2>教練填的</h2><p class="mut">這一區不在學員的表單裡。</p><div class="two">${sel('status','狀態',x.status||'進行中',['進行中','暫停','結束'].map(v=>[v,v]))}${fld('start','開始日期',x.start??today(),'type="date"')}</div>${fld('gear','上課場地',x.gear)}${area('avoid','要避免的動作（會一直顯示在最上面）',x.avoid)}${fld('cleared','醫師同意運動的日期（需要時填）',x.cleared,'type="date"')}${x.joined?'':fld('email','Google Email（學員用這個登入，就會接上這筆資料）',x.email,'type="email" autocapitalize="off"')}${area('note','教練備註（學員看不到）',x.note)}`;
+ $('stitle').textContent='編輯學員';$('coachOnly').innerHTML=`<h2>教練填的</h2><p class="mut">這一區不在學員的表單裡。</p><div class="two">${sel('status','狀態',x.status||'進行中',['進行中','暫停','結束'].map(v=>[v,v]))}${fld('start','開始日期',x.start??today(),'type="date"')}</div>${fld('gear','上課場地',x.gear)}${area('avoid','要避免的動作（會一直顯示在最上面）',x.avoid)}${x.joined?'':fld('email','Google Email（學員用這個登入，就會接上這筆資料）',x.email,'type="email" autocapitalize="off"')}${area('note','教練備註（學員看不到）',x.note)}`;
  $('sdel').hidden=!x.id;$('sdel').textContent='刪除';$('ssv').disabled=false;dirtyS=false;$('sd').showModal();$('sd').scrollTop=0}
 $('sf').addEventListener('submit',async e=>{e.preventDefault();const f=F,bad=[...$('sf').elements].find(x=>x.offsetParent&&!x.checkValidity());if(bad){bad.scrollIntoView({block:'center'});bad.reportValidity();return}
  const old=S.students.find(r=>r.id===f.id),{id:_,...o}=old||{},c=INTAKE.collect(),id=f.id;
