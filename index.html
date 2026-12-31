@@ -42,7 +42,7 @@ button{min-height:52px;padding:0 20px;border:1px solid var(--line);border-radius
 <label class="f"><span>名字 <b class="rq">*</b></span><input id="name" autocomplete="name" maxlength="40"></label>
 <label class="f"><span>生理性別 <b class="rq">*</b></span><select id="sex"><option value="">請選擇</option><option>女</option><option>男</option></select></label>
 <div class="two"><label class="f"><span>出生年月日 <b class="rq">*</b></span><input id="birth" type="date" min="1920-01-01"></label><p class="age">年齡<output id="age" for="birth">－</output></p></div>
-<label class="f"><span>生活型態 <b class="rq">*</b></span><select id="job"><option value="">請選擇</option><option>久坐</option><option>久站或常走動</option><option>都有</option><option value="其他">其他，自己寫</option></select><input id="jobOther" aria-label="自己寫生活型態" placeholder="寫下你的生活型態" maxlength="60" hidden></label>
+<label class="f"><span>生活型態 <b class="rq">*</b></span><select id="job"><option value="">請選擇</option><option>久坐</option><option>久站或常走動</option><option>久站久坐都有</option><option value="其他">其他，自己寫</option></select><input id="jobOther" aria-label="自己寫生活型態" placeholder="寫下你的生活型態" maxlength="60" hidden></label>
 <label class="f"><span>LINE ID <b class="rq">*</b></span><input id="contact" autocapitalize="off"></label>
 <fieldset><legend>緊急聯絡人</legend><div class="two"><label class="f"><span>名字 <b class="rq">*</b></span><input id="emgN" autocomplete="off"></label><label class="f"><span>關係 <b class="rq">*</b></span><input id="emgR" autocomplete="off" placeholder="例如：母親"></label></div><label class="f"><span>電話 <b class="rq">*</b></span><input id="emgP" type="tel" autocomplete="off"></label></fieldset></section>
 <section><h2>你的目標</h2>
@@ -76,7 +76,7 @@ button{min-height:52px;padding:0 20px;border:1px solid var(--line);border-radius
 <p id="err" role="alert" hidden></p>
 <button class="go" id="go">送出</button><button type="button" id="cancel" hidden>取消修改</button></form>
 </div>
-<script src="supabase.js"></script><script src="shared.js?v=78727278"></script>
+<script src="supabase.js"></script><script src="shared.js?v=3818f1d1"></script>
 <script>{
 const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
@@ -126,7 +126,7 @@ const msg=t=>{$('msg').textContent=t;$('msg').hidden=!t};
 const PV=new URLSearchParams(location.search).has('preview');
 async function save(p,need){if(PV){me.profile=p;warn=need;dirty=false;tab='info';show();msg('預覽：學員送出後會看到這個畫面。這次填的沒有存起來。');scrollTo(0,0);return}$('go').disabled=true;try{await must(sb.rpc('save_my_profile',{p}));me.profile=p;warn=need;dirty=false;tab='info';show();msg('已送出，教練看得到了。之後可以隨時回來修改。');scrollTo(0,0)}
  catch{$('err').textContent='沒有送出成功，請確認網路後再按一次。你填的內容還在。';$('err').hidden=false}$('go').disabled=false}
-function edit(){const r=me.profile.raw||{};for(const e of $('fm').querySelectorAll('input,select,textarea')){if(!e.id||!(e.id in r))continue;if(e.type==='checkbox')e.checked=r[e.id]===true;else e.value=String(r[e.id])}
+function edit(){const r=me.profile.raw||{};for(const e of $('fm').querySelectorAll('input,select,textarea')){if(!e.id||!(e.id in r))continue;if(e.type==='checkbox')e.checked=r[e.id]===true;else e.value=e.id==='job'?jobNow(String(r.job)):String(r[e.id])}
  for(const e of document.querySelectorAll('.own'))if(e.value)e.hidden=false;$('jobOther').hidden=$('job').value!=='其他';document.dispatchEvent(new Event('change'));showAge();
  $('ok').checked=false;$('sign').value='';$('view').hidden=true;$('tabs').hidden=true;msg('');$('fm').hidden=false;$('cancel').hidden=!me.profile.name;dirty=false;scrollTo(0,0)}
 const row=(l,x)=>x?`<div><dt>${l}</dt><dd>${E(x)}</dd></div>`:'';
@@ -162,4 +162,4 @@ function preview(){const w=n=>{const d=new Date();d.setDate(d.getDate()-7*n);ret
   if(me.profile.name){$('hi').textContent=String(me.profile.name)+'，你好';show()}else edit()}
  catch{msg('現在讀不到資料。請確認網路，再重新打開這一頁；如果一直這樣，請告訴教練。')}})();
 
-}</script><script>(()=>{const V='78727278';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='3818f1d1';let n=0;const ck=async()=>{try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
