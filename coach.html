@@ -149,7 +149,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizin
 <label class="f" id="limitL" hidden><span>請簡單描述醫囑</span><input id="limit" placeholder="例如：手術後 3 個月內不能跑跳" maxlength="120"></label></section>
 <section><h2>還有什麼想讓教練知道？</h2><label class="f">想說的話<textarea id="note" rows="2"></textarea></label></section>
 </div><section id="coachOnly"></section><div class="btns sbar"><button type="button" class="bad" id="sdel" data-a="del" style="margin-inline-end:auto">刪除</button><button type="button" data-a="sclose">取消</button><button class="go" id="ssv">儲存</button></div></form></dialog><div id="toast" role="status" hidden></div>
-<script src="supabase.js"></script><script src="shared.js?v=b0e782ff"></script><script src="coach.js?v=b0e782ff"></script>
+<script src="supabase.js"></script><script src="shared.js?v=2c8d32a9"></script><script src="coach.js?v=2c8d32a9"></script>
 <script>const INTAKE=(()=>{const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
 symptoms:['胸口、脖子、下巴或手臂會痛或悶','休息、躺著或輕鬆活動就會喘，或特別累','頭暈或昏倒過','腳踝水腫','心跳很快或不規則','走路時小腿痛，休息就好',NONE],
@@ -314,14 +314,16 @@ const latest=id=>[...new Map(by('tests',id).filter(t=>t.kind==='screen').sort(de
 // 檢測評估：從完整清單選配出這位學員的檢測組合（Jacob 2027-01-01）。順序由小而大
 const CATS=['身體組成','關節活動度','動作篩檢','肌力','爆發力','速度敏捷','心肺耐力'];
 // 關節活動度（Jacob 2027-01-01）：部位 → 平面 → 方向。[代號, 部位, 存檔時的開頭, [[平面, [[代號, 方向, 不分左右]]]]]
-const ROM=[['s','肩關節','肩',[['矢狀面',[['fl','屈曲'],['ex','伸展']]],['額狀面',[['ab','外展'],['ad','內收']]],['水平面',[['ir','內旋'],['er','外旋'],['hb','水平外展'],['hd','水平內收']]]]],
+const ROM=[['c','頸椎','頸椎',[['矢狀面',[['fl','屈曲',1],['ex','伸展',1]]],['額狀面',[['lf','側屈']]],['水平面',[['ro','旋轉']]]]],
+ ['s','肩關節','肩',[['矢狀面',[['fl','屈曲'],['ex','伸展']]],['額狀面',[['ab','外展'],['ad','內收']]],['水平面',[['ir','內旋'],['er','外旋'],['hb','水平外展'],['hd','水平內收']]]]],
+ ['e','肘關節','肘',[['矢狀面',[['fl','屈曲'],['ex','伸展']]],['水平面',[['pr','旋前'],['su','旋後']]]]],
  ['w','腕關節','腕',[['矢狀面',[['fl','屈曲'],['ex','伸展']]],['額狀面',[['rd','橈偏'],['ud','尺偏']]]]],
  ['t','胸椎','胸椎',[['矢狀面',[['fl','屈曲',1],['ex','伸展',1]]],['額狀面',[['lf','側屈']]],['水平面',[['ro','旋轉']]]]],
  ['h','髖關節','髖',[['矢狀面',[['fl','屈曲'],['ex','伸展']]],['額狀面',[['ab','外展'],['ad','內收']]],['水平面',[['ir','內旋'],['er','外旋']]]]],
  ['k','膝關節','膝',[['矢狀面',[['fl','屈曲'],['ex','伸展']]]]],
  ['a','踝關節','踝',[['矢狀面',[['df','背屈'],['pf','蹠屈']]],['額狀面',[['iv','內翻'],['ev','外翻']]]]]];
 // [代號, 顯示名稱, 分類, 記錄方式 num 一個數字／lr 左右／lift 肌力／dj 高度和 RSI／light 燈號和文字, 單位, 怎樣算進步, 存檔用的項目名稱, 關節的部位]
-const ITEMS=[['mm','肌肉量','身體組成','num','kg','high'],['bf','體脂率','身體組成','num','%','none'],
+const ITEMS=[['mm','肌肉','身體組成','num','kg','high','肌肉量'],['bf','體脂','身體組成','num','%','none','體脂率'],
  ...ROM.flatMap(([p,,pre,pl])=>pl.flatMap(([,m])=>m.map(([k,n,one])=>['j_'+p+k,pre+n,'關節活動度',one?'num':'lr','°','high']))),
  ['bs','摸背測試','關節活動度','lr','cm','high','','標準測試'],['th','Thomas 測試','關節活動度','lr','°','low','','標準測試'],
  ['fms','FMS','動作篩檢','light'],['sq','深蹲','肌力','lift','kg','high'],['bp','臥推','肌力','lift','kg','high'],['dl','硬舉','肌力','lift','kg','high'],['gr','握力','肌力','lr','kg','high'],
@@ -352,6 +354,14 @@ const TIP={mm:['做法：同一台機器、同一時段，測前排尿，不要�
  j_sad:['姿勢：站姿，手臂伸直','0 度：手臂自然垂在身體旁邊','怎麼算：從身體前面往另一側移，上臂偏離垂直線的角度'],
  j_sir:['姿勢：仰臥，上臂打開 90 度，手肘彎 90 度','0 度：前臂垂直指向天花板','怎麼算：掌心往腳的方向倒，前臂偏離垂直線的角度。肩膀離床就停'],
  j_ser:['姿勢：仰臥，上臂打開 90 度，手肘彎 90 度','0 度：前臂垂直指向天花板','怎麼算：手背往頭的方向倒，前臂偏離垂直線的角度。拱腰就停'],
+ j_cfl:['姿勢：坐姿，背靠椅背，眼睛平視','0 度：頭擺正，頭側面的中線垂直地面','怎麼算：低頭，下巴往胸口靠，頭偏離垂直線的角度。上背離開椅背就停'],
+ j_cex:['姿勢：坐姿，背靠椅背，眼睛平視','0 度：頭擺正，頭側面的中線垂直地面','怎麼算：抬頭看天花板，頭偏離垂直線的角度。上背往後彎就停'],
+ j_clf:['姿勢：坐姿，背靠椅背，眼睛平視','0 度：鼻子和胸口中線成一直線','怎麼算：耳朵往肩膀靠，頭偏離中線的角度。肩膀聳起來或臉轉動就停'],
+ j_cro:['姿勢：坐姿，背靠椅背，眼睛平視','0 度：鼻尖朝正前方','怎麼算：從頭頂看，鼻尖轉離正前方的角度。肩膀跟著轉就停'],
+ j_efl:['姿勢：仰臥，上臂貼著身體，掌心朝上','0 度：手肘完全伸直','怎麼算：手往肩膀彎，手肘彎曲的角度。上臂離開床面就停'],
+ j_eex:['姿勢：仰臥，上臂下面墊毛巾，掌心朝上，手臂放鬆','0 度：手肘完全伸直','怎麼算：差 5 度才伸直，寫 -5；超過伸直 5 度，寫 5'],
+ j_epr:['姿勢：坐姿，上臂貼身體，手肘彎 90 度，手握一支筆','0 度：拇指朝上，筆垂直地面','怎麼算：掌心轉向地板，筆偏離垂直線的角度。手肘離開身體就停'],
+ j_esu:['姿勢：坐姿，上臂貼身體，手肘彎 90 度，手握一支筆','0 度：拇指朝上，筆垂直地面','怎麼算：掌心轉向天花板，筆偏離垂直線的角度。手肘離開身體就停'],
  j_wfl:['姿勢：坐姿，前臂平放桌上、掌心朝下，手掌懸在桌邊，手指放鬆','0 度：手背和前臂成一直線','怎麼算：手掌往下彎的角度。前臂離開桌面就停'],
  j_wex:['姿勢：坐姿，前臂平放桌上、掌心朝下，手掌懸在桌邊，手指放鬆','0 度：手背和前臂成一直線','怎麼算：手掌往上翹的角度。前臂離開桌面就停'],
  j_wrd:['姿勢：坐姿，前臂平放桌上、掌心朝下','0 度：中指和前臂中線成一直線','怎麼算：手掌往拇指那側偏的角度。前臂跟著動就停'],
@@ -394,7 +404,7 @@ const menuOfS=s=>({sel:[],cus:[],...(s.menu||{})});
 const cusAll=()=>{const m=new Map();for(const s of S.students)for(const c of menuOfS(s).cus)if(!m.has(c.k)||(c.at||0)>(m.get(c.k).at||0))m.set(c.k,{item:c.name,part:'',...c});return[...m.values()]};
 const customs=()=>cusAll().filter(c=>!c.of);
 // 跳躍的欄位：內建高度（DJ 多 RSI），加上自己加的指標（of＝哪個跳躍）
-const mets=x=>cusAll().filter(c=>c.of===x.k).map(c=>({f:c.k,name:c.name,unit:c.unit,better:c.better,time:c.time,tip:c.tip,item:x.name+' '+c.name}));
+const mets=x=>cusAll().filter(c=>c.of===x.k).map(c=>({f:c.k,name:c.name,unit:c.unit,better:c.better,time:c.time,tip:c.tip,item:x.item+' '+c.name}));
 const jf=x=>[{f:'h',name:'高度',unit:'cm',better:'high',item:x.k==='cmj'?'反向跳躍（CMJ）高度':x.item+' 高度'},...(x.k==='dj'?[{f:'i',name:'RSI',unit:'',better:'high',item:'DJ RSI'}]:[]),...mets(x)];
 const allItems=()=>[...ITEMS,...customs()],catsOf=a=>[...CATS,...new Set(a.map(x=>x.cat).filter(c=>!CATS.includes(c)))];
 // 先選項目、再選指標（Jacob 2027-01-01 16:59）：按指標，項目一起亮；項目的最後一個指標關掉，項目也關。
@@ -438,16 +448,16 @@ function drawPick(){const s=stu(),A=allItems(),sc=$('dlg').scrollTop,op=(l=>[l.f
  $('dlg').innerHTML=`<form id="bx" novalidate><h2 tabindex="-1">${BX.rec?'新增檢測項目':'選檢測項目'}</h2>${need.length?`<div class="nd">${need.map(([k,l])=>`<section><h4>${k}</h4>${l.map(x=>`<p class="dot">${E(x)}</p>`).join('')}</section>`).join('')}</div>`:''}
  ${catsOf(A).map(c=>{const a=A.filter(x=>x.cat===c),n=a.filter(x=>BX.sel.has(x.k)).length,cnt=`<small data-n="${E(c)}">${n?'已選 '+n:''}</small>`,own=a.filter(x=>x.k.startsWith('c_')),std=a.filter(x=>!x.k.startsWith('c_'));if(!a.length)return'';
   const am=x=>`<button type="button" class="pk ad" data-k="am" data-i="${E(x.k)}" aria-label="${E(x.name)} 新增指標">＋ 指標</button>`,mb=(x,f,n,on)=>`<button type="button" class="pk" data-k="met" data-i="${E(x.k)}" data-f="${E(f)}" aria-label="${E(x.name+' '+n)}" aria-pressed="${on}">${E(n)}</button>`,
-   row=x=>`<div class="mx"><b class="nm${BX.sel.has(x.k)?' on':''}" data-n1="${E(x.k)}">${E(x.name)}</b><div class="pks">${baseOf(x).map(b=>mb(x,b.f,b.name,bon(BX.sel,x,b.f))).join('')}${mets(x).map(m=>mb(x,m.f,m.name,BX.sel.has(m.f))).join('')}${am(x)}</div></div>`;
+   row=(x,nm)=>`<div class="mx"><b class="nm${BX.sel.has(x.k)?' on':''}" data-n1="${E(x.k)}">${E(x.name)}</b><div class="pks">${baseOf(x).map(b=>mb(x,b.f,b.name,bon(BX.sel,x,b.f))).join('')}${mets(x).map(m=>mb(x,m.f,m.name,BX.sel.has(m.f))).join('')}${nm===true?'':am(x)}</div></div>`,jr=x=>row(x,true);
   const nj=p=>{const n=[...BX.sel].filter(k=>k.startsWith('j_'+p)).length;return n?'已選 '+n:''},
    // 標準測試永遠放最後、也是下拉、可以自己加（Jacob 2027-01-01 17:22）
    jt=(p,name,n,h,btn='')=>`<details class="jt" data-p="${p}"${op.includes(p)?' open':''}><summary>${name}${btn}<small data-j="${p}">${n}</small><i aria-hidden="true">▾</i></summary>${h}</details>`,cn=l=>{const n=l.filter(x=>BX.sel.has(x.k)).length;return n?'已選 '+n:''},free=own.filter(x=>!x.part),test=[...std,...own].filter(x=>x.part),
-   rom=()=>ROM.map(([p,name,,pl])=>{const l=std.filter(x=>x.k.startsWith('j_'+p));return jt(p,name,nj(p),pl.map(([t,m])=>`<div class="pl"><span>${t}</span><div class="pks">${m.map(([k,n])=>chip({k:'j_'+p+k,name:n},name+n)).join('')}</div></div>`).join('')+l.filter(x=>mets(x).length).map(row).join('')+`<div class="mr">${am(l.find(x=>x.k===BX.last)||l.find(x=>BX.sel.has(x.k))||l[0])}</div>`)}).join('')+(free.length?jt('o','自己新增',cn(free),free.map(row).join('')):'')+jt('z','標準測試',cn(test),test.map(row).join(''),`<button type="button" class="pk ad" data-k="new" data-c="${E(c)}" data-pt="標準測試">＋ 項目</button>`);
-  return `<details class="ct" data-p="${E(c)}"${op.includes(c)?' open':''}><summary><h3>${E(c)}</h3><button type="button" class="pk ad" data-k="new" data-c="${E(c)}">＋ 項目</button>${cnt}<i aria-hidden="true">▾</i></summary><div class="cb">${c==='關節活動度'?rom():a.map(row).join('')}</div></details>`}).join('')}
+   rom=()=>ROM.map(([p,name,,pl])=>{const l=std.filter(x=>x.k.startsWith('j_'+p));return jt(p,name,nj(p),pl.map(([t,m])=>`<div class="pl"><span>${t}</span><div class="pks">${m.map(([k,n])=>chip({k:'j_'+p+k,name:n},name+n)).join('')}</div></div>`).join('')+l.filter(x=>mets(x).length).map(jr).join(''))}).join('')+(free.length?jt('o','自己新增',cn(free),free.map(jr).join('')):'')+jt('z','標準測試',cn(test),test.map(jr).join(''),`<button type="button" class="pk ad" data-k="new" data-c="${E(c)}" data-pt="標準測試">＋ 項目</button>`);
+  return `<details class="ct" data-p="${E(c)}"${op.includes(c)?' open':''}><summary><h3>${E(c)}</h3>${c==='關節活動度'?'':`<button type="button" class="pk ad" data-k="new" data-c="${E(c)}">＋ 項目</button>`}${cnt}<i aria-hidden="true">▾</i></summary><div class="cb">${c==='關節活動度'?rom():a.map(row).join('')}</div></details>`}).join('')}
  <div class="btns stick ed">${cusAll().length?'<button type="button" data-k="edl">編輯</button>':''}<button type="button" data-k="bye">${BX.rec?'返回':'取消'}</button><button class="go" id="bxs">${BX.rec?'加入':'儲存組合'}</button></div></form>`;$('dlg').scrollTop=sc;BX.op=null;BD=JSON.stringify([...BX.sel].sort())!==BX.was}
 function cusBox(k,cat,pt){const c=cusAll().find(x=>x.k===k)||{cat,part:pt},cs=catsOf(allItems()),back={id:BX.id,sel:[...BX.sel],op:BX.back?.op||opOf(),rec:BX.rec||BX.back?.rec};BX={m:'cus',id:BX.id,k:k||'',back,part:c.part||''};BD=false;
  $('dlg').innerHTML=`<form id="bx" novalidate><h2>${c.of?'編輯指標':k?'編輯項目':'新增項目'}</h2><label>項目名稱<input id="c-name" value="${E(c.name)}" maxlength="30" autocomplete="off"></label>
- <label${c.of?' hidden':''}>分類標題<select id="c-cat">${cs.map(x=>`<option ${x===c.cat?'selected':''}>${E(x)}</option>`).join('')}<option value="+">新的分類，自己寫</option></select></label><label id="c-nl" hidden>新分類的名稱<input id="c-new" maxlength="20" autocomplete="off"></label>
+ <label${c.of?' hidden':''}>分類標題<select id="c-cat">${cs.map(x=>`<option value="${E(x)}" ${x===c.cat?'selected':''}>${E(x)}${x==='關節活動度'&&!(k&&x===c.cat&&!c.part)?'（標準測試）':''}</option>`).join('')}<option value="+">新的分類，自己寫</option></select></label><label id="c-nl" hidden>新分類的名稱<input id="c-new" maxlength="20" autocomplete="off"></label>
  <div class="how"><span class="lb">記錄方式</span><div class="ur"><select id="c-rec" aria-label="記錄方式"${c.of?' disabled':''}><option value="n">填寫數值</option><option value="t"${c.time?' selected':''}>填幾分幾秒</option></select><input id="c-unit" value="${E(c.unit)}" maxlength="10" aria-label="單位" placeholder="單位，例如 秒、下、kg" autocomplete="off"></div><label class="lrc"${c.of?' hidden':''}><input id="c-lr" type="checkbox" ${c.kind==='lr'?'checked':''}>左右分開記</label></div>
  <label>怎樣算進步<select id="c-better">${[['high','數值越大越好'],['low','數值越小越好'],['none','不判斷好壞']].map(x=>`<option value="${x[0]}" ${x[0]===c.better?'selected':''}>${x[1]}</option>`).join('')}</select></label>
  ${c.of?'':`<label>說明（可以不填，會放進「檢測動作示例」）<textarea id="c-tip" rows="3" maxlength="300" placeholder="一行寫一點，例如&#10;姿勢：側躺，上腳放椅子上&#10;記錄：撐到動作跑掉的時間">${E(c.tip)}</textarea></label>`}
@@ -458,7 +468,7 @@ function cusSync(){$('c-nl').hidden=$('c-cat').value!=='+';const t=$('c-rec').va
 function metBox(k,of){const c=cusAll().find(x=>x.k===k)||{},A=allItems(),x=A.find(y=>y.k===(c.of||of)),back=BX.m==='rec'?{rec:{id:BX.id,date:BX.date,draft:draftOf()},direct:true}:BX.m==='edl'?BX.back:{id:BX.id,sel:[...BX.sel],op:opOf(),rec:BX.rec};
  BX={m:'met',id:BX.id,k:k||'',back};BD=false;
  $('dlg').innerHTML=`<form id="bx" novalidate><h2>${k?'編輯指標':'新增指標'}</h2><label>指標名稱<input id="m-name" value="${E(c.name)}" maxlength="30" placeholder="例如 峰值功率" autocomplete="off"></label>
- <label>分類標題<select id="m-cat">${catsOf(A).filter(t=>A.some(y=>y.cat===t)).map(t=>`<option ${t===x?.cat?'selected':''}>${E(t)}</option>`).join('')}</select></label>
+ <label>分類標題<select id="m-cat">${catsOf(A).filter(t=>A.some(y=>y.cat===t)&&(t!=='關節活動度'||x?.cat===t)).map(t=>`<option ${t===x?.cat?'selected':''}>${E(t)}</option>`).join('')}</select></label>
  <label>測驗項目<select id="m-of"></select></label>
  <div class="how"><span class="lb">記錄方式</span><div class="ur"><select id="m-rec" aria-label="記錄方式"><option value="n">填寫數值</option><option value="t"${c.time?' selected':''}>填幾分幾秒</option></select><input id="m-unit" value="${E(c.unit)}" maxlength="10" aria-label="單位" placeholder="單位，例如 W、m/s" autocomplete="off"></div></div>
  <label>怎樣算進步<select id="m-better">${[['high','數值越大越好'],['low','數值越小越好'],['none','不判斷好壞']].map(t=>`<option value="${t[0]}" ${t[0]===c.better?'selected':''}>${t[1]}</option>`).join('')}</select></label>
@@ -505,7 +515,7 @@ async function bxSave(){const s=stu(),b=$('bxs');
  if(BX.m==='pick'){const m=menuOfS(s),n=allItems().filter(x=>BX.sel.has(x.k)).length,rec=BX.rec;b.disabled=true;if(await run(()=>keepMenu(s,{sel:[...BX.sel],cus:[...m.cus,...cusAll().filter(c=>BX.sel.has(c.of||c.k)&&!m.cus.some(y=>y.k===c.k))]}))){BD=false;if(rec)return recBox(rec.id,rec.date,rec.draft);$('dlg').close();say(n?`已存好 ${n} 個項目`:'組合已清空')}else b.disabled=false;return}
  if(BX.m==='cus'){const v=i=>$(i).value.trim(),name=v('c-name'),cat=$('c-cat').value==='+'?v('c-new'):$('c-cat').value,kind=$('c-lr').checked?'lr':'num';
   if(!name)return bxErr('請寫項目的名稱。',$('c-name'));if(!cat)return bxErr('請寫新分類的名稱。',$('c-new'));const me=cusAll().find(x=>x.k===BX.k);if(me?.of?jf(ITEMS.find(x=>x.k===me.of)).some(f=>f.f!==BX.k&&f.name===name):allItems().some(x=>x.k!==BX.k&&(x.name===name||x.item===name)))return bxErr('已經有同名的項目，請換一個名稱。',$('c-name'));
-  const c={...(me?.of?{of:me.of}:{}),k:BX.k||'c_'+nid().slice(0,8),name,cat,part:cat==='關節活動度'?BX.part:'',kind,unit:$('c-rec').value==='t'?'秒':v('c-unit'),time:$('c-rec').value==='t',tip:$('c-tip')?.value.trim()||'',better:$('c-better').value,at:Date.now()},back=BX.back;b.disabled=true;
+  const c={...(me?.of?{of:me.of}:{}),k:BX.k||'c_'+nid().slice(0,8),name,cat,part:cat==='關節活動度'?(me?.cat===cat?BX.part:'標準測試'):'',kind,unit:$('c-rec').value==='t'?'秒':v('c-unit'),time:$('c-rec').value==='t',tip:$('c-tip')?.value.trim()||'',better:$('c-better').value,at:Date.now()},back=BX.back;b.disabled=true;
   const hold=BX.k?S.students.filter(x=>menuOfS(x).cus.some(y=>y.k===c.k)):[s];
   if(await run(async()=>{for(const x of hold){const m=menuOfS(x);await keepMenu(x,{...m,cus:[...m.cus.filter(y=>y.k!==c.k),c]})}}))pickBox(back.id,BX.k?back.sel:[...back.sel,c.k],[...back.op,cat,...(cat==='關節活動度'?[c.part?'z':'o']:[])],back.rec);else b.disabled=false;return}
  if(BX.m==='met'){const v=i=>$(i).value.trim(),name=v('m-name'),of=$('m-of').value,x=allItems().find(y=>y.k===of),t=$('m-rec').value==='t',bk=BX.back;if(!name)return bxErr('請寫指標名稱。',$('m-name'));if(!x)return bxErr('請選測驗項目。',$('m-of'));if((x.kind==='jump'?jf(x):mets(x)).some(f=>f.f!==BX.k&&f.name===name))return bxErr('這個測驗已經有同名的指標。',$('m-name'));
@@ -539,10 +549,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-k]')
  else if(k==='am')metBox('',b.dataset.i);
  else if(k==='fm'){const on=b.getAttribute('aria-pressed')==='true';$('bx').querySelectorAll(`[data-m="${b.dataset.m}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b&&!on));fmDraw(true);BD=true;BX.sure=false}
  else if(k==='ddel'){if(!BX.del){BX.del=true;b.textContent='再按一次，刪除這一整次';return}b.disabled=true;if(await run(async()=>{for(const t of by('tests',BX.id).filter(t=>t.date===BX.date))await db.doc('tests/'+t.id).delete(true);await COACH.load()})){BD=false;$('dlg').close();say('已刪除這次檢測')}else b.disabled=false}
- else if(k==='cdel'){if(!BX.sure){BX.sure=true;b.textContent='再按一次刪除，成績會留著';return}const i=BX.k,bk=BX.back;b.disabled=true;if(await run(async()=>{for(const x of S.students.filter(x=>menuOfS(x).cus.some(y=>y.k===i)||menuOfS(x).sel.includes(i))){const m=menuOfS(x);await keepMenu(x,{sel:m.sel.filter(y=>y!==i&&!m.cus.some(z=>z.k===y&&z.of===i)),cus:m.cus.filter(y=>y.k!==i&&y.of!==i)})}}))pickBox(bk.id,bk.sel.filter(y=>y!==i),bk.op,bk.rec);else b.disabled=false}});
+ else if(k==='cdel'){if(!BX.sure){BX.sure=true;const c=cusAll().find(y=>y.k===b.dataset.i||y.k===BX.k),n=c.of?allItems().find(y=>y.k===c.of)?.item+' '+c.name:c.item;b.textContent=S.students.some(y=>by('tests',y.id).some(t=>t.item===n||!c.of&&t.item.startsWith(n+' ')))?'再按一次刪除（測過的數值不會刪）':'再按一次刪除';return}const i=BX.k,bk=BX.back;b.disabled=true;if(await run(async()=>{for(const x of S.students.filter(x=>menuOfS(x).cus.some(y=>y.k===i)||menuOfS(x).sel.includes(i))){const m=menuOfS(x);await keepMenu(x,{sel:m.sel.filter(y=>y!==i&&!m.cus.some(z=>z.k===y&&z.of===i)),cus:m.cus.filter(y=>y.k!==i&&y.of!==i)})}}))pickBox(bk.id,bk.sel.filter(y=>y!==i),bk.op,bk.rec);else b.disabled=false}});
 // 檢測動作示例（Jacob 2027-01-01）：說明和動畫放在這裡，檢測畫面只留填寫的格子。
 // GIF 是自己畫的（gif_src/，畫法同「珍妮佛的訓練課表」），檔名＝項目代號；體脂率和肌肉量共用一張
-const GIFV='a491f3d4',GIF=new Set('as bp bs cmj dj dl ds gr hs ift il j_adf j_aev j_aiv j_apf j_hab j_had j_her j_hex j_hfl j_hir j_kex j_kfl j_sab j_sad j_ser j_sex j_sfl j_shb j_shd j_sir j_tex j_tfl j_tlf j_tro j_wex j_wfl j_wrd j_wud mm pa r24 rs s300 sj sm sp sq th tp'.split(' ')),gifOf=k=>k==='bf'?'mm':GIF.has(k)?k:'';
+const GIFV='951d4fb9',GIF=new Set('as bp bs cmj dj dl ds gr hs ift il j_adf j_aev j_aiv j_apf j_cex j_cfl j_clf j_cro j_eex j_efl j_epr j_esu j_hab j_had j_her j_hex j_hfl j_hir j_kex j_kfl j_sab j_sad j_ser j_sex j_sfl j_shb j_shd j_sir j_tex j_tfl j_tlf j_tro j_wex j_wfl j_wrd j_wud mm pa r24 rs s300 sj sm sp sq th tp'.split(' ')),gifOf=k=>k==='bf'?'mm':GIF.has(k)?k:'';
 function guideBox(){const A=allItems(),one=(k,name,text)=>`<details class="gi"${gifOf(k)?` data-y="${k}"`:''}><summary>${E(name)}<i aria-hidden="true">▾</i></summary><div>${gifOf(k)?'<div class="yt"></div>':''}${text}</div></details>`,it=x=>one(x.k,x.name,tipOf(x)+mets(x).filter(m=>m.tip).map(m=>`<div class="tip"><p><b>${E(m.name)}</b><span>${E(m.tip)}</span></p></div>`).join('')),
   sub=(n,h)=>`<details class="jt"><summary>${n}<i aria-hidden="true">▾</i></summary>${h}</details>`,
   body=c=>{const a=A.filter(x=>x.cat===c);if(c==='動作篩檢')return tipOf(a.find(x=>x.k==='fms'))+FM.map(f=>one(f[0],f[1],`<div class="tip"><p>${E(FMTIP[f[0]])}</p></div>`)).join('')+a.filter(x=>x.k!=='fms').map(it).join('');
@@ -648,4 +658,4 @@ async function start(d){d=d||{};if(d.q)$('q').value=d.q;if(d.tab)tab=d.tab;if(d.
   ()=>{clearTimeout(late);$('msg').hidden=false;$('msg').textContent='讀取中斷了，請重新打開這一頁。'})}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,fs:$('fs').value,tab,F,v:F?vals():null}));
 hot?.ready?hot.ready(start):start(hot?.data);
-}</script><script>(()=>{const V='b0e782ff';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='2c8d32a9';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
