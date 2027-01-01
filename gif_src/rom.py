@@ -48,9 +48,9 @@ def srot(sg,V):
     c.d.line([(262*S,44*S),(262*S,322*S)],fill='#c3cfca',width=2*S);view(c,'側面・仰臥');c.tx((276,24),'從頭頂看',z=15,a='lm');x,y=c.at((o[0],o[1]));c.tx((x+34,y+46),'手肘在這',z=13);c.d.line([(x*S,(y+4)*S),((x+10)*S,(y+36)*S)],fill='#4c5a61',width=int(1.5*S));return c
   return f
 def cross(c,cx,Y=222): # 床、身體（胸口朝上）、另一邊手臂；頭最後用 crown 畫，因為離你最近
-  c.box(cx-92,Y+25,cx+40,Y+38,BED,5)
-  for x in(cx-74,cx+20):c.box(x-4,Y+36,x+4,330,EQ)
-  sarm(c,(cx-42,Y+6),-91,th=0);c.limb((cx-42,Y+6),(cx-62,Y+6.5),19,17,SHF)
+  c.box(cx-152,Y+25,cx+40,Y+38,BED,5)
+  for x in(cx-134,cx+20):c.box(x-4,Y+36,x+4,330,EQ)
+  sarm(c,(cx-42,Y+14),-94,b=-91,th=0);c.limb((cx-40,Y+12),(cx-63,Y+15.5),19,16,SHF)
   c.blob([(cx-50,Y-2),(cx-34,Y-17),(cx-12,Y-24),(cx+12,Y-24),(cx+34,Y-17),(cx+50,Y-2),(cx+48,Y+17),(cx+28,Y+25),(cx-28,Y+25),(cx-48,Y+17)],SH,2);c.ln((cx,Y-20),(cx,Y-12),1.6,SHF)
 def crown(c,cx,Y=222): # 從頭頂看的頭：臉朝天花板
   c.el((cx-16,Y+3),3.2,5,SKF);c.el((cx+16,Y+3),3.2,5,SKF);c.ci((cx,Y+2),16.5,SK);c.ci((cx,Y-15),3.4,SK);c.blob([(cx-16,Y-3),(cx-9,Y-9),(cx,Y-10.5),(cx+9,Y-9),(cx+16,Y-3),(cx+17,Y+9),(cx+9,Y+19),(cx-9,Y+19),(cx-17,Y+9)],HAIR,2);c.ci((cx+2,Y+3),2.6,'#4a352b')
@@ -88,9 +88,12 @@ def spine(sg,A1): # 腰靠著矮椅背不動
     X=400 if sg>0 else 380;c.tx((X,112),f'{round(abs(a1))}°',INK,34);x,y=c.at((168,232));c.tx((x-8,y),'腰靠椅背不動',z=14,a='rm');view(c,'側面・坐姿');return c
   return f
 def tlf(u):
-  c=C(1.14,-46,-32);ground(c);t=rep(u);a1=26*t;x=230;stool(c,x,251)
-  for z in(-1,1):
-    k=(x+z*17,250);an=(x+z*17,300);shank(c,(k[0],252),(x+z*16,297),1);c.blob([(x+z*16+p,q) for p,q in((-6,292),(6,292),(7.5,306),(6,312),(-6,312),(-7.5,306))],SHOEF,2);c.ln((x+z*16-5.5,311),(x+z*16+5.5,311),3,'#ffffff');c.limb((x+z*11,240),k,23,20,PTF)
+  c=C(1.14,-46,-32);ground(c);t=rep(u);a1=26*t;x=230
+  for z in(-1,1): # 小腿和腳在椅子前面（離你比較遠），先畫
+    f=(x+z*23,298);c.limb((x+z*21,256),f,14,9,SKF);c.blob([(f[0]+p,q) for p,q in((-5.5,291),(5.5,291),(7,303),(5.5,310),(-5.5,310),(-7,303))],SHOEF,2);c.ln((f[0]-5,309),(f[0]+5,309),3,'#ffffff');c.ln((f[0],293),(f[0],300),1.6,'#cfd8da')
+  c.box(x-62,251,x+62,262,EQ,4)
+  for z in(-54,54):c.box(x+z-4,260,x+z+4,314,EQ)
+  for z in(-1,1):c.limb((x+z*11,241),(x+z*20,245),22,15,PTF)
   P=chain((x,238),0,a1);sh=P[-1];hd=pol(sh,a1*1.05,28);c.limb(sh,mix(sh,hd,.65),12,11,SKF)
   L,R=pol(sh,a1-90,22),pol(sh,a1+90,22)
   for q,z in((L,-1),(R,1)):

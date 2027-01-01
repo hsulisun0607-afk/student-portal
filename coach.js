@@ -30,9 +30,13 @@ const COACH=(()=>{const subs={},rows=new Map(),recs=new Map();let D={students:[]
  const db={doc:p=>{const[k,id]=p.split('/');return{set:(o,quiet)=>set(k,id,o,quiet),delete:quiet=>del(k,id,quiet)}},collection:k=>({onSnapshot:f=>{subs[k]=f;f(snap(k))}})};
  const dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}};
  const $=i=>document.getElementById(i);
+ // 歡迎畫面（Jacob 2027-01-02 02:08：電腦版也要有）：每次新開分頁或重新登入顯示一次，重新整理不會；從學員頁的歡迎畫面按「教練後台」過來就不再問一次
+ const hello=L=>new Promise(go=>{try{if(sessionStorage.getItem('hello'))return go();sessionStorage.setItem('hello','1')}catch{return go()}const s=document.createElement('section');s.className='hello';
+  s.innerHTML='<h2 tabindex="-1">嗨！禮舜</h2><p>請選擇接下來要前往的頁面。</p><button type="button" class="goto main"><span><b>教練後台</b><small>管理學員、檢測與課表</small></span><i aria-hidden="true">→</i></button><a class="goto" href="./?preview"><span><b>預覽學員畫面</b><small>查看學員登入後看到的內容</small></span><i aria-hidden="true">→</i></a>';
+  $('msg').hidden=true;$('login').after(s);L.then(()=>{const d=D.students.find(x=>!x.d.joined);if(d)s.querySelector('a').href='./?preview='+encodeURIComponent(d.id)}).catch(()=>{});s.querySelector('button').onclick=()=>{s.remove();$('msg').hidden=false;go()}});
  const ready=(async()=>{const{data:{session}}=await sb.auth.getSession();$('gin').addEventListener('click',()=>signIn());$('out').addEventListener('click',signOut);
   const stop=t=>{$('msg').hidden=true;$('login').hidden=false;$('lmsg').textContent=t;return new Promise(()=>{})};
   if(!session)return stop('請用教練的 Google 帳號登入。');$('out').hidden=false;
   if(!await must(sb.rpc('is_coach'))){return stop('這個帳號不是教練。請登出後，換教練的 Google 帳號。')}
-  await load();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dlg').open&&!$('sd').open)load().catch(()=>{})});return db})();
+  const L=load();L.catch(()=>{});await hello(L);await L;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dlg').open&&!$('sd').open)load().catch(()=>{})});return db})();
  window.claude={use:n=>n==='db'?ready:Promise.resolve(n==='downloads'?dl:null)};return{load}})();

@@ -7,7 +7,7 @@ const jobNow=x=>x==='都有'?'久站久坐都有':x; // 舊選項改名，之前
 const cleanProfile=p=>{const o={};for(const f of PROFILE)if(p&&p[f]!=null&&typeof p[f]!=='object')o[f]=String(p[f]);if(o.job)o.job=jobNow(o.job);return o};
 const inLine=/\bLine\//i.test(navigator.userAgent);
 const signIn=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});
-const signOut=async()=>{await sb.auth.signOut();location.href=location.pathname};
+const signOut=async()=>{await sb.auth.signOut();try{sessionStorage.removeItem('hello')}catch{}location.href=location.pathname};
 const must=async q=>{const{data,error}=await q;if(error)throw error;return data};
 
 // 表單裡每一格屬於哪一題
