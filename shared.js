@@ -22,3 +22,10 @@ for(const t of['input','change'])document.addEventListener(t,markDates);addEvent
 const handOf=d=>d==='左'?'左手上 / 右手下':'右手上 / 左手下',sideName=(item,d)=>item==='摸背測試'?handOf(d):d,itemName=t=>String(t).replace(/^肌肉量(?= |$)/,'肌肉').replace(/^體脂率(?= |$)/,'體脂').replace(/^摸背測試 ([左右])$/,(_,d)=>'摸背測試（'+handOf(d)+'）');
 // 60 秒以上寫成幾分幾秒
 const secs=(v,u)=>u==='秒'&&+v>=60?`${Math.floor(v/60)} 分 ${Math.round(v%60*100)/100} 秒`:`${v} ${u}`;
+// 換算 1RM：NSCA《Essentials》Table 17.7 的 %1RM，只算到 10 下
+const PCT=[,100,95,93,90,87,85,83,80,77,75],est=(w,n)=>w>0&&PCT[n]?Math.round(w/PCT[n]*200)/2:0;
+const estOf=t=>{const m=/ ([\d.]+) kg 次數$/.exec(t.item);return m?est(+m[1],+t.value):/ 3RM$/.test(t.item)?est(+t.value,3):0};
+// 肌力的成績一律用 1RM 的重量呈現（Jacob 2027-01-01 18:45）：3RM、固定重量次數先換算，src 寫怎麼來的；超過 10 下不能換算，照原樣
+const as1RM=t=>{if(t.kind==='screen')return t;const m=/^(.+?) (?:(1RM)|(3RM)|([\d.]+) kg 次數)$/.exec(t.item);if(!m)return t;if(m[2])return{...t,lift:true,src:'實測'};const v=estOf(t);return v?{...t,lift:true,item:m[1]+' 1RM',unit:'kg',value:v,better:'high',src:m[3]?`由 3RM ${t.value} kg 換算`:`由 ${m[4]} kg × ${t.value} 下換算`}:t};
+// 同一天有實測也有換算時，實測排前面；比較時找前一個日期
+const liftSort=a=>a[0]?.lift?[...a].sort((p,q)=>q.date.localeCompare(p.date)||(q.src==='實測')-(p.src==='實測')):a,prevOf=a=>a[0]?.lift?a.find(t=>t.date!==a[0].date):a[1];

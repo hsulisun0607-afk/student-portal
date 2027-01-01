@@ -149,7 +149,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizin
 <label class="f" id="limitL" hidden><span>請簡單描述醫囑</span><input id="limit" placeholder="例如：手術後 3 個月內不能跑跳" maxlength="120"></label></section>
 <section><h2>還有什麼想讓教練知道？</h2><label class="f">想說的話<textarea id="note" rows="2"></textarea></label></section>
 </div><section id="coachOnly"></section><div class="btns sbar"><button type="button" class="bad" id="sdel" data-a="del" style="margin-inline-end:auto">刪除</button><button type="button" data-a="sclose">取消</button><button class="go" id="ssv">儲存</button></div></form></dialog><div id="toast" role="status" hidden></div>
-<script src="supabase.js"></script><script src="shared.js?v=12d20521"></script><script src="coach.js?v=12d20521"></script>
+<script src="supabase.js"></script><script src="shared.js?v=ad541f96"></script><script src="coach.js?v=ad541f96"></script>
 <script>const INTAKE=(()=>{const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
 symptoms:['胸口、脖子、下巴或手臂會痛或悶','休息、躺著或輕鬆活動就會喘，或特別累','頭暈或昏倒過','腳踝水腫','心跳很快或不規則','走路時小腿痛，休息就好',NONE],
@@ -331,9 +331,6 @@ const ITEMS=[['mm','肌肉','身體組成','num','kg','high','肌肉量'],['bf',
  ['sp','22.75 m 衝刺','速度敏捷','num','秒','low'],['pa','Pro Agility','速度敏捷','num','秒','low'],
  ['ift','30-15 IFT','心肺耐力','num','km/h','high'],['r24','2.4 公里跑','心肺耐力','num','秒','low'],['s300','300 碼折返跑','心肺耐力','num','秒','low']].map(([k,name,cat,kind,unit='',better='none',item='',part=''])=>({k,name,cat,kind,unit,better,item:item||name,part,time:['r24','s300'].includes(k)}));
 const LIFTS=['1RM','3RM','固定重量次數'];
-// 換算 1RM：NSCA《Essentials》Table 17.7 的 %1RM，只算到 10 下
-const PCT=[,100,95,93,90,87,85,83,80,77,75],est=(w,n)=>w>0&&PCT[n]?Math.round(w/PCT[n]*200)/2:0;
-const estOf=t=>{const m=/ ([\d.]+) kg 次數$/.exec(t.item);return m?est(+m[1],+t.value):/ 3RM$/.test(t.item)?est(+t.value,3):0};
 // FMS 7 項（Jacob 2027-01-01）。[代號, 名稱, 分左右]；分數 3 標準、2 有代償、1 做不到、0 會痛，左右取低分
 const FM=[['ds','深蹲'],['hs','跨欄步',1],['il','直線弓箭步',1],['sm','肩部活動度',1],['as','主動直膝抬腿',1],['tp','軀幹穩定伏地挺身'],['rs','旋轉穩定',1]];
 const fmK=([k,,two])=>two?[k+':左',k+':右']:[k],fmTot=m=>{const a=FM.map(x=>fmK(x).map(k=>m[k]));return a.flat().every(v=>v>=0)?a.reduce((t,v)=>t+Math.min(...v),0):null};
@@ -421,12 +418,12 @@ const ownerOf=(t,a)=>{const n=t.item,b=n.replace(/ [左右]$/,'');return a.find(
 const fmtV=(v,u)=>u==='秒'&&v>=60?`<b>${Math.floor(v/60)}</b> 分 <b>${num(v%60)}</b> 秒`:`<b>${E(v)}</b> ${E(u)}`;
 
 function tests(s){const A=allItems(),P=picked(s),T=by('tests',s.id).sort(desc),C=latest(s.id),cats=[...catsOf(A),'其他紀錄'],R=new Map(cats.map(c=>[c,[]])),G=new Map();
- for(const t of T){const o=ownerOf(t,A),cat=o?o.cat:['筋膜線','關節活動度'].includes(t.item)?'動作篩檢':'其他紀錄';
+ for(const t of T.map(as1RM)){const o=ownerOf(t,A),cat=o?o.cat:['筋膜線','關節活動度'].includes(t.item)?'動作篩檢':'其他紀錄';
   if(t.kind==='screen'){const k='S|'+t.item;if(!G.has(k)){const g={screen:true,a:[]};G.set(k,g);R.get(cat).push(g)}G.get(k).a.push(t);continue}
   const mt=o&&metOf(o,t),side=o?.kind==='lr'&&!mt?/ ([左右])$/.exec(t.item)?.[1]:'',k=(side?o.item:t.item)+'|'+t.unit;
   if(!G.has(k)){const g={name:side?o.name:mt?t.item:o?.kind==='jump'?t.item.replace('反向跳躍（CMJ）','CMJ '):o&&o.kind!=='lift'?o.name:t.item,i:o?A.indexOf(o)+(o.kind==='jump'?(jf(o).findIndex(f=>f.item===t.item)+1||99)/100:mt?.5:0):999,lr:!!side,a:[]};G.set(k,g);R.get(cat).push(g)}G.get(k).a.push({...t,side})}
- const rows=(a,nm)=>`<details><summary>全部紀錄（${a.length} 筆）</summary>${a.map(t=>`<div class="row"><div>${E(t.date)}　${t.side?sideName(t.item.slice(0,-2),t.side)+' ':''}${fmtV(t.value,t.unit)}${t.note?`<br><span class="mut sm">${E(t.note)}</span>`:''}</div>${ed('test',t)}</div>`).join('')}</details>`,
- one=g=>{const a=g.a;return `<div class="t"><div><b>${E(g.name)}</b><br><span class="mut sm">${E(a[0].date)}${a[1]?`，和 ${E(a[1].date)} 比`:''}</span></div><div class="v">${fmtV(a[0].value,a[0].unit)}<br>${a[1]?diff(a[0],a[1]):'<span class="mut sm">第一次</span>'}${estOf(a[0])?`<br><span class="mut sm">換算 1RM 約 ${estOf(a[0])} kg</span>`:''}</div>${spark([...a].reverse())}${rows(a)}</div>`},
+ const rows=(a,nm)=>`<details><summary>全部紀錄（${a.length} 筆）</summary>${a.map(t=>`<div class="row"><div>${E(t.date)}　${t.side?sideName(t.item.slice(0,-2),t.side)+' ':''}${fmtV(t.value,t.unit)}${t.src?`<br><span class="mut sm">${E(t.src)}</span>`:''}${t.note?`<br><span class="mut sm">${E(t.note)}</span>`:''}</div>${ed('test',t)}</div>`).join('')}</details>`,
+ one=g=>{const a=liftSort(g.a),b=prevOf(a);return `<div class="t"><div><b>${E(g.name)}</b><br><span class="mut sm">${E(a[0].date)}${b?`，和 ${E(b.date)} 比`:''}</span></div><div class="v">${fmtV(a[0].value,a[0].unit)}<br>${b?diff(a[0],b):'<span class="mut sm">第一次</span>'}${a[0].src?`<br><span class="mut sm">${E(a[0].src)}</span>`:''}</div>${spark([...a].reverse())}${rows(a)}</div>`},
  two=g=>{const sd=x=>g.a.filter(t=>t.side===x),l=sd('左'),r=sd('右'),cell=(n,a)=>`<div><span class="mut sm">${n}</span>${a[0]?`<p>${fmtV(a[0].value,a[0].unit)}</p>${a[1]?diff(a[0],a[1]):'<span class="mut sm">第一次</span>'}`:'<p class="mut">沒記</p>'}</div>`,same=l[0]&&r[0]&&l[0].date===r[0].date;
   return `<div class="t"><div><b>${E(g.name)}</b><br><span class="mut sm">${E(g.a[0].date)}</span></div><div class="lr3">${cell(sideName(g.name,'左'),l)}${cell(sideName(g.name,'右'),r)}<div><span class="mut sm">左右差</span><p>${same?fmtV(num(Math.abs(l[0].value-r[0].value)),l[0].unit):'<span class="mut">–</span>'}</p></div></div>${rows(g.a)}</div>`},
  scn=g=>{const[c,...o]=g.a,pv=o.find(x=>Object.keys(x.mv||{}).length);return `${fmTable(c.mv,pv?.mv)}<div class="row">${scr(c)}<button class="txt" data-k="edr" data-id="${E(s.id)}" data-d="${E(c.date)}">編輯</button></div>${o.length?`<details><summary>之前的紀錄（${o.length} 次）</summary>${o.map(x=>`<div class="row">${scr(x)}<button class="txt" data-k="edr" data-id="${E(s.id)}" data-d="${E(x.date)}">編輯</button></div>`).join('')}</details>`:''}`};
@@ -659,4 +656,4 @@ async function start(d){d=d||{};if(d.q)$('q').value=d.q;if(d.tab)tab=d.tab;if(d.
   ()=>{clearTimeout(late);$('msg').hidden=false;$('msg').textContent='讀取中斷了，請重新打開這一頁。'})}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,fs:$('fs').value,tab,F,v:F?vals():null}));
 hot?.ready?hot.ready(start):start(hot?.data);
-}</script><script>(()=>{const V='12d20521';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='ad541f96';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
