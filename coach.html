@@ -149,7 +149,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizin
 <label class="f" id="limitL" hidden><span>請簡單描述醫囑</span><input id="limit" placeholder="例如：手術後 3 個月內不能跑跳" maxlength="120"></label></section>
 <section><h2>還有什麼想讓教練知道？</h2><label class="f">想說的話<textarea id="note" rows="2"></textarea></label></section>
 </div><section id="coachOnly"></section><div class="btns sbar"><button type="button" class="bad" id="sdel" data-a="del" style="margin-inline-end:auto">刪除</button><button type="button" data-a="sclose">取消</button><button class="go" id="ssv">儲存</button></div></form></dialog><div id="toast" role="status" hidden></div>
-<script src="supabase.js"></script><script src="shared.js?v=2415a280"></script><script src="coach.js?v=2415a280"></script>
+<script src="supabase.js"></script><script src="shared.js?v=838c13b5"></script><script src="coach.js?v=838c13b5"></script>
 <script>const INTAKE=(()=>{const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
 symptoms:['胸口、脖子、下巴或手臂會痛或悶','休息、躺著或輕鬆活動就會喘，或特別累','頭暈或昏倒過','腳踝水腫','心跳很快或不規則','走路時小腿痛，休息就好',NONE],
@@ -328,7 +328,7 @@ const ITEMS=[['mm','骨骼肌重','身體組成','num','kg','high','肌肉量'],
  ['fms','FMS','動作篩檢','light'],['sq','深蹲','肌力','lift','kg','high'],['bp','臥推','肌力','lift','kg','high'],['dl','硬舉','肌力','lift','kg','high'],['gr','握力','肌力','lr','kg','high'],
  ['cmj','CMJ','爆發力','jump','cm','high'],['dj','DJ','爆發力','jump','cm','high'],['sj','SJ','爆發力','jump','cm','high'],
  ['sp','22.75 m 衝刺','速度敏捷','num','秒','low'],['pa','Pro Agility','速度敏捷','num','秒','low'],
- ['ift','30-15 IFT','心肺耐力','num','km/h','high'],['r24','2.4 公里跑','心肺耐力','num','秒','low'],['s300','300 碼折返跑','心肺耐力','num','秒','low']].map(([k,name,cat,kind,unit='',better='none',item='',part=''])=>({k,name,cat,kind,unit,better,item:item||name,part,time:['r24','s300'].includes(k)}));
+ ['ift','30-15 IFT','心肺耐力','num','km/h','high'],['r12','12 分鐘跑','心肺耐力','num','公尺','high'],['s300','300 碼折返跑','心肺耐力','num','秒','low']].map(([k,name,cat,kind,unit='',better='none',item='',part=''])=>({k,name,cat,kind,unit,better,item:item||name,part,time:k==='s300'}));
 const LIFTS=['1RM','3RM','固定重量次數'];
 // FMS 7 項（Jacob 2027-01-01）。[代號, 名稱, 分左右]；分數 3 標準、2 有代償、1 做不到、0 會痛，左右取低分
 const FM=[['ds','深蹲'],['hs','跨欄步',1],['il','直線弓箭步',1],['sm','肩部活動度',1],['as','主動直膝抬腿',1],['tp','軀幹穩定伏地挺身'],['rs','旋轉穩定',1]];
@@ -342,20 +342,20 @@ const fmTable=(m,o)=>{if(!m||!Object.keys(m).length)return'';const c=k=>{const v
 const fmGet=()=>Object.fromEntries([...$('bx').querySelectorAll('[data-k=fm][aria-pressed=true]')].map(b=>[b.dataset.m,+b.dataset.s]));
 const fmDraw=auto=>{const m=fmGet(),g=$('bx').querySelector('[data-g=fms]'),t=fmTot(m),n=Object.keys(m).length;if(auto)g.value=fmLight(m);$('fmt').textContent=t!==null?`總分 ${t} / 21`:n?`還有 ${12-n} 格沒填，可以先存`:''};
 // 每個項目的簡易說明（標準化用，Jacob 2027-01-01），顯示在「檢測動作示例」（guide.js）。來源：Jacob 的「各大關節活動度檢測流程」、NSCA《Essentials》第 13、17 章；其餘是通用量角規則
-const ROMNOTE='每個方向測 3 次取平均。快要代償或會痛，就停在那之前的角度。';
-const TIP={mm:['做法：同一台機器、同一時段，測前排尿，不要剛吃飽或剛運動完'],bf:['做法：同一台機器、同一時段，測前排尿，不要剛吃飽或剛運動完'],
+const ROMNOTE='每個方向測 3 次取平均。快要代償或會痛，就停在那之前的角度。用手機水平儀量：手機側邊貼著身體或頭，螢幕永遠朝教練。';
+const TIP={mm:['姿勢：面對機器站直，手臂伸直、離開身體，測量時不說話','時間：同一台機器、同一時段，測前排尿，不要剛吃飽或剛運動完'],bf:['姿勢：面對機器站直，手臂伸直、離開身體，測量時不說話','時間：同一台機器、同一時段，測前排尿，不要剛吃飽或剛運動完'],
  j_sfl:['姿勢：仰臥屈膝，下背貼床，手臂伸直、掌心朝內','0 度：手臂貼在身體旁邊','怎麼算：往頭上抬，上臂和軀幹的夾角。抬到耳朵旁約 180'],
  j_sex:['姿勢：俯臥，手臂伸直、掌心朝內','0 度：手臂貼在身體旁邊','怎麼算：往後抬，上臂和軀幹的夾角'],
  j_sab:['姿勢：仰臥，掌心朝前（每次都用同一姿勢）','0 度：手臂貼在身體旁邊','怎麼算：從側邊往上打開，上臂和軀幹的夾角。到耳朵旁約 180'],
  j_sad:['姿勢：站姿，手臂伸直','0 度：手臂自然垂在身體旁邊','怎麼算：從身體前面往另一側移，上臂偏離垂直線的角度'],
  j_sir:['姿勢：仰臥，上臂打開 90 度，手肘彎 90 度','0 度：前臂垂直指向天花板','怎麼算：掌心往腳的方向倒，前臂偏離垂直線的角度。肩膀離床就停'],
  j_ser:['姿勢：仰臥，上臂打開 90 度，手肘彎 90 度','0 度：前臂垂直指向天花板','怎麼算：手背往頭的方向倒，前臂偏離垂直線的角度。拱腰就停'],
- j_cfl:['姿勢：坐在有椅背的椅子，整個背貼著椅背，眼睛平視','0 度：頭擺正，頭側面的中線垂直地面','怎麼算：低頭，下巴往胸口靠，頭偏離垂直線的角度','何時停：背要離開椅背之前就停，只有頭在動'],
- j_cex:['姿勢：坐在有椅背的椅子，整個背貼著椅背，眼睛平視','0 度：頭擺正，頭側面的中線垂直地面','怎麼算：抬頭看天花板，頭偏離垂直線的角度','何時停：只有頭往後仰。胸口開始跟著往上挺就停'],
- j_clf:['姿勢：坐姿，背靠椅背，眼睛平視','0 度：鼻子和胸口中線成一直線','怎麼算：耳朵往肩膀靠，頭偏離中線的角度。肩膀聳起來或臉轉動就停'],
+ j_cfl:['姿勢：坐在有椅背的椅子，整個背貼著椅背，眼睛平視','手機放：側邊貼在頭頂，螢幕朝教練（站在側面）','0 度：頭擺正時歸零','怎麼算：低頭，下巴往胸口靠，看轉了幾度','何時停：背要離開椅背之前就停，只有頭在動'],
+ j_cex:['姿勢：坐在有椅背的椅子，整個背貼著椅背，眼睛平視','手機放：側邊貼在頭頂，螢幕朝教練（站在側面）','0 度：頭擺正時歸零','怎麼算：抬頭看天花板，看轉了幾度','何時停：只有頭往後仰。胸口開始跟著往上挺就停'],
+ j_clf:['姿勢：坐在有椅背的椅子，整個背貼著椅背，眼睛平視','手機放：側邊貼在頭頂，螢幕朝教練（站在正前方）','0 度：頭擺正時歸零','怎麼算：耳朵往肩膀靠，看轉了幾度','何時停：肩膀聳起來，或臉轉動就停'],
  j_cro:['姿勢：坐姿，背靠椅背，眼睛平視','0 度：鼻尖朝正前方','怎麼算：從頭頂看，鼻尖轉離正前方的角度。肩膀跟著轉就停'],
  j_efl:['姿勢：仰臥，上臂貼著身體，掌心朝上','0 度：手肘完全伸直','怎麼算：手往肩膀彎，手肘彎曲的角度。上臂離開床面就停'],
- j_eex:['姿勢：仰臥，上臂下面墊毛巾，掌心朝上，手臂放鬆','0 度：手肘完全伸直','怎麼算：差 5 度才伸直，寫 -5；超過伸直 5 度，寫 5'],
+ j_eex:['姿勢：仰臥，上臂貼著身體、下面墊毛巾，手肘彎 90 度','0 度：前臂垂直指向天花板','怎麼算：手往床的方向伸直，前臂離開垂直線的角度。完全伸直＝90，超過伸直就大於 90','何時停：上臂離開毛巾就停'],
  j_epr:['姿勢：坐姿，上臂貼身體，手肘彎 90 度，手握一支筆','0 度：拇指朝上，筆垂直地面','怎麼算：掌心轉向地板，筆偏離垂直線的角度。手肘離開身體就停'],
  j_esu:['姿勢：坐姿，上臂貼身體，手肘彎 90 度，手握一支筆','0 度：拇指朝上，筆垂直地面','怎麼算：掌心轉向天花板，筆偏離垂直線的角度。手肘離開身體就停'],
  j_wfl:['姿勢：坐姿，前臂平放桌上、掌心朝下，手掌懸在桌邊，手指放鬆','0 度：手背和前臂成一直線','怎麼算：手掌往下彎的角度'],
@@ -364,10 +364,10 @@ const TIP={mm:['做法：同一台機器、同一時段，測前排尿，不要�
  j_wud:['姿勢：坐姿，前臂平放桌上、掌心朝下','0 度：中指和前臂中線成一直線','怎麼算：手掌往小指那側偏的角度。前臂跟著動就停'],
  j_shb:['姿勢：仰臥，手臂往側邊平舉，像「大」字，肩膀靠近床邊','0 度：手臂和床面一樣高','怎麼算：手臂往地板的方向放，看比床面低幾度'],
  j_shd:['姿勢：仰臥，手臂往側邊平舉，像「大」字，手肘彎曲','0 度：手臂平放在側邊','怎麼算：手臂往另一側肩膀抱過去。手臂指向天花板是 90 度，抱過胸口會超過 90 度','何時停：背開始離開床面就停'],
- j_tfl:['姿勢：坐在矮椅背的椅子，腰貼著椅背，雙手抱胸','手機放：上背，兩邊肩胛骨中間偏上，只要一支','0 度：坐直時歸零','怎麼算：上背往前捲到底，手機顯示幾度就記幾度','何時停：腰離開椅背之前就停，不然腰的動作也會算進去'],
- j_tex:['姿勢：坐在矮椅背的椅子，腰貼著椅背，雙手抱胸','手機放：上背，兩邊肩胛骨中間偏上，只要一支','0 度：坐直時歸零','怎麼算：上背往後伸到底，手機顯示幾度就記幾度','何時停：屁股往前滑，或腰往前挺，就停'],
- j_tlf:['姿勢：坐姿，雙手抱胸，屁股不離開椅子','手機放：上背，兩邊肩胛骨中間偏上，只要一支。不放頭頂，因為脖子歪也會算進去','0 度：坐直時歸零','怎麼算：往側邊彎到底，手機顯示幾度就記幾度','何時停：另一邊屁股離開椅子就停'],
- j_tro:['姿勢：跪姿，大腿垂直地面，前臂著地，受測側的手放後頸','0 度：手機放在兩側肩胛骨之間，歸零','怎麼算：往受測側轉到最大的角度'],
+ j_tfl:['姿勢：坐在矮椅背的椅子，腰貼著椅背，雙手抱胸','手機放：上背，兩邊肩胛骨中間偏上。側邊貼著背，螢幕朝教練（站在側面）','0 度：坐直時歸零','怎麼算：上背往前捲到底，手機顯示幾度就記幾度','何時停：腰離開椅背之前就停，不然腰的動作也會算進去'],
+ j_tex:['姿勢：坐在矮椅背的椅子，腰貼著椅背，雙手抱胸','手機放：上背，兩邊肩胛骨中間偏上。側邊貼著背，螢幕朝教練（站在側面）','0 度：坐直時歸零','怎麼算：上背往後伸到底，手機顯示幾度就記幾度','何時停：屁股往前滑，或腰往前挺，就停'],
+ j_tlf:['姿勢：坐姿，雙手抱胸，屁股不離開椅子','手機放：上背，兩邊肩胛骨中間偏上，平貼著背，螢幕朝教練（站在後面）。不放頭頂，因為脖子歪也會算進去','0 度：坐直時歸零','怎麼算：往側邊彎到底，手機顯示幾度就記幾度','何時停：另一邊屁股離開椅子就停'],
+ j_tro:['姿勢：跪姿，大腿垂直地面，前臂著地，受測側的手放後頸','手機放：兩邊肩胛骨中間。側邊貼著背，螢幕朝教練（站在頭的前面）','0 度：還沒轉時歸零','怎麼算：胸口和頭一起往受測側打開，看轉了幾度'],
  j_hfl:['姿勢：仰臥，受測腳屈膝，另一腳伸直','0 度：大腿平放在床上','怎麼算：大腿往胸口抬，大腿和床面的夾角。屁股捲起來就停'],
  j_hex:['姿勢：俯臥，膝蓋伸直','0 度：大腿平放在床上','怎麼算：大腿往後抬，大腿和床面的夾角。骨盆離床就停'],
  j_hab:['姿勢：仰臥，膝蓋伸直、腳尖朝上','0 度：大腿和兩側骨盆前方突起的連線垂直','怎麼算：往外打開的角度。骨盆歪就停'],
@@ -375,7 +375,7 @@ const TIP={mm:['做法：同一台機器、同一時段，測前排尿，不要�
  j_hir:['姿勢：坐在床邊，髖和膝都 90 度，小腿自然垂下','0 度：小腿垂直地面','怎麼算：小腿往外擺，偏離垂直線的角度。屁股離床就停'],
  j_her:['姿勢：坐在床邊，髖和膝都 90 度，小腿自然垂下','0 度：小腿垂直地面','怎麼算：小腿往內擺，偏離垂直線的角度。屁股離床就停'],
  j_kfl:['姿勢：俯臥，膝蓋伸直，腳踝懸在床邊','0 度：膝蓋完全伸直','怎麼算：腳跟往屁股彎，小腿離開原本直線的角度','何時停：屁股翹起來之前就停'],
- j_kex:['姿勢：仰臥，大腿放在床上，膝蓋以下懸在床尾外','0 度：膝蓋完全伸直','怎麼算：小腿從下面往上踢直，看最後停在哪裡。差 5 度才伸直，寫 -5；超過伸直 5 度，寫 5','何時停：大腿離開床面之前就停'],
+ j_kex:['姿勢：仰臥，大腿放在床上，膝蓋以下懸在床尾外','0 度：小腿自然垂下，垂直地面','怎麼算：小腿從下面往上踢直，離開垂直線的角度。完全伸直＝90，超過伸直就大於 90','何時停：大腿離開床面之前就停'],
  j_adf:['姿勢：仰臥，膝蓋伸直，腳踝懸在床邊','0 度：腳掌和小腿成直角','怎麼算：自己用力把腳背往小腿勾，腳掌離開直角的角度。教練不幫忙推'],
  j_apf:['姿勢：仰臥，膝蓋伸直，腳踝懸在床邊','0 度：腳掌和小腿成直角','怎麼算：自己用力把腳掌往下壓，腳掌離開直角的角度。教練不幫忙推'],
  j_aiv:['姿勢：俯臥，腳踝懸在床邊，腳掌和小腿成直角','0 度：腳跟中線和小腿中線成一直線','怎麼算：腳底往內翻，兩條中線的夾角'],
@@ -391,7 +391,7 @@ const TIP={mm:['做法：同一台機器、同一時段，測前排尿，不要�
  sp:['做法：每次用同樣的起跑姿勢，過終點線才減速','記錄：跑 2 次，記最快的一次，中間至少休息 2 分鐘。手按碼表會比光閘快，不要混著比'],
  pa:['做法：站中線，往一側跑 4.6 m，折返跑 9.1 m，再折返 4.6 m 回中線。每條線都要碰到','記錄：測 2 次，記最快的一次。起跑方向每次一樣'],
  ift:['場地：籃球場。A＝一邊底線，B＝中線，C＝另一邊底線，A 到 C 共 28 m。每條線旁邊 3 公尺是緩衝區','做法：從 A 出發，照嗶聲跑 A→B→C→B→A 一直來回。每次嗶聲響，人都要在緩衝區裡','節奏：跑 30 秒、走 15 秒。走的時候往前走到最近的線，下一級從那裡開始','速度：從 8 km/h 開始，每級加 0.5 km/h。音檔要用 28 m 版','結束：連續 3 次嗶聲響時沒進到緩衝區','記錄：最後一個完整跑完的級數，那一級的速度'],
- r24:['做法：熱身後，用能撐完全程的最快速度跑完 2.4 公里','記錄：跑完的時間'],
+ r12:['做法：熱身後，12 分鐘內盡量跑遠。跑不動可以用走的，時間到才停','記錄：總距離（公尺）。在 400 公尺操場最好算：圈數 × 400，加上最後不滿一圈的距離','注意：每次用同一個場地、同樣的天氣條件比較準'],
  s300:['做法：相距 22.86 m（25 碼）的兩條線，來回 6 趟，腳要碰線','記錄：測 2 次，中間休息 5 分鐘，記兩次的平均']};
 const FMTIP={ds:['做法：雙手把長棍舉過頭，腳與肩同寬，往下蹲到底','3 分：腳跟平貼地面，大腿低於水平','2 分：腳跟下面墊高，才做得到','1 分：墊高還是做不到'],hs:['做法：長棍扛在肩上，一腳抬高跨過線、腳跟點地，再收回來。線的高度在膝蓋下面凸起的骨頭','3 分：腳沒碰到線，身體沒有歪或晃','2 分：跨得過去，但身體歪掉或晃動','1 分：腳碰到線，或站不穩','記哪邊：抬起來的那隻腳'],il:['做法：長棍直直貼在背後，碰到後腦、上背、臀部。兩腳一前一後踩在同一條直線，往下蹲到後膝碰地，再站起來','3 分：棍子三個地方都貼著，身體不晃，後膝碰到前腳跟後方','2 分：做得到，但身體晃動或棍子離開身體','1 分：站不穩','記哪邊：前面那隻腳'],sm:['做法：兩手握拳，一手從肩膀上面、一手從腰後面，同時往背後靠近，量兩拳距離','先量：手腕橫紋到中指尖，這就是 1 個手掌長','3 分：兩拳距離在 1 個手掌長以內','2 分：1 到 1.5 個手掌長','1 分：超過 1.5 個手掌長','記哪邊：上面那隻手'],as:['做法：躺平、兩腿伸直。一腳慢慢抬高，膝蓋不能彎，另一腳貼在地上不動','怎麼看：從抬高那腳的腳踝，往地面畫一條垂直線，看落在地上那隻腳的哪裡','3 分：落在大腿上半段（靠近屁股那半）','2 分：落在大腿下半段（靠近膝蓋那半）','1 分：還沒到膝蓋，落在小腿上','記哪邊：抬起來的那隻腳'],tp:['做法：趴在地上，手掌貼地、與肩同寬，膝蓋打直。身體像一塊木板，一次整個撐起來','怎麼看：胸口和肚子要同時離地。腰塌下去、或分兩段起來，都不算','手放哪：第一次，男生大拇指對齊額頭，女生對齊下巴','3 分：第一次就撐得起來','2 分：撐不起來，手往下移再試就成功。男生移到下巴，女生移到鎖骨','1 分：手往下移還是撐不起來'],rs:['做法：雙手、雙膝著地，背打平。先把右手和右腳同時伸直，再彎回來讓手肘碰膝蓋，最後再伸直。左邊也做一次','3 分：同一邊的手腳做得到（右手＋右腳）','2 分：同一邊做不到，換成對角就做得到（右手＋左腳）','1 分：對角也做不到，或身體倒掉','記哪邊：動的那隻手']};
 const tipL=l=>l.length?`<div class="tip">${l.map(t=>{const m=/^([^：]{1,5})：([\s\S]+)$/.exec(t);return `<p>${m?`<b>${E(m[1])}</b><span>${E(m[2])}</span>`:E(t)}</p>`}).join('')}</div>`:'';
@@ -408,7 +408,7 @@ const jf=x=>[{f:'h',name:'跳躍高度',unit:'cm',better:'high',item:x.k==='cmj'
 const allItems=()=>[...ITEMS,...customs()],catsOf=a=>[...CATS,...new Set(a.map(x=>x.cat).filter(c=>!CATS.includes(c)))];
 // 先選項目、再選指標（Jacob 2027-01-01 16:59）：按指標，項目一起亮；項目的最後一個指標關掉，項目也關。
 // sel 放項目代號和自訂指標代號；內建指標預設有選，關掉的記成「x:項目:指標」
-const BN={ift:'VIFT',...Object.fromEntries(['sq','bp','dl','gr'].map(k=>[k,'絕對肌力']))};
+const BN={ift:'VIFT',r12:'距離',...Object.fromEntries(['sq','bp','dl','gr'].map(k=>[k,'絕對肌力']))};
 // nb＝這個自訂項目的第一個指標被刪掉了，項目本身還在（Jacob 2027-01-01 19:28）
 const baseOf=x=>x.nb?[]:x.kind==='jump'?jf(x).filter(f=>!f.f.startsWith('c_')):[{f:'v',name:BN[x.k]||x.mn||(x.time?'時間':x.kind==='light'?'分數':{'°':'角度',kg:'KG',cm:'公分','秒':'秒數'}[x.unit]||x.unit||'成績')}];
 const offK=(x,f)=>`x:${x.k}:${f}`,bon=(sel,x,f)=>{const z=[...sel];return !x.nb&&z.includes(x.k)&&(!z.includes(offK(x,f))||!mets(x).some(m=>z.includes(m.f))&&baseOf(x).every(b=>z.includes(offK(x,b.f))))};
@@ -470,9 +470,9 @@ function cusBox(k,cat,pt,bs){const c=cusAll().find(x=>x.k===k)||{cat,part:pt},cs
  <div class="btns">${k?'<button type="button" class="bad" data-k="cdel" style="margin-inline-end:auto">'+(bs?'刪除指標':flat(c.cat)?'刪除'+WD(c.cat):'刪除整個檢測')+'</button>':''}<button type="button" data-k="back">返回</button><button class="go" id="bxs">儲存</button></div></form>`;cusSync();bxOpen();$('c-name').focus()}
 // 灰字提示：每個分類、每個檢測各自對應（Jacob 2027-01-01 20:44）。[檢測名稱, 指標名稱, 單位, 說明]
 const HINT={'身體組成':['骨密度','','kg','做法：同一台機器、同一時段測\n記錄：抄機器上的數值'],'動作篩檢':['單腳蹲','','次','做法：單腳站，慢慢蹲到底再站起來\n記錄：左右各做，記動作沒跑掉的次數'],'關節活動度':['坐姿體前彎','','cm','姿勢：坐地上，膝蓋伸直\n記錄：往前伸 3 次，記最遠的一次'],
- '肌力':['肩推','絕對肌力','kg','做法：槓從肩膀推到頭頂，手肘打直\n記錄：動作跑掉的那次不算'],'爆發力':['立定跳遠','距離','cm','做法：雙腳起跳、雙腳落地\n記錄：跳 3 次，記最遠的一次'],'速度敏捷':['T 字跑','時間','秒','做法：每次用同樣的起跑姿勢\n記錄：跑 2 次，記最快的一次'],'心肺耐力':['12 分鐘跑','距離','公尺','做法：12 分鐘內能跑多遠就跑多遠\n記錄：總距離']},HINT0=['棒式','撐住時間','秒','姿勢：手肘在肩膀正下方，身體一直線\n記錄：撐到動作跑掉的時間'];
+ '肌力':['肩推','絕對肌力','kg','做法：槓從肩膀推到頭頂，手肘打直\n記錄：動作跑掉的那次不算'],'爆發力':['立定跳遠','距離','cm','做法：雙腳起跳、雙腳落地\n記錄：跳 3 次，記最遠的一次'],'速度敏捷':['T 字跑','時間','秒','做法：每次用同樣的起跑姿勢\n記錄：跑 2 次，記最快的一次'],'心肺耐力':['20 m 折返跑','級數','級','做法：跟著嗶聲在 20 公尺間來回\n記錄：最後完成的級數']},HINT0=['棒式','撐住時間','秒','姿勢：手肘在肩膀正下方，身體一直線\n記錄：撐到動作跑掉的時間'];
 // ＋ 指標：[指標名稱, 單位]，先看是哪個檢測，自訂的看分類
-const MH={sq:['平均速度','m/s'],bp:['平均速度','m/s'],dl:['平均速度','m/s'],gr:['相對握力（握力 ÷ 體重）','倍'],cmj:['RSImod','m/s'],dj:['觸地時間','ms'],sj:['峰值功率','W'],sp:['10 m 分段時間','秒'],pa:['第一次折返時間','秒'],ift:['最大心率','bpm'],r24:['平均心率','bpm'],s300:['兩趟時間差','秒'],'肌力':['平均速度','m/s'],'爆發力':['峰值功率','W'],'速度敏捷':['分段時間','秒'],'心肺耐力':['平均心率','bpm']};
+const MH={sq:['平均速度','m/s'],bp:['平均速度','m/s'],dl:['平均速度','m/s'],gr:['相對握力（握力 ÷ 體重）','倍'],cmj:['RSImod','m/s'],dj:['觸地時間','ms'],sj:['峰值功率','W'],sp:['10 m 分段時間','秒'],pa:['第一次折返時間','秒'],ift:['最大心率','bpm'],r12:['平均心率','bpm'],s300:['兩趟時間差','秒'],'肌力':['平均速度','m/s'],'爆發力':['峰值功率','W'],'速度敏捷':['分段時間','秒'],'心肺耐力':['平均心率','bpm']};
 const eg=t=>t?'例如 '+t:'';
 function cusSync(){const ph=HINT[$('c-cat').value]||HINT0;$('c-name').placeholder=eg(ph[0]);$('c-mn').placeholder=eg(ph[1]);$('c-unit').placeholder='單位，'+eg(ph[2]);$('c-tip').placeholder='例如\n'+ph[3];if(!BX.k&&!BX.bt)$('c-better').value=$('c-cat').value==='速度敏捷'?'low':'high';const jo=flat($('c-cat').value),m=!BX.k||BX.b;$('c-ml').hidden=jo||!m;$('c-hw').hidden=$('c-bl').hidden=!jo&&!m;$('c-nl').hidden=$('c-cat').value!=='+';const t=$('c-rec').value==='t';$('c-unit').hidden=t}
 // 加指標：可以加在任何測驗上。從選配來的回選配，檢測到一半來的帶著已填的成績回去
@@ -498,7 +498,7 @@ function edlBox(id,bo=[]){const A=allItems(),own=x=>x.k.startsWith('c_'),op=bo.f
   ls=l=>(h=>h?`<div class="mx"><div class="pks">${h}</div></div>`:'')(l.filter(own).map(x=>bt(x.k,x.name,x.name)).join(''))+l.filter(x=>mets(x).length).map(x=>`<div class="mx"><p class="nh"><b class="nm">${E(x.name)}</b></p><div class="pks">${mets(x).map(q=>bt(q.f,q.name,x.name+' '+q.name)).join('')}</div></div>`).join(''),
   jo=l=>{const f=l.filter(x=>own(x)&&!x.part),m=l.filter(x=>!x.part&&mets(x).length);return(f.length?`<div class="mx"><p class="nh"><b class="nm">自己新增</b></p><div class="pks">${f.map(x=>bt(x.k,x.name,x.name)).join('')}</div></div>`:'')+m.map(x=>`<div class="mx"><p class="nh"><b class="nm">${E(x.name)}</b></p><div class="pks">${mets(x).map(q=>bt(q.f,q.name,x.name+' '+q.name)).join('')}</div></div>`).join('')+`<div class="mx"><p class="nh ce"><b class="nm">其他檢測</b>${nw(J,'標準測試')}</p><div class="pks">${l.filter(x=>x.part&&own(x)).map(x=>bt(x.k,x.name,x.name)).join('')}</div></div>`};
  BX={m:'edl',id,sel:new Set(menuOfS(S.students.find(x=>x.id===id)).sel),back:{close:true}};BD=false;
- $('dlg').innerHTML=`<form id="bx"><h2 tabindex="-1">自定義檢測或指標</h2><p class="mut sm">這裡只有自己新增的，按一下可以修改或刪除。</p>${catsOf(A).map(c=>{const l=A.filter(x=>x.cat===c),n=l.filter(own).length+l.reduce((t,x)=>t+mets(x).length,0);return l.length?`<details class="ct" data-p="${E(c)}"${c===op?' open':''}><summary><h3>${E(c)}</h3>${c===J?'':nw(c)}<small>${n?'自訂 '+n:''}</small><i aria-hidden="true">▾</i></summary><div class="cb">${n?'':no}${c===J?jo(l):flat(c)?ls(l):l.map(one).join('')}</div></details>`:''}).join('')}<div class="btns stick"><button type="button" data-k="back">關閉</button></div></form>`;bxOpen()}
+ $('dlg').innerHTML=`<form id="bx"><h2 tabindex="-1">自定義檢測或指標</h2><p class="mut sm">這裡只有自己新增的，按一下可以修改或刪除。</p>${catsOf(A).map(c=>{const l=A.filter(x=>x.cat===c),n=l.filter(own).length+l.reduce((t,x)=>t+mets(x).length,0);return l.length?`<details class="ct" data-p="${E(c)}"${c===op?' open':''}><summary><h3>${E(c)}</h3>${c===J?'':nw(c)}<small>${n?'自訂 '+n:''}</small><i aria-hidden="true">▾</i></summary><div class="cb">${c===J?jo(l):flat(c)?ls(l):l.map(one).join('')}${n?'':no}</div></details>`:''}).join('')}<div class="btns stick"><button type="button" data-k="back">關閉</button></div></form>`;bxOpen()}
 const lastOf=(id,item,unit)=>by('tests',id).filter(t=>t.item===item&&(unit===undefined||t.unit===unit)).sort(desc)[0];
 // 某一天的成績對到哪一格：格子代號 → 那筆紀錄
 const fieldsOf=(id,date)=>{const A=allItems(),m={};for(const t of by('tests',id).filter(t=>t.date===date)){const x=ownerOf(t,A);if(!x)continue;const mt=metOf(x,t);if(mt){m[x.k+':'+mt.f]??=t;continue}if((x.kind==='light')!==(t.kind==='screen'))continue;
@@ -574,7 +574,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-k]')
  else if(k==='cdel'){if(!BX.sure){BX.sure=true;const c=cusAll().find(y=>y.k===b.dataset.i||y.k===BX.k),n=c.of?allItems().find(y=>y.k===c.of)?.item+' '+c.name:c.item;b.textContent=S.students.some(y=>by('tests',y.id).some(t=>t.item===n||!c.of&&t.item.startsWith(n+' ')))?'再按一次刪除（測過的數值不會刪）':'再按一次刪除';return}const i=BX.k,bk=BX.back;b.disabled=true;if(BX.b){const x=allItems().find(y=>y.k===i),nx={...x,nb:true,mn:'',at:Date.now()},fix=l=>{const z=new Set(l);z.delete(offK(x,'v'));return z.has(i)&&!mets(x).some(m=>z.has(m.f))?[...setTest(z,x,false)]:[...z]},bs=fix(bk.sel);if(await run(async()=>{for(const y of S.students.filter(y=>menuOfS(y).cus.some(c=>c.k===i)||menuOfS(y).sel.includes(i))){const m=menuOfS(y);await keepMenu(y,{sel:fix(m.sel),cus:m.cus.map(c=>c.k===i?nx:c)})}}))after(bk,bs,bk.op);else b.disabled=false;return}if(await run(async()=>{for(const x of S.students.filter(x=>menuOfS(x).cus.some(y=>y.k===i)||menuOfS(x).sel.includes(i))){const m=menuOfS(x);await keepMenu(x,{sel:m.sel.filter(y=>y!==i&&!m.cus.some(z=>z.k===y&&z.of===i)),cus:m.cus.filter(y=>y.k!==i&&y.of!==i)})}}))after(bk,bk.sel.filter(y=>y!==i),bk.op);else b.disabled=false}});
 // 檢測動作示例（Jacob 2027-01-01）：說明和動畫放在這裡，檢測畫面只留填寫的格子。
 // GIF 是自己畫的（gif_src/，畫法同「珍妮佛的訓練課表」），檔名＝項目代號；體脂率和肌肉量共用一張
-const GIFV='91761c49',GIF=new Set('as bp bs cmj dj dl ds gr hs ift il j_adf j_aev j_aiv j_apf j_cex j_cfl j_clf j_cro j_eex j_efl j_epr j_esu j_hab j_had j_her j_hex j_hfl j_hir j_kex j_kfl j_sab j_sad j_ser j_sex j_sfl j_shb j_shd j_sir j_tex j_tfl j_tlf j_tro j_wex j_wfl j_wrd j_wud mm pa r24 rs s300 sj sm sp sq th tp'.split(' ')),gifOf=k=>k==='bf'?'mm':GIF.has(k)?k:'';
+const GIFV='2fe98325',GIF=new Set('as bp bs cmj dj dl ds gr hs ift il j_adf j_aev j_aiv j_apf j_cex j_cfl j_clf j_cro j_eex j_efl j_epr j_esu j_hab j_had j_her j_hex j_hfl j_hir j_kex j_kfl j_sab j_sad j_ser j_sex j_sfl j_shb j_shd j_sir j_tex j_tfl j_tlf j_tro j_wex j_wfl j_wrd j_wud mm pa r12 rs s300 sj sm sp sq th tp'.split(' ')),gifOf=k=>k==='bf'?'mm':GIF.has(k)?k:'';
 function guideBox(){const A=allItems(),one=(k,name,text)=>!text&&!gifOf(k)?'':`<details class="gi"${gifOf(k)?` data-y="${k}"`:''}><summary>${E(name)}<i aria-hidden="true">▾</i></summary><div>${gifOf(k)?'<div class="yt"></div>':''}${text}</div></details>`,it=x=>one(x.k,x.name,tipOf(x)+mets(x).filter(m=>m.tip).map(m=>`<div class="tip"><p><b>${E(m.name)}</b><span>${E(m.tip)}</span></p></div>`).join('')),
   sub=(n,h)=>`<details class="jt"><summary>${n}<i aria-hidden="true">▾</i></summary>${h}</details>`,
   body=c=>{const a=A.filter(x=>x.cat===c);if(c==='動作篩檢')return tipOf(a.find(x=>x.k==='fms'))+FM.map(f=>one(f[0],f[1],tipL(FMTIP[f[0]]))).join('')+a.filter(x=>x.k!=='fms').map(it).join('');
@@ -688,4 +688,4 @@ async function start(d){d=d||{};if(d.q)$('q').value=d.q;if(d.tab)tab=d.tab;if(d.
   ()=>{clearTimeout(late);$('msg').hidden=false;$('msg').textContent='讀取中斷了，請重新打開這一頁。'})}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,fs:$('fs').value,tab,F,v:F?vals():null}));
 hot?.ready?hot.ready(start):start(hot?.data);
-}</script><script>(()=>{const V='2415a280';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='838c13b5';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>

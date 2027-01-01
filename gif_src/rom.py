@@ -18,7 +18,7 @@ def pleg(c,a=90,bend=0,far=0): # 趴著的腿：a＝大腿方向，bend＝膝蓋
   h=(HP[0]+(3 if far else 0),HP[1]-(2 if far else 0));k=pol(h,a,62);an=pol(k,a-bend,60);shank(c,k,an,far);foot(c,an,62+(a-90)-bend,SHOEF if far else SHOE,1);thigh(c,h,k,far);return k,an
 def bedtop(c,x=240,w=150):c.box(x-w/2,14,x+w/2,352,BED,10)
 def fig(c,x,sy,hy,legs=(0,1),feet=None,back=0):
-  front(c,x,hy,feet or((x-15,hy+120),(x+15,hy+120)),legs);fbody(c,x,sy,hy);fhead(c,(x,sy-32),back)
+  front(c,x,hy,feet or((x-15,hy+120),(x+15,hy+120)),legs);fbody(c,x,sy,hy);fhead(c,(x,sy-27),back)
 def sab(u):
   c=C(1,0,12);v=170*rep(u);bedtop(c);x,sy,hy=240,112,194;sarm(c,(x-24,sy+4),182);fig(c,x,sy,hy);o=(x+24,sy+4);sarm(c,o,180-v);gauge(c,o,180,v,-1,r=50,L=92,lr=104);view(c,'從上方看・仰臥');return c
 def sad(u):
@@ -26,7 +26,7 @@ def sad(u):
 def srot(sg,V):
   def f(u):
     c=C(.8,-78,74);v=V*rep(u);ground(c);lie(c,x1=408);bent(c);body(c);o=(SD[0]+3,SD[1]-4);a=sg*v;w=pol(o,a,44)
-    ohand(c,w,a,th=-sg);c.limb(o,w,15,9.5,SK);c.ci(o,12,SH);c.ci(o,8.5,SKF);c.ci(o,6,SK);gauge(c,o,0,v,sg,r=70,L=96,txt=None if v>6 else ' ',tr=94)
+    c.ci(o,13.5,SHF);c.ci(o,10.5,SKF);ohand(c,w,a,th=-sg);c.limb(o,w,18.5,11.5,SKF);c.limb(o,w,16,9.5,SK);gauge(c,o,0,v,sg,r=70,L=96,txt=None if v>6 else ' ',tr=94)
     # 右邊：從頭頂看，上臂往側邊打開 90 度、前臂朝上
     d=C(1,0,0);d.im=c.im;d.d=c.d;X,Y=352,252;d.box(X-62,Y+24,X+92,Y+34,BED,4)
     for x in(X-46,X+74):d.box(x-4,Y+33,x+4,326,EQ)
@@ -77,35 +77,43 @@ def spine(sg,A1): # 一支手機貼上背，腰靠著矮椅背不動
   def f(u):
     c=C(1.2,-34,-58);ground(c);t=rep(u);a1=sg*A1*t;hip=(200,238);c.box(168,251,236,262,EQ,4);c.box(168,204,176,262,EQ,3)
     for z in(174,230):c.box(z-4,260,z+4,314,EQ)
-    sit(c,hip);P=chain(hip,0,a1);hd=pol(P[-1],a1*1.12+4,32);sh=P[-1];top=pol(sh,a1,9)
+    sit(c,hip);P=chain(hip,0,a1);hd=pol(P[-1],a1*1.12+4,28);sh=P[-1];top=pol(sh,a1,9)
     c.limb(mix(sh,hd,.15),mix(sh,hd,.65),11,10,SKF);c.limb(hip,P[1],26,25,PT);ribbon(c,[pol(P[1],180,7)]+P[1:]+[top],[25,26,27,28,29.5,31,31,24],SH);head(c,sh,hd)
     el=pol(sh,a1+152,40);h=pol(sh,a1+122,17);c.limb(el,h,12,9,SK);ohand(c,h,a1-38,th=0,wide=.7);c.limb(sh,el,14,12,SK);c.limb(sh,mix(sh,el,.55),17.5,15.5,SHF)
-    w=pol(P[5],a1-90,18);phone(c,w,a1);gauge(c,w,0,a1*sg,sg,r=58,L=78,lab='',txt=' ',tr=84);x,y=c.at(w);c.tx((x-20,y-96),'0 度',z=14) if sg>0 else c.tx((x+24,y-98),'0 度',z=14)
+    w=pol(P[5],a1-90,22.5);phone(c,w,a1);gauge(c,w,0,a1*sg,sg,r=58,L=78,lab='',txt=' ',tr=84);x,y=c.at(w);c.tx((x-20,y-96),'0 度',z=14) if sg>0 else c.tx((x+24,y-98),'0 度',z=14)
     X=400 if sg>0 else 380;c.tx((X,112),f'{round(abs(a1))}°',INK,34);c.tx((x-16,y+6),'手機',z=15,a='rm');x,y=c.at((168,232));c.tx((x-8,y),'腰靠椅背不動',z=14,a='rm');view(c,'側面・坐姿');return c
   return f
 def tlf(u): # 一支手機貼上背
   c=C(1.2,-60,-58);ground(c);t=rep(u);a1=26*t;x=230;stool(c,x,251)
   for z in(-1,1):
     k=(x+z*17,250);an=(x+z*17,300);c.limb((x+z*11,240),k,23,20,PTF)
-  P=chain((x,238),0,a1);sh=P[-1];hd=pol(sh,a1*1.05,33);c.limb(sh,mix(sh,hd,.65),12,11,SKF)
+  P=chain((x,238),0,a1);sh=P[-1];hd=pol(sh,a1*1.05,28);c.limb(sh,mix(sh,hd,.65),12,11,SKF)
   L,R=pol(sh,a1-90,22),pol(sh,a1+90,22)
   for q,z in((L,-1),(R,1)):
     e=pol(q,180+a1*.55-z*24,38);h=pol(e,a1*.5+z*-52,26);c.limb(e,h,11,9,SKF);c.limb(q,e,15,12.5,SK);c.limb(q,mix(q,e,.55),17.5,15.5,SHF)
   ribbon(c,[pol(P[1],180,6)]+P[1:]+[pol(sh,a1,8)],[36,37,39,42,45,49,54,30],SH);c.limb((x-12,240),(x+12,240),25,25,PT);c.ci(hd,15.5,HAIR)
   w=P[5];phone(c,w,a1);gauge(c,w,0,a1,1,r=66,L=92,lab='',txt=' ',tr=90);X,Y=c.at(pol(w,0,104));c.tx((X-6,Y),'0 度',z=14);c.tx((410,116),f'{round(a1)}°',INK,34);X,Y=c.at((x-34,w[1]));c.tx((X-34,Y+4),'手機',z=15,a='rm');view(c,'從背後看・坐姿');c.tx((464,24),'屁股不離開椅子',z=15,a='rm');return c
+def hturn(c,hd,t): # 趴跪時的頭（頭頂朝右）：t＝0 臉朝地，t＝1 臉轉向你
+  c.ci(hd,15,SK);x,y=c.p(hd);r=16*c.k*S;m=mix(-50,0,t);w=mix(78,72,t);c.d.pieslice([x-r,y-r,x+r,y+r],m-w-mix(14,0,t),m+w,fill=HAIR)
+  if t<.55:c.ci((hd[0]-2+2*t,hd[1]+15-4*t),3,SK)
+  else:
+    for z in(-5,5):c.ci((hd[0]-3,hd[1]+z+6*(1-t)),1.6,HAIR)
 def tro(u):
   c=C();ground(c);v=45*rep(u)
   # 側面：大腿垂直地面、前臂著地
   hip,sh,kn=(90,243),(168,258),(90,304);hd=(198,268);e=(168,302);c.limb(sh,e,14,11,SKF);c.limb(e,(198,305),11,8,SKF)
-  an=(32,304);shank(c,kn,an);foot(c,(34,303),180);thigh(c,hip,kn);torso(c,hip,sh,hd,-1)
-  t=v/45;e2=(mix(190,180,t),mix(291,220,t));h2=(mix(188,188,t),mix(264,256,t));c.limb(e2,h2,11,8,SK);c.limb(sh,e2,15,11,SK);c.limb(sh,mix(sh,e2,.55),17.5,15.5,SHF)
-  c.dash((118,236),(118,308),2,HOT);c.tx((68,212),'大腿垂直地面',z=14,a='lm')
+  an=(32,304);shank(c,kn,an);foot(c,(34,303),180);thigh(c,hip,kn);t=v/45
+  c.limb(hip,mix(hip,sh,.2),25,24,PT);c.limb((sh[0]+4,sh[1]),(hd[0]-6,hd[1]),11,10,SKF);hd=(194,265);top=(166,mix(244,222,t))
+  c.blob([(hip[0]+14,231),(128,mix(238,232,t)),(top[0]-4,top[1]),(178,top[1]+8),(182,258),(172,275),(128,267),(hip[0]+14,256)],SH,3)
+  if t>.25:c.blob([(128,mix(256,246,t)),(166,mix(250,232,t)),(176,256),(166,272),(128,265)],SHF if 0 else '#f5683f',3)
+  hturn(c,hd,t);sh=(164,mix(254,236,t));e2=(mix(190,182,t),mix(288,199,t));h2=(mix(192,186,t),mix(262,254,t));c.limb(e2,h2,11,8,SK);c.limb(sh,e2,15,11,SK);c.limb(sh,mix(sh,e2,.55),17.5,15.5,SHF)
+  c.dash((118,236),(118,308),2,HOT);c.tx((30,206),'大腿垂直地面',z=14,a='lm')
   # 從頭頂看：後面是兩邊的大腿和膝蓋
   X,Y=360,228;R=lambda r,w=0:pol(pol((X,Y),90-v,r),-v,w)
   for z in(-1,1):c.limb((X+z*17,Y+20),(X+z*18,302),21,16,SKF);c.flat((X+z*15,Y+18),(X+z*17.5,284),24,21,PTF)
   a=R(-34);c.limb(a,(X-46,302),14,12,SKF);c.limb((X-46,304),(X-35,311),12,9,SKF);c.limb(R(-32),R(32),40,40,SH)
   s=R(36);e=pol(s,90-v+18,38);c.limb(e,(X+10,Y-6),11,9,SK);c.limb(s,e,15,11,SK);c.limb(s,mix(s,e,.55),17.5,15.5,SHF);c.ci((X,Y+2),16,HAIR)
-  phone(c,R(0,26),90-v);gauge(c,(X,Y),90,v,-1,r=74,L=94,lab='',txt=f'{round(v)}°' if v>8 else ' ',tr=100);c.tx((456,Y+14),'0 度',z=13)
+  phone(c,R(0,27.5),90-v);gauge(c,(X,Y),90,v,-1,r=74,L=94,lab='',txt=f'{round(v)}°' if v>8 else ' ',tr=100);c.tx((456,Y+14),'0 度',z=13)
   c.d.line([(226*S,40*S),(226*S,300*S)],fill='#c3cfca',width=2*S);c.gx((113,338),'側面');c.gx((353,338),'從頭頂看（手機在背上）');return c
 # 髖
 def hfl(u):
@@ -122,7 +130,7 @@ def hrot(sg,V):
   def f(u):
     c=C(1.2,-48,-52);ground(c,330);v=V*rep(u);x,sy,hy=240,120,202;c.box(x-90,212,x+90,226,BED,4)
     for z in(-72,72):c.box(x+z-4,224,x+z+4,330,EQ)
-    sarm(c,(x-24,sy+4),196,b=176);sarm(c,(x+24,sy+4),164,b=184);fbody(c,x,sy,hy);fhead(c,(x,sy-32));K=[(x-20,222),(x+20,222)]
+    sarm(c,(x-24,sy+4),196,b=176);sarm(c,(x+24,sy+4),164,b=184);fbody(c,x,sy,hy);fhead(c,(x,sy-27));K=[(x-20,222),(x+20,222)]
     for i,(k,a) in enumerate(zip(K,(180,180-sg*v))):
       if i==0 and sg<0:an=(k[0],k[1]+50);col=SKF;shank(c,k,an,1)
       else:an=pol(k,a,62);shank(c,k,an)
@@ -133,8 +141,8 @@ def kfl(u):
   c=C(1.28,-112,-67);ground(c);v=130*rep(u);lie(c,x1=384);pleg(c,91.5,far=1);k,_=pleg(c,91,v);body(c,1);sarm(c,SD,92)
   gauge(c,k,90,v,-1,r=36,L=84,lab='',tr=60);c.tx(c.at((k[0]+104,k[1]-2)),'0 度');view(c,'側面・俯臥');return c
 def kex(u):
-  c=C(1.28,-130,-67);ground(c);v=90*(1-rep(u));table(c,112,331,249);far=pol((HP[0]+65,HP[1]-2),178,58);leg(c,(HP[0]+3,HP[1]-2),far,1,k=(HP[0]+65,HP[1]-2));k=(HP[0]+62,HP[1]+1);an=pol(k,90+v,60);leg(c,HP,an,k=k,pitch=v-82);body(c);sarm(c,SD,92)
-  gauge(c,k,90,v,1,r=40,L=84,lab='',txt=' ',tr=60);c.tx(c.at((k[0]+62,k[1]-16)),'0 度') if v>25 else 0;n=round(v);c.tx((400,84),f'−{n}' if n else '0',INK,32);c.tx((400,116),f'還差 {n} 度伸直' if n else '完全伸直',z=15);view(c,'側面・仰臥，小腿懸在床尾外');return c
+  c=C(1.28,-130,-67);ground(c);w=90*rep(u);v=90-w;table(c,112,331,249);far=pol((HP[0]+65,HP[1]-2),178,58);leg(c,(HP[0]+3,HP[1]-2),far,1,k=(HP[0]+65,HP[1]-2));k=(HP[0]+62,HP[1]+1);an=pol(k,90+v,60);leg(c,HP,an,k=k,pitch=v-82);body(c);sarm(c,SD,92)
+  gauge(c,k,180,w,-1,r=42,L=80,lab='',txt=f'{round(w)}°' if w>6 else ' ',tr=72);c.tx(c.at((k[0]-26,k[1]+74)),'0 度',z=14);c.tx((404,100),'伸直＝90',z=17) if w>85 else 0;view(c,'側面・仰臥，小腿懸在床尾外');return c
 # 踝
 def adf(u):
   c=C(2.3,-640,-330);v=18*rep(u);c.box(100,240,352,250,BED,3);c.limb((270,228),(312,228),21,16,SK);c.flat((262,228),(297,228),24,21,PT);an=(372,228);shank(c,(312,228),an);foot(c,an,-90-v);gauge(c,an,0,v,-1,r=27,L=36,lab='',tr=42);c.tx(c.at((an[0]+9,an[1]-38)),'0 度',a='lm');view(c,'側面・仰臥，只看小腿和腳');c.tx((14,54),'自己用力把腳背往上勾',z=15,a='lm');return c
@@ -173,8 +181,8 @@ def bs(u):
   c=C(1.25,-60,-44);ground(c);x,sy,hy=240,116,198;g,=keys(u,[(0,-9),(.1,-9),(.28,-5),(.42,-5),(.54,0),(.66,0),(.76,3),(.9,3),(1,-9)]);h1,h2=back(c,x,sy,hy,solve(x,sy,-g*1.65));n=round(g);X,Y=c.at((x+70,sy+14))
   c.tx((X+62,Y),f'{"−" if n<0 else ""}{abs(n)}',INK,36);c.tx((X+62,Y+34),f'還差 {-n} 公分' if n<0 else '剛好碰到' if n==0 else f'重疊 {n} 公分',z=16);view(c,'從背後看');c.tx((110,86),'左手上',z=15);c.tx((354,232),'右手下',z=15);return c
 def th(u):
-  c=C(1.28,-100,-67);ground(c);v=mix(12,-12,rep(u));table(c,112,292,249);k2=pol((HP[0]-2,HP[1]-3),-38,62);an2=pol(k2,112,54);leg(c,(HP[0]-2,HP[1]-3),an2,1,k=k2,pitch=20)
-  a=90-v;k=pol(HP,a,62);an=pol(k,176,60);leg(c,HP,an,k=k,pitch=18);body(c);arm(c,SD,(k2[0]+10,k2[1]+6),sg=1)
+  c=C(1.28,-100,-67);ground(c);v=mix(12,-12,rep(u));table(c,112,292,249);k2=pol((HP[0]-2,HP[1]-3),-38,62);an2=pol(k2,112,54);leg(c,(HP[0]-2,HP[1]-3),an2,1,k=k2,pitch=-68)
+  a=90-v;k=pol(HP,a,62);an=pol(k,176,60);leg(c,HP,an,k=k,pitch=-8);body(c);arm(c,SD,(k2[0]+10,k2[1]+6),sg=1)
   gauge(c,HP,90,abs(v),-1 if v>0 else 1,r=88,L=128,lab='',txt=' ',tr=100);c.tx(c.at((421,218)),'水平＝0',z=14);n=round(v);X,Y=c.at((392,150));c.tx((X,Y),f'{"−" if n<0 else "+" if n>0 else ""}{abs(n)}',INK,34);c.tx((X,Y+30),'低於水平' if n<0 else '高於水平' if n>0 else ' ',z=15);view(c,'側面・躺在床尾');return c
 # 腕：側面看屈曲伸展，從上方看橈偏尺偏（右手掌心朝下，拇指在上面那側）
 def hand(c,w,a):
@@ -198,21 +206,21 @@ def wtop(sg,V):
 # 頸椎
 def cside(sg,V):
   def f(u):
-    c=C(1.14,-6,-36);ground(c,314);v=V*rep(u);hip=(196,246);c.box(170,258,236,269,EQ,4);c.box(170,152,180,266,EQ,3);[c.box(z-4,266,z+4,314,EQ) for z in(177,229)];sh=(194,162);b=(194,146);hd=pol(b,sg*v,31)
-    leg(c,hip,(262,310),k=(258,247));torso(c,hip,sh,pol(sh,0,33));c.ci((194,129),18.5,BG);c.ci(pol(sh,0,33),19.5,BG)
-    c.limb((194,150),mix(b,hd,.6),12,11,SKF);c.limb((194,164),(194,166),30,30,SH);head(c,b,hd);arm(c,sh,(226,226),el=(192,204))
-    gauge(c,b,0,v,sg,r=54,L=66,lab='',tr=76);c.tx(c.at((b[0]+(-22 if sg>0 else 22),b[1]-66)),'0 度',z=14);view(c,'側面・坐姿');return c
+    c=C(1.14,-6,-36);ground(c,314);v=V*rep(u);hip=(196,246);c.box(170,258,236,269,EQ,4);c.box(170,152,180,266,EQ,3);[c.box(z-4,266,z+4,314,EQ) for z in(177,229)];sh=(194,162);b=(194,150);hd=pol(b,sg*v,25)
+    leg(c,hip,(262,310),k=(258,247));torso(c,hip,sh,pol(sh,0,33));c.ci((194,133),17,BG);c.ci(pol(sh,0,29),20.5,BG);c.box(170,152,180,200,EQ,3)
+    c.limb((194,150),mix(b,hd,.6),12,11,SKF);c.limb((194,164),(194,166),30,30,SH);head(c,b,hd);phone(c,pol(hd,sg*v,22),sg*v+90);arm(c,sh,(226,226),el=(192,204))
+    gauge(c,b,0,v,sg,r=63,L=78,lab='',txt=f'{round(v)}°' if v>6 else ' ',tr=86);c.tx(c.at((b[0]+(-34 if sg>0 else 34),b[1]-66)),'0 度',z=14);view(c,'側面・坐姿');return c
   return f
 def cfront(u):
-  c=C(1.14,-34,-10);ground(c);v=40*rep(u);x,sy,hy=240,104,186;fsit(c,x,hy);sarm(c,(x-24,sy+4),188);sarm(c,(x+24,sy+4),172);b=(x,sy-3);q=b
+  c=C(1.14,-34,-3);ground(c);v=40*rep(u);x,sy,hy=240,104,186;fsit(c,x,hy);sarm(c,(x-24,sy+4),188);sarm(c,(x+24,sy+4),172);b=(x,sy-3);q=b
   N=[(x,sy+6),b]
-  for i in range(1,5):q=pol(q,v*i/4,3.1);N.append(q)
+  for i in range(1,5):q=pol(q,v*i/4,1.9);N.append(q)
   h=pol(q,v,15.5);N.append(pol(q,v,6))
   for a,z in zip(N,N[1:]):c.limb(a,z,14,14,SKF)
   c.poly([(x-25,sy),(x+25,sy),(x+17,hy-8),(x-17,hy-8)],SH);c.limb((x-20,sy+3),(x+20,sy+3),14,14,SH);c.limb((x-11,hy-2),(x+11,hy-2),20,20,PT)
   c.ci(h,15,SK);X,Y=c.p(h);r=16*c.k*S;c.d.pieslice([X-r,Y-r,X+r,Y+r],185+v,355+v,fill=HAIR)
   for e in(-5,5):c.ci(pol(pol(h,v+90,e),v+180,3),1.6,HAIR)
-  gauge(c,b,0,v,1,r=58,L=76,lab='',tr=82);c.tx(c.at((x-20,b[1]-70)),'0 度',z=14);view(c,'正面・坐姿');c.tx((464,24),'肩膀不聳起來',z=15,a='rm');return c
+  phone(c,pol(h,v,22),v+90);gauge(c,b,0,v,1,r=58,L=70,lab='',txt=f'{round(v)}°' if v>6 else ' ',tr=80);c.tx(c.at((x-32,b[1]-58)),'0 度',z=14);view(c,'正面・坐姿');c.tx((464,24),'肩膀不聳起來',z=15,a='rm');return c
 def ctop(u):
   c=C(1.7,-168,-190);v=70*rep(u);o=(240,232);c.limb((196,238),(284,238),40,40,SH);c.ci(pol(o,v,25),5,SK);c.ci(o,25,SK);X,Y=c.p(o);r=25*c.k*S;c.d.pieslice([X-r,Y-r,X+r,Y+r],v-90+52,v-90+308,fill=HAIR);c.ci(o,17,HAIR)
   gauge(c,o,0,v,1,r=46,L=70,lr=80,tr=66);view(c,'從頭頂看・坐姿');c.tx((464,24),'肩膀不跟著轉',z=15,a='rm');return c
@@ -220,7 +228,7 @@ def ctop(u):
 def efl(u):
   c=C(1.28,-107,-67);ground(c);v=140*rep(u);lie(c);straight(c,1);straight(c);body(c);e=pol(SD,90,42);h=pol(e,90-v,34);arm(c,SD,h,el=e);ohand(c,h,90-v,th=-1,wide=.9);gauge(c,e,90,v,-1,r=50,L=80,lab='',tr=74);c.tx(c.at((e[0]+98,e[1]-14)),'0 度',z=14) if v>30 or v<1 else 0;view(c,'側面・仰臥');return c
 def eex(u):
-  c=C(1.28,-107,-67);ground(c);v=25*(1-rep(u));lie(c);straight(c,1);straight(c);body(c);o=(SD[0]+2,SD[1]-4);e=pol(o,92,42);h=pol(e,92-v,34);c.ci((e[0]-3,e[1]+12),7,EQL);arm(c,o,h,el=e);ohand(c,h,92-v,th=-1,wide=.9);gauge(c,e,92,v,-1,r=48,L=72,lab='',txt=' ',tr=50);n=round(v);c.tx((250,84),f'−{n}' if n else '0',INK,32);c.tx((250,116),f'還差 {n} 度伸直' if n else '完全伸直',z=15);view(c,'側面・仰臥');return c
+  c=C(1.28,-107,-67);ground(c);v=90*rep(u);lie(c);straight(c,1);straight(c);body(c);o=(SD[0]+2,SD[1]-4);e=pol(o,92,42);h=pol(e,v,34);c.ci((e[0]-3,e[1]+12),7,EQL);arm(c,o,h,el=e);ohand(c,h,v,th=-1,wide=.9);gauge(c,e,0,v,1,r=52,L=76,lr=90,txt=f'{round(v)}°' if v>6 else ' ',tr=80);c.tx((404,100),'伸直＝90',z=17) if v>85 else 0;view(c,'側面・仰臥');return c
 def fsit(c,x,hy): # 正面坐在椅子上的腿
   c.box(x-48,hy+8,x+48,hy+19,EQ,4)
   for z in(-40,40):c.box(x+z-4,hy+18,x+z+4,314,EQ)
@@ -229,11 +237,12 @@ def esp(sg,V):
   # 正面看：受測的是右手（畫面左邊），手握筆，筆尖朝上是 0
   def f(u):
     c=C(1.16,-52,-18);ground(c);v=V*rep(u);x,sy,hy=250,104,186;fsit(c,x,hy)
-    sarm(c,(x+24,sy+4),172,th=-1);fbody(c,x,sy,hy);fhead(c,(x,sy-32));s=(x-24,sy+4);e=(x-33,sy+44);c.limb(s,e,15,13,SK);c.limb(s,mix(s,e,.55),17.5,15.5,SHF)
+    sarm(c,(x+24,sy+4),172,th=-1);fbody(c,x,sy,hy);fhead(c,(x,sy-27));s=(x-24,sy+4);e=(x-33,sy+44);c.limb(s,e,15,13,SK);c.limb(s,mix(s,e,.55),17.5,15.5,SHF)
     # 拳頭朝著你：四根手指疊著、拇指壓在上面，中間握筆
-    a=sg*v;q=lambda l,d:pol(pol(e,a,l),a+90,d);c.ln(q(-24,0),q(38,0),4,'#b8864b');c.blob([q(-13,-9),q(13,-9),q(13,9),q(-13,9)],SKF,2)
-    for i in range(4):c.limb(q(8.6-i*5.8,-6*sg*-1),q(8.6-i*5.8,5.5*sg*-1),5.6,5.2,SK)
-    c.limb(q(11,-7*sg*-1),q(13.5,4*sg*-1),5.4,4.6,SK);c.ln(q(14,0),q(38,0),4,'#b8864b')
+    c.ci(e,8.2,SK)
+    a=sg*v;q=lambda l,d:pol(pol(e,a,l*.72),a+90,d*.72);c.ln(q(-32,0),q(50,0),3,'#b8864b');c.blob([q(-13,-9),q(13,-9),q(13,9),q(-13,9)],SKF,2)
+    for i in range(4):c.limb(q(8.6-i*5.8,-6*sg*-1),q(8.6-i*5.8,5.5*sg*-1),4,3.7,SK)
+    c.limb(q(11,-7*sg*-1),q(13.5,4*sg*-1),3.9,3.3,SK);c.ln(q(14,0),q(50,0),3,'#b8864b')
     gauge(c,e,0,v,sg,r=50,L=62,lab='',txt=' ',tr=72);X,Y=c.at(e);c.tx((X-76,Y-40),f'{round(v)}°',INK,30);c.tx((X,Y-92),'0 度',z=14) if v>28 or v<1 else None;view(c,'正面・握一支筆');return c
   return f
 A=dict(j_efl=efl,j_eex=eex,j_epr=esp(1,80),j_esu=esp(-1,80),j_cfl=cside(1,45),j_cex=cside(-1,55),j_clf=cfront,j_cro=ctop,j_wfl=wside(1,75),j_wex=wside(-1,65),j_wrd=wtop(-1,20),j_wud=wtop(1,30),j_sfl=sfl,j_sex=sex,j_sab=sab,j_sad=sad,j_sir=srot(1,70),j_ser=srot(-1,90),j_shb=shb,j_shd=shd,j_tfl=spine(1,35),j_tex=spine(-1,22),j_tlf=tlf,j_tro=tro,j_hfl=hfl,j_hex=hex_,j_hab=hside(1,42,-0),j_had=hside(-1,22,32),j_hir=hrot(1,38),j_her=hrot(-1,40),j_kfl=kfl,j_kex=kex,j_adf=adf,j_apf=apf,j_aiv=heel(1,30),j_aev=heel(-1,14),bs=bs,th=th)

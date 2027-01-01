@@ -73,6 +73,7 @@ def head(c,sh,hd,face=1):
   c.d.pieslice([bx-r,by-r,bx+r,by+r],d-120*(face>0)-20*(face<0),d+20*(face>0)+120*(face<0),fill=HAIR)
   c.ci(pol(hd,d+90+88*face,15),3,SK)
 def torso(c,hip,sh,hd,face=1):
+  hd=mix(sh,hd,.88)
   c.limb(mix(sh,hd,.15),mix(sh,hd,.65),11,10,SKF)
   c.limb(hip,mix(hip,sh,.2),25,24,PT);c.limb(mix(hip,sh,.18),mix(hip,sh,.9),24,31,SH);head(c,sh,hd,face)
 def fhead(c,h,back=0):
@@ -87,7 +88,7 @@ def front(c,x,hy,feet,which=(0,1)):
   for i in which:
     q=(-1,1)[i];f=feet[i];h=(x+q*10,hy);k=mix(h,f,.5);a=math.degrees(math.atan2(f[0]-k[0],k[1]-f[1]));shank(c,k,f);fshoe(c,f,a);thigh(c,h,k)
 def fbody(c,x,sy,hy):
-  c.limb((x,sy-20),(x,sy),11,12,SKF);c.poly([(x-25,sy),(x+25,sy),(x+17,hy-8),(x-17,hy-8)],SH);c.limb((x-20,sy+3),(x+20,sy+3),14,14,SH);c.limb((x-11,hy-2),(x+11,hy-2),20,20,PT)
+  c.limb((x,sy-16),(x,sy),12,13,SKF);c.poly([(x-25,sy),(x+25,sy),(x+17,hy-8),(x-17,hy-8)],SH);c.limb((x-20,sy+3),(x+20,sy+3),14,14,SH);c.limb((x-11,hy-2),(x+11,hy-2),20,20,PT)
 def ground(c,y=314):c.box(-400,y,1000,y+300,GR,0)
 def ez(u):return .5-.5*math.cos(math.pi*max(0,min(1,u)))
 def rep(u,a=.08,up=.38,hold=.22,dn=.28): # 停→動→停→回
@@ -112,7 +113,7 @@ def gauge(c,o,a0,v,sg,r=44,L=92,lab='0 度',txt=None,lr=None,tr=None):
   if lab:c.tx(c.at(pol(o,a0,lr or L+16)),lab,z=14)
   c.tx(c.at(pol(o,(a0+a1)/2,tr or r+27)),txt or f'{round(v)}°',INK,24)
 def view(c,t):c.tx((14,24),t,z=15,a='lm')
-def phone(c,q,a,far=0):
-  u=pol((0,0),a,1);n=(-u[1],u[0]);P=lambda l,w:(q[0]+u[0]*l+n[0]*w,q[1]+u[1]*l+n[1]*w)
-  c.poly([P(-10,-3),P(10,-3),P(10,3),P(-10,3)],CB);c.poly([P(-7,-3.4),P(7,-3.4),P(7,-1.6),P(-7,-1.6)],HOT)
+def phone(c,q,a,far=0): # q＝手機中心，a＝長邊方向；螢幕朝著看的人
+  P=lambda l,w:pol(pol(q,a,l),a+90,w);c.poly([P(-14,-5.5),P(-12,-7.5),P(12,-7.5),P(14,-5.5),P(14,5.5),P(12,7.5),P(-12,7.5),P(-14,5.5)],CB);c.poly([P(-11.5,-5.5),P(11.5,-5.5),P(11.5,5.5),P(-11.5,5.5)],'#e8f4ee')
+  c.ln(P(-9,0),P(9,0),1.3,'#7b8a92');c.ci(P(0,0),3,'#3fae6a')
 def plate(c,q,r=26):c.ci(q,r,CB);c.ci(q,r*.72,EQ);c.ci(q,r*.28,EQL)

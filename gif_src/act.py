@@ -7,7 +7,7 @@ def ds(u):
   if t>.9:c.dash((150,252),(290,252),2.2,HOT);c.tx(c.at((120,252)),'大腿低於水平',z=14,a='mm') if 0 else c.tx((116,256),'低於水平',z=15)
   view(c,'側面・長棍舉過頭');c.tx((464,24),'腳跟不離地',z=15,a='rm');return c
 def hs(u):
-  c=C(1,20,6);ground(c);x,y=keys(u,[(0,232,300),(.1,232,300),(.24,214,262),(.36,262,238),(.5,284,300),(.62,284,300),(.74,262,238),(.86,214,262),(1,232,300)]);an=(224,301)
+  c=C(1,20,6);ground(c);x,y=keys(u,[(0,232,300),(.1,232,300),(.14,222,262),(.26,232,206),(.38,268,202),(.52,286,300),(.62,286,300),(.74,268,202),(.84,232,206),(.93,222,262),(1,232,300)]);an=(224,301)
   hip=(222,179);sh=pol(hip,1,84);hd=pol(sh,4,33);c.box(250,246,254,314,EQL);leg(c,hip,an,1);c.ci((252,250),4.5,HOT)
   p=0 if y>285 else -6;leg(c,(hip[0]+2,hip[1]),(x,y),pitch=p);torso(c,hip,sh,hd);b=(sh[0]-11,sh[1]-7);arm(c,sh,b,el=(sh[0]-9,sh[1]+33));c.ci(b,5,'#b8864b')
   view(c,'側面・長棍扛肩');c.tx(c.at((330,250)),'線＝膝下高度',z=14);return c
@@ -128,8 +128,8 @@ def put(c,x,y,p,dr=1,walk=0,z=1): # x,y＝腳底中心（畫面座標），z＝�
 def line(c,x,t='',y0=250,y1=336,col='#ffffff'):c.d.line([(x*S,y0*S),(x*S,y1*S)],fill=col,width=5*S);c.gx((x,y1+12),t,INK,14) if t else 0
 def track(c,y=262):c.d.rectangle([0,y*S,W*S,H*S],fill=GR)
 def sp(u):
-  c=C();track(c,250);line(c,90,'起點',250,330);line(c,350,'終點',250,330,HOT);t=max(0,min(1,(u-.14)/.78));x=mix(66,452,t**1.25);put(c,x,300,t*5)
-  r=max(0,min(1,(x-66)/284));c.tx((240,60),f'{3.1*min(1,max(0,t/.78)):.1f} 秒',INK,34);c.tx((240,98),'過終點線才減速',z=16);return c
+  c=C();track(c,250);line(c,90,'起點',250,330);line(c,350,'終點',250,330,HOT);t=max(0,min(1,(u-.14)/.78));x=mix(66,452,t**1.25);put(c,x,300,t*9,z=.5)
+  r=max(0,min(1,(x-66)/284));c.tx((240,60),f'{3.1*min(1,max(0,t/.78)):.1f} 秒',INK,34);c.tx((240,98),'過終點線才減速',z=16);c.gx((220,342),'22.75 m',INK,14);return c
 def pa(u):
   c=C();track(c,250);L,M,R=76,240,404
   for x in(L,M,R):line(c,x,'',250,326)
@@ -139,7 +139,7 @@ def pa(u):
 def shut(c,u,laps,L=70,R=410):
   q=min(u,.9999)*laps;n=int(q);w=q-n;w=w*w*(3-2*w)*.35+w*.65;d=1 if n%2==0 else -1;return(mix(L+16,R-16,w) if d>0 else mix(R-16,L+16,w)),d,n
 def s300(u):
-  c=C();track(c,250);line(c,60,'起點',250,330);line(c,420,'',250,330);c.gx((240,342),'22.86 m（25 碼）',INK,14);x,d,n=shut(c,u,6,60,420);put(c,x,300,x/62*d,d)
+  c=C();track(c,250);line(c,60,'起點',250,330);line(c,420,'',250,330);c.gx((240,342),'22.86 m（25 碼）',INK,14);x,d,n=shut(c,u,6,60,420);put(c,x,300,x/40*d,d,z=.5)
   c.tx((240,48),f'第 {n//2+1} 趟來回',INK,26);c.tx((240,84),'來回 6 趟，腳要碰線',z=16);return c
 def ift(u):
   c=C();L,T,R,B=34,118,446,318;c.d.rectangle([0,96*S,W*S,H*S],fill=GR);c.d.rectangle([L*S,T*S,R*S,B*S],fill='#dcb083');ln=lambda *p:c.d.line([(a*S,b*S) for a,b in p],fill='#ffffff',width=3*S)
@@ -160,15 +160,16 @@ def ift(u):
   for a,t,g in((L,'A','底線'),(240,'B','中線'),(R,'C','底線')):c.ci((a,T-13),12,INK);c.gx((a,T-14),t,'#ffffff',17);c.gx((min(max(a,40),440),B+13),g,INK,13)
   c.gx((137,B+13),'14 m',INK,13);c.gx((343,B+13),'14 m',INK,13);put(c,x,M+18,(x/26*d) if u<.72 else u*9,d if u<.72 else 1,0 if u<.72 else 1,.34)
   c.tx((240,30),('嗶！人要在黃色區裡' if hit>=0 else '跑 30 秒：A→B→C→B→A') if u<.72 else '走 15 秒',INK,22);c.tx((240,64),'黃色＝線旁邊 3 公尺' if u<.72 else '往前走到最近的線，從那裡開始下一級',z=14);return c
-def r24(u):
+def r12(u):
   c=C();track(c,262);N=7
   for i in range(N+1):x=(i*80-u*1680)%(N*80)-40;c.d.rectangle([x*S,318*S,(x+40)*S,323*S],fill='#ffffff')
-  put(c,210,306,u*8);t=u;c.d.rounded_rectangle([70*S,108*S,410*S,120*S],6*S,fill='#c3cfca');c.d.rounded_rectangle([70*S,108*S,(70+12+328*t)*S,120*S],6*S,fill=HOT);c.tx((240,48),f'{2.4*t:.1f} 公里',INK,30);c.tx((240,82),'用能撐完全程的最快速度',z=16);return c
+  put(c,210,306,u*8);t=u;c.d.rounded_rectangle([70*S,112*S,410*S,124*S],6*S,fill='#c3cfca');c.d.rounded_rectangle([70*S,112*S,(70+12+328*t)*S,124*S],6*S,fill=HOT);m=int(12*t*60);c.tx((140,44),'時間',z=14);c.tx((140,76),f'{m//60}:{m%60:02d}',INK,30);c.tx((340,44),'跑了多遠',z=14);c.tx((340,76),f'{round(2480*t/10)*10} 公尺',INK,30);c.gx((240,346),'12 分鐘內盡量跑遠',INK,14);return c
 # ── 身體組成 ──
 def body(u):
-  c=C(1,0,2);ground(c);x,sy,hy=226,104,186;c.box(180,304,300,316,EQ,4);c.box(284,120,298,308,EQ);c.box(262,92,322,126,CB,5);c.box(268,98,316,120,'#dfe8ea',2)
-  front(c,x,hy,((x-16,290),(x+16,290)))
-  for z in(-1,1):s=(x+z*24,sy+4);sarm(c,s,180-z*26);h=pol(s,180-z*26,80);c.ln(pol(h,z*64,9),pol(h,z*64,-9),6,CB);c.ln(h,(288,176),2,CB)
-  fbody(c,x,sy,hy);fhead(c,(x,sy-32));t=u*1.0;c.d.rounded_rectangle([272*S,(104+2)*S,(272+40*t)*S,(112+2)*S],2*S,fill=HOT);view(c,'站直不動，手臂不碰身體');return c
-A=dict(ds=ds,hs=hs,il=il,sm=sm,tp=tp,rs=rs,sq=sq,bp=bp,dl=dl,gr=gr,cmj=jump('cmj'),sj=jump('sj'),dj=dj,sp=sp,pa=pa,ift=ift,r24=r24,s300=s300,mm=body)
+  c=C(1.02,-4,-4);ground(c);hip=(207,173);sh=pol(hip,1,84);hd=pol(sh,4,33);c.box(168,303,300,316,EQ,4);c.box(282,112,296,308,EQ,3)
+  c.ln((289,150),(262,150),7,EQ);c.blob([(252,98),(262,94),(276,142),(266,146)],CB,1);c.ln((255,101),(266,141),3,'#dfe8ea')
+  arm(c,(sh[0]+3,sh[1]),(258,172),1,el=(232,140));c.ln((256,176),(282,186),3,CB);c.ln((254,163),(262,181),6,CB)
+  leg(c,(hip[0]+4,hip[1]),(213,293),1);leg(c,hip,(206,293.5));torso(c,hip,sh,hd);arm(c,sh,(250,178),el=(222,144));c.ln((246,169),(254,187),6,CB);c.ln((252,183),(282,196),3,CB);c.ci((250,178),5.5,SK)
+  c.d.rounded_rectangle([330*S,112*S,450*S,124*S],6*S,fill='#c3cfca');c.d.rounded_rectangle([330*S,112*S,(342+108*u)*S,124*S],6*S,fill=HOT);c.tx((390,92),'測量中',z=15);view(c,'側面・人面對機器，站直不動');c.tx((14,54),'手臂離開身體',z=15,a='lm');return c
+A=dict(ds=ds,hs=hs,il=il,sm=sm,tp=tp,rs=rs,sq=sq,bp=bp,dl=dl,gr=gr,cmj=jump('cmj'),sj=jump('sj'),dj=dj,sp=sp,pa=pa,ift=ift,r12=r12,s300=s300,mm=body)
 A['as']=as_
