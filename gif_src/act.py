@@ -2,7 +2,7 @@ from base import *
 def stick(c,a,b):c.ln(a,b,4.5,'#b8864b')
 # ── FMS ──
 def ds(u):
-  c=C(1,4,8);ground(c);t=rep(u);an=(232,300);hip=mix((231,178.3),(192,252),t);sh=pol(hip,mix(2,30,t),84);hd=pol(sh,mix(4,10,t),33);b=mix((234,26),(240,104),t)
+  c=C(1,4,8);ground(c);t=rep(u);an=(232,300);hip=mix((231,178.3),(206.5,258),t);sh=pol(hip,mix(2,24,t),84);hd=pol(sh,mix(4,9,t),33);b=mix((234,26),(243,108),t)
   leg(c,(hip[0]+4,hip[1]),(an[0]+7,an[1]-3),1);arm(c,sh,(b[0]+3,b[1]),1,el=mix(sh,b,.52));leg(c,hip,an);torso(c,hip,sh,hd);arm(c,sh,b,el=mix(sh,b,.52));c.ci(b,5,'#b8864b')
   if t>.9:c.dash((150,252),(290,252),2.2,HOT);c.tx(c.at((120,252)),'大腿低於水平',z=14,a='mm') if 0 else c.tx((116,256),'低於水平',z=15)
   view(c,'側面・長棍舉過頭');c.tx((464,24),'腳跟不離地',z=15,a='rm');return c
@@ -53,9 +53,9 @@ def rs(u):
   view(c,'側面・同側手腳');c.tx((464,24),'手肘剛好碰膝蓋' if e<-.5 else '伸直' if e>.5 else ' ',z=20,a='rm');return c
 # ── 肌力 ──
 def sq(u):
-  c=C(1.05,-14,-12);ground(c);t=rep(u);an=(232,300);hip=mix((234,178.3),(193,247),t);sh=pol(hip,mix(7,42,t),84);hd=pol(sh,mix(6,20,t),33);b=(sh[0]-10,sh[1]-4)
+  c=C(1.05,-14,-12);ground(c);t=rep(u);an=(232,300);hip=mix((234,178.3),(206.1,252.1),t);sh=pol(hip,math.degrees(math.asin((mix(244.2,250,t)-hip[0])/84)),84);hd=pol(sh,mix(6,16,t),33);b=(sh[0]-10,sh[1]-4)
   leg(c,(hip[0]+4,hip[1]),(an[0]+7,an[1]-3),1);leg(c,hip,an);torso(c,hip,sh,hd);arm(c,sh,(b[0]+3,b[1]+3),el=pol(sh,180+mix(6,38,t)*.55+14,38));plate(c,b)
-  if t>.9:c.dash((139,247),(299,247),2.2,HOT);c.tx((100,214),'大腿和地面平行',z=14)
+  if t>.9:c.dash((150,252),(306,252),2.2,HOT);c.tx((100,214),'大腿和地面平行',z=14)
   view(c,'側面');c.gx((240,346),'以槓鈴示意',INK,14);return c
 def bp(u):
   c=C(1.2,-80,-50);ground(c);t=rep(u);hip=(262,234);sh=(178,232);hd=(145,229);b=mix((182,150),(200,202),t);c.box(118,249,290,261,BED,4)
@@ -86,11 +86,12 @@ def jb(c,x,y,d,pitch=0):
   an=(x,301-y-7*min(1,pitch/48));hip=(x-2-30*d,an[1]-121.8+54.8*d);sh=pol(hip,2+34*d,84);hd=pol(sh,4+12*d,33)
   leg(c,(hip[0]+3,hip[1]),(an[0]+5,an[1]-2),1,pitch=pitch);leg(c,hip,an,pitch=pitch);torso(c,hip,sh,hd);h=mix(hip,sh,.16);arm(c,sh,(h[0]+4,h[1]),el=(mix(sh,h,.5)[0]-26,mix(sh,h,.5)[1]+2));return hd
 def jump(kind):
-  K=dict(cmj=[(0,0,0),(.16,0,0),(.32,0,1),(.42,0,0),(.58,62,0),(.74,0,0),(.82,0,.5),(1,0,0)],sj=[(0,0,0),(.06,0,0),(.2,0,1),(.5,0,1),(.58,0,0),(.71,56,0),(.84,0,0),(.9,0,.45),(1,0,0)])[kind]
+  K=dict(cmj=[(0,0,0),(.2,0,0),(.285,0,1),(.33,0,0),(.43,62,0),(.53,0,0),(.58,0,.5),(.72,0,0),(1,0,0)],sj=[(0,0,0),(.06,0,0),(.2,0,1),(.5,0,1),(.54,0,0),(.63,56,0),(.72,0,0),(.765,0,.45),(.88,0,0),(1,0,0)])[kind]
   def f(u):
     c=C(.94,14,34);ground(c);y,d=keys(u,K)
     for a,b in zip(K,K[1:]):
       if a[0]<=u<=b[0] and (a[1]>0 or b[1]>0):q=(u-a[0])/(b[0]-a[0]);y=b[1]*(1-(1-q)**2) if b[1]>0 else a[1]*(1-q*q);d=0
+      elif a[0]<=u<=b[0] and a[2]==1 and b[2]==0:d=1-((u-a[0])/(b[0]-a[0]))**1.5 # 蹬地越來越快
     jb(c,226,y,d,48*min(1,y/16))
     if y>3:
       c.dash((270,309),(330,309),2);c.dash((270,309-y),(330,309-y),2);c.ln((312,309),(312,309-y),3,HOT);X,Y=c.at((326,309-y/2));c.tx((X,Y),'高度',INK,22,'lm')
@@ -160,7 +161,7 @@ def s300(u):
   c=C();track(c,250);line(c,60,'起點',250,330);line(c,420,'',250,330);c.gx((240,342),'22.86 m（25 碼）',INK,14);x,d,n,g=shut(c,u,12,60,420);put(c,x,300,.12+g*2,d,z=.5)
   c.tx((240,48),f'第 {n//2+1} 趟來回',INK,26);c.tx((240,84),'來回 6 趟，腳要碰線',z=16);return c
 def ift(u):
-  c=C();L,T,R,B=34,118,446,318;c.d.rectangle([0,96*S,W*S,H*S],fill=GR);c.d.rectangle([L*S,T*S,R*S,B*S],fill='#dcb083');ln=lambda *p:c.d.line([(a*S,b*S) for a,b in p],fill='#ffffff',width=3*S)
+  F=.6;c=C();L,T,R,B=34,118,446,318;c.d.rectangle([0,96*S,W*S,H*S],fill=GR);c.d.rectangle([L*S,T*S,R*S,B*S],fill='#dcb083');ln=lambda *p:c.d.line([(a*S,b*S) for a,b in p],fill='#ffffff',width=3*S)
   ln((240,T),(240,B));M=(T+B)/2;rr=26;c.d.ellipse([(240-rr)*S,(M-rr)*S,(240+rr)*S,(M+rr)*S],outline='#ffffff',width=3*S)
   for x,s in((L,1),(R,-1)):
     c.d.rectangle([min(x,x+s*84)*S,(M-35)*S,max(x,x+s*84)*S,(M+35)*S],outline='#ffffff',width=3*S,fill='#cf9c6b');q=x+s*84;c.d.arc([(q-26)*S,(M-26)*S,(q+26)*S,(M+26)*S],-90 if s>0 else 90,90 if s>0 else 270,fill='#ffffff',width=3*S)
@@ -169,15 +170,16 @@ def ift(u):
   # A、C＝底線，B＝中線（14 m）；線旁邊 3 公尺是緩衝區，嗶聲響時要在區裡（A、C 在場內側，B 兩側都有）
   m=(R-L)/28;ov=Image.new('RGBA',c.im.size,(0,0,0,0));od=ImageDraw.Draw(ov);Z=[(L,L+3*m),(240-3*m,240+3*m),(R-3*m,R)]
   # 一輪：A→B→C→B→A，每一段一聲嗶；最後往前走到最近的線
-  q=min(u/.72,1)*4.5 if u<.72 else 4.5;n=int(q);w=q-n;N=[L+4,240,R-4,240,L+4,240];x=mix(N[n],N[n+1],w) if u<.72 else mix(mix(N[4],N[5],.5),N[5],min(1,(u-.72)/.24));d=1 if N[n+1]>N[n] else -1;e=abs(x-(R-4))/14 if n in(1,2) else abs(x-(L+4))/14 if n>=3 else 9;d=d*max(.01,min(1,e))
-  hit=(0,1,2,1,0)[n] if u<.72 and w<.16 else -1
+  q=min(u/F,1)*4.5 if u<F else 4.5;n=int(q);w=q-n;N=[L+4,240,R-4,240,L+4,240];x=mix(N[n],N[n+1],w) if u<F else mix(mix(N[4],N[5],.5),N[5],min(1,(u-F)/.35));d=1 if N[n+1]>N[n] else -1;e=abs(x-(R-4))/14 if n in(1,2) else abs(x-(L+4))/14 if n>=3 else 9;d=d*max(.01,min(1,e))
+  hit=(0,1,2,1,0)[n] if u<F and w<.21 else -1
   for i,(a,b) in enumerate(Z):od.rectangle([a*S,T*S,b*S,B*S],fill=(255,194,26,215 if i==hit else 95))
   c.im.paste(ov,(0,0),ov);c.d=ImageDraw.Draw(c.im)
   for a in(L,240,R):c.d.line([(a*S,T*S),(a*S,B*S)],fill='#ffffff' if a==240 else INK,width=5*S)
   ln((L,T),(R,T));ln((L,B),(R,B))
   for a,t,g in((L,'A','底線'),(240,'B','中線'),(R,'C','底線')):c.ci((a,T-13),12,INK);c.gx((a,T-14),t,'#ffffff',17);c.gx((min(max(a,40),440),B+13),g,INK,13)
-  c.gx((137,B+13),'14 m',INK,13);c.gx((343,B+13),'14 m',INK,13);put(c,x,M+18,.12+3*q if u<.72 else (u-.72)*9,d if u<.72 else 1,0 if u<.72 else 1,.34)
-  c.tx((240,30),('嗶！人要在黃色區裡' if hit>=0 else '跑 30 秒：A→B→C→B→A') if u<.72 else '走 15 秒',INK,22);c.tx((240,64),'黃色＝線旁邊 3 公尺' if u<.72 else '往前走到最近的線，從那裡開始下一級',z=14);return c
+  c.gx((137,B+13),'14 m',INK,13);c.gx((343,B+13),'14 m',INK,13);put(c,x,M+18,.12+3*q if u<F else (u-F)*12,d if u<F else 1,0 if u<F else 1,.34)
+  if u<F and w<.5:c.gx((min(max(N[n],L+28),R-28),T+24),'嗶！',INK,24)
+  c.tx((240,30),'跑 30 秒：A→B→C→B→A' if u<F else '走 15 秒',INK,22);c.tx((240,64),'嗶聲響時，人要在黃色區裡（線旁邊 3 公尺）' if u<F else '往前走到最近的線，從那裡開始下一級',z=14);return c
 def gasp(m,b): # 跑完：m 0＝站直、1＝彎腰雙手扶膝蓋；b＝呼吸起伏
   c=C(.62,-62,-22,None,(190,190));hip=(mix(220,192,m),mix(188,203,m)+b*1.5*m);ang=mix(2,66,m)-b*5*m;sh=pol(hip,ang,84);hd=pol(sh,mix(4,92,m)-b*9*m,33)
   f1,f2=(mix(222,218,m),301),(mix(222,232,m),mix(301,299,m));k2=leg(c,(hip[0]+3*m,hip[1]),f2,1);k1=ik(hip,f1,62,60,-1)[0]
