@@ -35,8 +35,8 @@ def ik(a,b,l1,l2,sg):
   b=(a[0]+dx/L*m,a[1]+dy/L*m);x=(l1*l1-l2*l2+m*m)/(2*m);h=math.sqrt(max(0,l1*l1-x*x))
   return (a[0]+dx/L*x-dy/L*h*sg,a[1]+dy/L*x+dx/L*h*sg),b
 def pol(o,ang,l):return(o[0]+l*math.sin(math.radians(ang)),o[1]-l*math.cos(math.radians(ang)))
-def foot(c,an,pitch=0,col=SHOE):
-  a=math.radians(pitch);f=lambda x,y:(an[0]+x*math.cos(a)-y*math.sin(a),an[1]+x*math.sin(a)+y*math.cos(a))
+def foot(c,an,pitch=0,col=SHOE,flip=0): # flip＝趴著時腳底朝後
+  a=math.radians(pitch);f=lambda x,y0:(lambda y:(an[0]+x*math.cos(a)-y*math.sin(a),an[1]+x*math.sin(a)+y*math.cos(a)))(-y0 if flip else y0)
   c.limb(f(-4,4),f(19,6),11,7,'#8b979d');c.limb(f(-4,2),f(18,4),9,6,col)
 def leg(c,hip,an,far=0,sg=-1,pitch=0,k=None):
   if k is None:k,an=ik(hip,an,62,60,sg)

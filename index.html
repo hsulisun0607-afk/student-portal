@@ -103,7 +103,7 @@ button{min-height:52px;padding:0 20px;border:1px solid var(--line);border-radius
 <p id="err" role="alert" hidden></p>
 <button class="go" id="go">送出</button><button type="button" id="cancel" hidden>取消修改</button></form>
 </div>
-<script src="supabase.js"></script><script src="shared.js?v=34acfd53"></script>
+<script src="supabase.js"></script><script src="shared.js?v=5e20230e"></script>
 <script>{
 const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
@@ -204,7 +204,7 @@ plan(){if(!P.length)return '<p class="note">教練還沒放上課表。</p>';con
  return `<article class="card ${now?'now':''}"><h2>${E(p.name)}</h2><p class="mut">${E(p.start)} 到 ${E(end(p))}${now?`，現在第 ${w} 週，共 ${E(p.weeks)} 週`:p.start>t?'，還沒開始':'，已結束'}${p.rpe?`，用力程度 ${E(p.rpe)} 分`:''}</p><div class="pl" aria-hidden="true">${Array.from({length:Math.min(52,+p.weeks||0)},(_,i)=>`<i class="${i<w?'':'u'} ${now&&i+1===w?'now':''} ${d.includes(i+1)?'d':''}"></i>`).join('')}</div>${d.length?`<p class="mut">白色是減量週，練輕一點讓身體恢復</p>`:''}${p.focus?`<p><b>重點：</b>${E(p.focus)}</p>`:''}
  ${(p.days||[]).map(y=>`<details ${now?'open':''}><summary>${E(y.name)}</summary>${(y.ex||[]).map((x,n)=>`<div class="ex"><span class="mut">${n+1}</span><span>${E(x.name)}</span><b>${E(x.sets&&x.reps?x.sets+' × '+x.reps:x.sets?x.sets+' 組':x.reps||'')}</b><small>${E([x.rpe&&'用力程度 '+x.rpe+' 分',x.rest&&'休息 '+x.rest,x.note].filter(Boolean).join('，'))}</small></div>`).join('')}</details>`).join('')}</article>`}).join('')+'<p class="mut">用力程度是 0 到 10 分，10 是用盡全力。</p>'}};
 const rank=(p,t)=>p.start<=t&&t<=end(p)?0:p.start>t?1:2;
-function fillData(s,t,p){me={profile:s.profile||{},avoid:s.avoid};T=t.map(x=>x.data).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0));P=p.map(x=>x.data).filter(x=>x.start&&x.weeks);}
+function fillData(s,t,p){me={profile:s.profile||{},avoid:s.avoid};T=t.map(x=>x.data).filter(x=>x.item!=='DJ RSI').sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0));P=p.map(x=>x.data).filter(x=>x.start&&x.weeks);}
 function show(){if(me.profile.name)$('hi').textContent=String(me.profile.name)+'，你好';$('fm').hidden=true;$('view').hidden=false;$('tabs').hidden=false;for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===tab);$('view').innerHTML=(me.avoid&&tab!=='test'?`<p class="warn" style="white-space:pre-wrap"><b>教練備註</b>\n${E(me.avoid)}</p>`:'')+V[tab]()}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;msg('');show()}});
 $('view').addEventListener('click',e=>{if(e.target.closest('[data-edit]'))reEdit()});$('cancel').addEventListener('click',show);
@@ -234,4 +234,4 @@ async function preview(){const w=n=>{const d=new Date();d.setDate(d.getDate()-7*
   if(me.profile.name&&me.profile.consent)show();else edit()}
  catch{msg('現在讀不到資料。請確認網路，再重新打開這一頁；如果一直這樣，請告訴教練。')}})();
 
-}</script><script>(()=>{const V='34acfd53';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='5e20230e';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
