@@ -18,3 +18,5 @@ const painText=t=>String(t??'').replace(/，還會痛 (\d|10)\/10/g,(m,n)=>'，�
 // iPhone 的空白日期格什麼都不顯示：標記起來，由樣式補上提示字
 const markDates=()=>document.querySelectorAll('input[type=date]').forEach(e=>e.toggleAttribute('data-empty',!e.value));
 for(const t of['input','change'])document.addEventListener(t,markDates);addEventListener('load',markDates);
+// 摸背測試的左右寫清楚是哪隻手在上（Jacob 2027-01-01）；資料裡仍存「摸背測試 左／右」
+const handOf=d=>d==='左'?'左手上右手下':'右手上左手下',sideName=(item,d)=>item==='摸背測試'?handOf(d):d,itemName=t=>String(t).replace(/^摸背測試 ([左右])$/,(_,d)=>'摸背測試（'+handOf(d)+'）');
