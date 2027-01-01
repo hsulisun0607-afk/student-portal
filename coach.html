@@ -149,7 +149,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizin
 <label class="f" id="limitL" hidden><span>請簡單描述醫囑</span><input id="limit" placeholder="例如：手術後 3 個月內不能跑跳" maxlength="120"></label></section>
 <section><h2>還有什麼想讓教練知道？</h2><label class="f">想說的話<textarea id="note" rows="2"></textarea></label></section>
 </div><section id="coachOnly"></section><div class="btns sbar"><button type="button" class="bad" id="sdel" data-a="del" style="margin-inline-end:auto">刪除</button><button type="button" data-a="sclose">取消</button><button class="go" id="ssv">儲存</button></div></form></dialog><div id="toast" role="status" hidden></div>
-<script src="supabase.js"></script><script src="shared.js?v=d5ca593d"></script><script src="coach.js?v=d5ca593d"></script>
+<script src="supabase.js"></script><script src="shared.js?v=2415a280"></script><script src="coach.js?v=2415a280"></script>
 <script>const INTAKE=(()=>{const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
 symptoms:['胸口、脖子、下巴或手臂會痛或悶','休息、躺著或輕鬆活動就會喘，或特別累','頭暈或昏倒過','腳踝水腫','心跳很快或不規則','走路時小腿痛，休息就好',NONE],
@@ -491,7 +491,7 @@ const goBack=b=>b.close?(BD=false,$('dlg').close()):b.edl?edlBox(b.id,b.op):b.di
 // 編輯：和選檢測項目同一種排法，分類 → 項目 → 按要改的（Jacob 2027-01-01 17:03）。只列有自訂內容的，內建的不能改
 const after=(b,sel,op)=>b.edl?edlBox(b.id,op):pickBox(b.id,sel,op,b.rec);
 // 所有新增、編輯、刪除都在這裡（Jacob 2027-01-01 20:10），選配只負責選。不能改的內建項目不列（20:56）；肌力等四類留下檢測名稱，才有地方按「＋ 指標」
-function edlBox(id,bo=[]){const A=allItems(),own=x=>x.k.startsWith('c_'),op=bo.filter(y=>y.length>1).at(-1),J='關節活動度',no='<p class="mut sm non">還沒有自己新增的。</p>',
+function edlBox(id,bo=[]){const A=allItems(),own=x=>x.k.startsWith('c_'),op=bo.filter(y=>y.length>1).at(-1),J='關節活動度',no='<p class="mut sm non">尚未新增自定義檢測或指標</p>',
   bt=(k,n,l,b)=>`<button type="button" class="pk" data-k="ced"${b?' data-b="1"':''} data-i="${E(k)}" aria-label="編輯 ${E(l)}">${E(n)}</button>`,
   nw=(c,pt)=>`<button type="button" class="pk ad" data-k="new" data-c="${E(c)}"${pt?` data-pt="${pt}"`:''}>＋ ${WD(c)}</button>`,
   one=x=>`<div class="mx ln1"><p class="nh">${own(x)?bt(x.k,x.name,x.name):`<b class="nm">${E(x.name)}</b>`}<small class="it">檢測</small></p><div class="pks">${own(x)?baseOf(x).map(m=>bt(x.k,m.name,x.name+' '+m.name,1)).join(''):''}${mets(x).map(m=>bt(m.f,m.name,x.name+' '+m.name)).join('')}${x.kind==='light'?'':`<button type="button" class="pk ad" data-k="am" data-i="${E(x.k)}" aria-label="${E(x.name)} 新增指標">＋ 指標</button>`}</div></div>`,
@@ -688,4 +688,4 @@ async function start(d){d=d||{};if(d.q)$('q').value=d.q;if(d.tab)tab=d.tab;if(d.
   ()=>{clearTimeout(late);$('msg').hidden=false;$('msg').textContent='讀取中斷了，請重新打開這一頁。'})}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,fs:$('fs').value,tab,F,v:F?vals():null}));
 hot?.ready?hot.ready(start):start(hot?.data);
-}</script><script>(()=>{const V='d5ca593d';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='2415a280';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
