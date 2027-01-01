@@ -16,7 +16,8 @@ label,legend{font-weight:700}label.f{display:grid;gap:6px}small{font-weight:400;
 input,select,textarea,button{font:inherit;color:inherit}
 input:not([type=checkbox],[type=radio]),select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:400}
 .age{font-weight:700}.age output{display:flex;align-items:center;min-height:48px;padding:0 12px;margin-top:6px;border-radius:8px;background:var(--soft);font-size:20px}
-.cards{display:grid;gap:14px}.cards[hidden]{display:none}.inj{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:14px}.inj .two{align-items:start}.inj .h{display:flex;justify-content:space-between;align-items:center;font-weight:900}.inj .h button{min-height:44px;border:0;background:none;color:var(--red);padding:0 4px}
+.cards{display:grid;gap:14px}.cards[hidden]{display:none}#medsR{display:grid;gap:8px}#medsT{font-weight:700}#moreM{margin-top:6px;justify-self:start}.mrow{display:flex;gap:10px;align-items:center}.mrow[hidden]{display:none}.mrow input{flex:1;min-width:0}.mrow button{flex:none;min-height:44px;border:0;background:none;color:var(--red);padding:0 4px}
+.inj{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:14px}.inj .two{align-items:start}.inj .h{display:flex;justify-content:space-between;align-items:center;font-weight:900}.inj .h button{min-height:44px;border:0;background:none;color:var(--red);padding:0 4px}
 .rq{color:var(--red)}.key{margin-bottom:-20px}input[type=date]{height:48px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{padding:0;margin-bottom:8px}
@@ -80,10 +81,10 @@ button{min-height:52px;padding:0 20px;border:1px solid var(--line);border-radius
 </section>
 <section><h2>健康與傷病</h2><p>請照實填。這些不會讓你不能運動，而是讓教練知道怎麼練才安全。</p>
 <label class="f"><span>平均每天睡幾<span class=nw>小時 <b class="rq">*</b></span></span><input id="sleep" type="number" step="0.5" min="0" max="24" inputmode="decimal"></label>
-<fieldset data-k="symptoms"><legend>最近有沒有這些狀<span class=nw>況？ <b class="rq">*</b></span><small>休息或活動時都算</small></legend></fieldset>
-<fieldset data-k="medical"><legend>醫師有沒有說過你有這些疾<span class=nw>病？ <b class="rq">*</b></span></legend></fieldset>
+<fieldset data-k="symptoms"><legend>最近有沒有這些狀況？（可複<span class=nw>選） <b class="rq">*</b></span><small>休息或活動時都算</small></legend></fieldset>
+<fieldset data-k="medical"><legend>醫師有沒有說過你有這些疾病？（可複<span class=nw>選） <b class="rq">*</b></span></legend></fieldset>
 <label class="f"><span>是否有在用<span class=nw>藥？ <b class="rq">*</b></span></span><select id="medsQ"><option value="">請選擇</option><option>否</option><option>是</option></select></label>
-<label class="f" id="medsL" hidden><span>在用什<span class=nw>麼藥 <b class="rq">*</b></span></span><input id="meds" placeholder="例如：高血壓藥，每天一顆" maxlength="120"></label>
+<div class="f" id="medsL" hidden role="group" aria-labelledby="medsT"><span id="medsT">在用什<span class=nw>麼藥 <b class="rq">*</b></span></span><div id="medsR"></div><button type="button" id="moreM">＋ 再加一種藥</button></div>
 <label class="f"><span>有受過傷或開過刀<span class=nw>嗎？ <b class="rq">*</b></span></span><select id="hurt"><option value="">請選擇</option><option>沒有</option><option>有</option></select></label>
 <div id="injs" class="cards" hidden></div>
 <button type="button" id="more" hidden>＋ 再加一個部位</button>
@@ -102,7 +103,7 @@ button{min-height:52px;padding:0 20px;border:1px solid var(--line);border-radius
 <p id="err" role="alert" hidden></p>
 <button class="go" id="go">送出</button><button type="button" id="cancel" hidden>取消修改</button></form>
 </div>
-<script src="supabase.js"></script><script src="shared.js?v=add32458"></script>
+<script src="supabase.js"></script><script src="shared.js?v=0ac2c95b"></script>
 <script>{
 const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
@@ -119,10 +120,16 @@ $('medical9').closest('label').insertAdjacentHTML('beforebegin','<label class="c
 $('medOther').addEventListener('input',e=>{if(e.target.value.trim()){$('medicalX').checked=true;$('medical9').checked=false}});$('medicalX').addEventListener('click',e=>{if(e.target.checked)$('medOther').focus()});$('medical9').addEventListener('click',e=>{if(e.target.checked)$('medOther').value=''});
 // 舊資料：以前「其他疾病」是獨立一格
 const medFix=()=>{if(none($('medOther').value.trim())){$('medicalX').checked=true;$('medical9').checked=false}else{$('medOther').value='';$('medicalX').checked=false}};
+// 用藥：一格一種，最多 8 種。第一格沿用原本的 meds，舊資料不用搬
+const MEDS=['meds',...Array.from({length:7},(_,i)=>'meds'+(i+1))],medsAll=()=>MEDS.map(k=>none(v(k))).filter(Boolean).join('；');let medN=1;
+$('medsR').innerHTML=MEDS.map((k,i)=>`<div class="mrow" id="${k}W"${i?' hidden':''}><input id="${k}" aria-label="第 ${i+1} 種藥" placeholder="${i?'下一種藥':'例如：高血壓藥，每天一顆'}" maxlength="120">${i?`<button type="button" data-mrm="${i}" aria-label="移除第 ${i+1} 種藥">移除</button>`:''}</div>`).join('');
+const medsDraw=()=>{if($('medsQ').value!=='是'){medN=1;MEDS.forEach(k=>$(k).value='')}MEDS.forEach((k,i)=>{if($(k).value)medN=Math.max(medN,i+1)});MEDS.forEach((k,i)=>$(k+'W').hidden=i>=medN);$('moreM').hidden=medN>=MEDS.length};
+document.addEventListener('change',medsDraw);$('moreM').addEventListener('click',()=>{medN++;medsDraw();$(MEDS[medN-1]).focus()});
+$('medsR').addEventListener('click',e=>{const b=e.target.closest('[data-mrm]');if(!b)return;for(let i=+b.dataset.mrm;i<MEDS.length;i++)$(MEDS[i]).value=i+1<MEDS.length?$(MEDS[i+1]).value:'';medN--;medsDraw();$('medsR').dispatchEvent(new Event('input',{bubbles:true}));$(MEDS[medN-1]).focus()});
 const YN=['meds','limit'],ynDraw=()=>YN.forEach(k=>{const on=$(k+'Q').value==='是';$(k+'L').hidden=!on;if(!on)$(k).value=''});
 for(const k of YN)$(k+'Q').addEventListener('change',()=>{ynDraw();if($(k+'Q').value==='是')$(k).focus()});
 // 舊資料：以前是直接打字，沒有「是／否」
-const ynFix=()=>{for(const k of YN)if(!$(k+'Q').value&&$(k).value.trim())$(k+'Q').value=none($(k).value.trim())?'是':'否';ynDraw()};
+const ynFix=()=>{for(const k of YN)if(!$(k+'Q').value&&$(k).value.trim())$(k+'Q').value=none($(k).value.trim())?'是':'否';ynDraw();medsDraw()};
 const none=x=>/^(無|沒有|都沒有|沒|否|no|none)[。.]?$/i.test(x)?'':x;
 const MAX=8,RQ=' <b class="rq">*</b>',sl=(id,l,o,own)=>`<label class="f"><span>${l}${RQ}</span><select id="${id}"><option value="">請選擇</option>${o.map(x=>`<option>${x}</option>`).join('')}${own?`<option value="其他">其他，自己寫</option></select><input id="${id}X" class="own" aria-label="${l}，自己寫" placeholder="自己寫" maxlength="40" hidden>`:'</select>'}</label>`,sv=id=>$(id).value==='其他'?v(id+'X'):v(id);
 const cards=(ask,box,more,pre,keys,body,extra)=>{let cnt=1;const el=(k,i)=>$(k.endsWith('X')?pre+k.slice(0,-1)+i+'X':pre+k+i),val=i=>keys.some(k=>el(k,i).value);
@@ -142,14 +149,14 @@ $('fm').addEventListener('submit',e=>{e.preventDefault();const a=ageOf(v('birth'
  if(!v('emgN'))return bad('emgN','請填緊急聯絡人的名字。');if(!v('emgR'))return bad('emgR','請填緊急聯絡人和你的關係。');if(v('emgP').replace(/\D/g,'').length<8)return bad('emgP','請填緊急聯絡人的電話。');
  if(!got('goals').length)return bad('goals0','請選至少一個目標。');if($('goalsX').checked&&!v('goalOther'))return bad('goalOther','請寫下你最想達成的事。');if(!v('goalDate'))return bad('goalDate','請選希望達成的日期。');if(!v('vision'))return bad('vision','請寫下你期待看到什麼樣的自己。');if(!v('exp'))return bad('exp','請選訓練經驗。');if(!(+v('freq')>=1&&+v('freq')<=14))return bad('freq','請填每週可以上課幾次。');if(!v('solo'))return bad('solo','請選有沒有時間自主訓練。');
  if(!(+v('sleep')>0&&+v('sleep')<=24))return bad('sleep','請填平均每天睡幾小時。');if(!got('symptoms').length)return bad('symptoms0','請勾選最近的狀況，沒有就勾「以上都沒有」。');if($('symptomsX').checked&&!v('symptomsOther'))return bad('symptomsOther','請寫下你最近的狀況。');if(!got('medical').length)return bad('medical0','請勾選疾病，沒有就勾「以上都沒有」。');if($('medicalX').checked&&!none(v('medOther')))return bad('medOther','請寫下是什麼疾病。');
- if(!v('medsQ'))return bad('medsQ','請選是否有在用藥。');if(v('medsQ')==='是'&&!none(v('meds')))return bad('meds','請寫下在用什麼藥。');if(!v('hurt'))return bad('hurt','請選有沒有受過傷或開過刀。');const J=[];for(let i=0;i<injN();i++){for(const [k,m] of [['part','請填受傷或開刀的部位。'],['when','請選多久以前。'],['op','請選有沒有開刀。'],['still','請選還會不會痛。']])if(!v(k+i))return bad(k+i,m);if(v('still'+i)==='會'&&!(v('n'+i)&&+v('n'+i)>=0&&+v('n'+i)<=10))return bad('n'+i,'請填 0 到 10，10 最痛。');J.push({p:v('part'+i),w:v('when'+i),o:v('op'+i)==='有',s:v('still'+i)==='會',n:v('n'+i)})}
+ if(!v('medsQ'))return bad('medsQ','請選是否有在用藥。');if(v('medsQ')==='是'&&!medsAll())return bad('meds','請寫下在用什麼藥。');if(!v('hurt'))return bad('hurt','請選有沒有受過傷或開過刀。');const J=[];for(let i=0;i<injN();i++){for(const [k,m] of [['part','請填受傷或開刀的部位。'],['when','請選多久以前。'],['op','請選有沒有開刀。'],['still','請選還會不會痛。']])if(!v(k+i))return bad(k+i,m);if(v('still'+i)==='會'&&!(v('n'+i)&&+v('n'+i)>=0&&+v('n'+i)<=10))return bad('n'+i,'請填 0 到 10，10 最痛。');J.push({p:v('part'+i),w:v('when'+i),o:v('op'+i)==='有',s:v('still'+i)==='會',n:v('n'+i)})}
  if(!v('ache'))return bad('ache','請選目前有沒有其他地方或部位會痛或不適。');const K=[];for(let i=0;i<acheN();i++){for(const [k,m] of [['part','請填會痛或不適的部位。'],['feel','請選是什麼感覺。'],['long','請選持續多久了。']])if(!v('a'+k+i))return bad('a'+k+i,m);else if(k==='feel'&&!sv('afeel'+i))return bad('afeel'+i+'X','請寫下是什麼感覺。');if(!(v('an'+i)&&+v('an'+i)>=0&&+v('an'+i)<=10))return bad('an'+i,'請填 0 到 10，10 最嚴重。');K.push(`${v('apart'+i)} ${sv('afeel'+i)} ${v('an'+i)}/10，${v('along'+i)}`)}
  if(!v('limitQ'))return bad('limitQ','請選是否有醫囑告知不能運動。');if(v('limitQ')==='是'&&!none(v('limit')))return bad('limit','請簡單描述醫囑。');
  if(!$('cons').hidden){if(!$('ok').checked)return bad('ok','請先勾選同意，教練才能使用你的資料。');if(!v('sign'))return bad('sign','請在同意人簽名打上名字。');if(a<18&&!v('parent'))return bad('parent','未滿 18 歲，請家長或監護人一起看過並填名字。');}
  $('err').hidden=true;const no=a=>a.filter(x=>x!==NONE).join('、')||'無',d=new Date(),day=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  const sy=no(got('symptoms').map(x=>x==='其他'?none(v('symptomsOther')):x).filter(Boolean)),md=[no(got('medical').filter(x=>x!=='其他')),$('medicalX').checked?none(v('medOther')):'',...J.filter(x=>x.o&&x.w==='半年內').map(x=>'近期手術：'+x.p)].filter(x=>x&&x!=='無').join('、')||'無';
  const pain=[...J.filter(x=>x.s).map(x=>`${x.p} 還會痛 ${x.n}/10（舊傷）`),...K].join('\n')||'無';
- const p=Object.fromEntries([['name',v('name')],['sex',v('sex')],['birth',v('birth')],['job',v('job')==='其他'?v('jobOther'):v('job')],['contact',v('contact')],['emg',[v('emgN'),v('emgR'),v('emgP')].join('、')],['goal',got('goals').map(x=>x==='其他'?v('goalOther'):x).join('、')],['goalDate',v('goalDate')],['vision',v('vision')],['exp',v('exp')],['freq',v('freq')],['solo',v('solo')],['symptoms',sy],['medical',md],['meds',none(v('meds'))||'無'],['limit',none(v('limit'))||'無'],['sleep',v('sleep')],['injury',J.length?J.map((x,i)=>`${J.length>1?i+1+'. ':''}${x.p}，${x.w}，${x.o?'有開刀':'沒開刀'}，${x.s?'還會痛 '+x.n+'/10':'現在不痛'}`).join('\n'):'無'],['caution',pain],['say',v('note')],['consent',`${day} ${v('sign')}${v('parent')?'（家長：'+v('parent')+'）':''}`]].filter(x=>x[1]));
+ const p=Object.fromEntries([['name',v('name')],['sex',v('sex')],['birth',v('birth')],['job',v('job')==='其他'?v('jobOther'):v('job')],['contact',v('contact')],['emg',[v('emgN'),v('emgR'),v('emgP')].join('、')],['goal',got('goals').map(x=>x==='其他'?v('goalOther'):x).join('、')],['goalDate',v('goalDate')],['vision',v('vision')],['exp',v('exp')],['freq',v('freq')],['solo',v('solo')],['symptoms',sy],['medical',md],['meds',medsAll()||'無'],['limit',none(v('limit'))||'無'],['sleep',v('sleep')],['injury',J.length?J.map((x,i)=>`${J.length>1?i+1+'. ':''}${x.p}，${x.w}，${x.o?'有開刀':'沒開刀'}，${x.s?'還會痛 '+x.n+'/10':'現在不痛'}`).join('\n'):'無'],['caution',pain],['say',v('note')],['consent',`${day} ${v('sign')}${v('parent')?'（家長：'+v('parent')+'）':''}`]].filter(x=>x[1]));
  p.raw=Object.fromEntries([...$('fm').querySelectorAll('input,select,textarea')].filter(e=>e.id&&!['ok','sign','parent'].includes(e.id)).map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]).filter(x=>x[1]));
  const q=(k,o)=>got(k).filter(x=>x!==NONE).map(x=>x==='其他'?none(v(o)):x).filter(Boolean),at=(t,w,a)=>a.length?`在「${t}」${w}了${a.map(x=>`「${x}」`).join('')}`:'',why=[at('近期狀況','勾選',q('symptoms','symptomsOther')),at('疾病','勾選',q('medical','medOther')),at('受傷與開刀','勾選',J.filter(x=>x.o&&x.w==='半年內').map(x=>x.p+'，半年內開過刀')),at('醫囑限制','填寫',none(v('limit'))?[none(v('limit'))]:[])].filter(Boolean),need=why.length?`因為您${why.join('、')}，建議開始訓練前，先諮詢醫師，評估運動風險。`:'';
  save(p,need)});
@@ -169,7 +176,7 @@ async function save(p,need){const fail=t=>{$('err').textContent=t;$('err').hidde
   if(cur.consent)p.consent=cur.consent; // 簽過的同意不能由學員改，資料庫也會擋
   await(PV?PSAVE.save(p):must(sb.rpc('save_my_profile',{p})));me.profile=p;warn=need;dirty=false;tab='info';show();msg('已送出，教練看得到了。之後可以隨時回來修改。');scrollTo(0,0)}
  catch{return fail('沒有送出成功，請確認網路後再按一次。你填的內容還在。')}$('go').disabled=false}
-function edit(){const r=me.profile.raw||{};for(const e of $('fm').querySelectorAll('input,select,textarea')){if(!e.id||!(e.id in r))continue;if(e.type==='checkbox')e.checked=r[e.id]===true;else e.value=e.id==='job'?jobNow(String(r.job)):String(r[e.id])}
+function edit(){const r=me.profile.raw||{};MEDS.forEach(k=>$(k).value='');medN=1;for(const e of $('fm').querySelectorAll('input,select,textarea')){if(!e.id||!(e.id in r))continue;if(e.type==='checkbox')e.checked=r[e.id]===true;else e.value=e.id==='job'?jobNow(String(r.job)):String(r[e.id])}
  medFix();ynFix();for(const e of document.querySelectorAll('.own'))if(e.value)e.hidden=false;$('jobOther').hidden=$('job').value!=='其他';document.dispatchEvent(new Event('change'));showAge();
  $('ok').checked=false;$('sign').value='';const cs=me.profile.consent;$('cons').hidden=!!cs;$('signed').hidden=!cs;$('signed').textContent=cs?`個人資料同意書已在 ${zh(String(cs).slice(0,10))} 簽署。需要變更的話，請跟教練說。`:'';$('view').hidden=true;$('tabs').hidden=true;msg('');$('fm').hidden=false;$('cancel').hidden=!(me.profile.name&&me.profile.consent);dirty=false;scrollTo(0,0)}
 // 先抓最新的資料再修改，教練剛改的才不會被舊畫面蓋掉
@@ -186,7 +193,7 @@ const V={info(){const c=cleanProfile(me.profile),a=ageOf(c.birth),pain=String(c.
  ${cd('個人資料',rw('性別、年齡',E([c.sex,a===null?'':a+' 歲'].filter(Boolean).join('，')))+rw('生活型態',E(c.job))+rw('LINE ID',E(c.contact))+rw('緊急聯絡人',c.emg&&emg(c.emg)))}
  ${c.goal||c.vision?`<section class="cd aim"><p class="mut sm">我的目標</p><p class="big">${ln(opts('goals',c.goal))}</p>${c.goalDate?`<p class="cnt">${left(c.goalDate)}${E(zh(c.goalDate))}</p>`:''}${c.vision?`<div class="see"><p class="mut sm">我期待看到的自己</p><p class="me${c.vision.length>40?' lg':''}">${E(c.vision)}</p></div>`:''}</section>`:''}
  ${cd('訓練安排',rw('訓練經驗',E(c.exp))+rw('每週上課',c.freq&&E(c.freq)+' 次')+rw('自主訓練',E(c.solo))+rw('睡眠',c.sleep&&E(c.sleep)+' 小時'))}
- ${cd('健康與傷病',rw('受傷與開刀',ln(nl(c.injury)))+rw('目前不適',ln(nl(pain)))+rw('近期狀況',ln(opts('symptoms',c.symptoms)))+rw('疾病',ln(opts('medical',c.medical)))+rw('用藥',E(c.meds))+rw('醫囑限制',E(c.limit)))}
+ ${cd('健康與傷病',rw('受傷與開刀',ln(nl(c.injury)))+rw('目前不適',ln(nl(pain)))+rw('近期狀況',ln(opts('symptoms',c.symptoms)))+rw('疾病',ln(opts('medical',c.medical)))+rw('用藥',ln(nl(String(c.meds||'').replace(/；/g,'\n'))))+rw('醫囑限制',E(c.limit)))}
  ${cd('想跟教練說的話',c.say&&`<p class="pre">${E(c.say)}</p>`)}
  <button type="button" class="ghost" data-edit>修改基本資料</button>`},
 test(){const s=T.filter(t=>t.kind==='screen'),G={};for(const t of T)if(t.kind!=='screen')(G[t.item+'|'+t.unit]??=[]).push(t);if(!T.length)return '<p class="note">還沒有檢測紀錄。做完檢測後，結果會出現在這裡。</p>';
@@ -227,4 +234,4 @@ async function preview(){const w=n=>{const d=new Date();d.setDate(d.getDate()-7*
   if(me.profile.name&&me.profile.consent)show();else edit()}
  catch{msg('現在讀不到資料。請確認網路，再重新打開這一頁；如果一直這樣，請告訴教練。')}})();
 
-}</script><script>(()=>{const V='add32458';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='0ac2c95b';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>

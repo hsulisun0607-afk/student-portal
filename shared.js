@@ -11,7 +11,7 @@ const signOut=async()=>{await sb.auth.signOut();location.href=location.pathname}
 const must=async q=>{const{data,error}=await q;if(error)throw error;return data};
 
 // 表單裡每一格屬於哪一題
-const FIELD=i=>/^goal(s\d+|sX|Other)$/.test(i)?'goal':/^symptoms(\d+|X|Other)$/.test(i)?'symptoms':/^(medical(?:\d+|X)|medOther)$/.test(i)?'medical':/^job/.test(i)?'job':/^emg/.test(i)?'emg':/^(hurt|(part|when|op|still|n)\d+)$/.test(i)?'injury':/^(ache|a(part|feel|long|n)\d+X?)$/.test(i)?'caution':i==='note'?'say':/^(meds|limit)Q$/.test(i)?i.slice(0,-1):i;
+const FIELD=i=>/^goal(s\d+|sX|Other)$/.test(i)?'goal':/^symptoms(\d+|X|Other)$/.test(i)?'symptoms':/^(medical(?:\d+|X)|medOther)$/.test(i)?'medical':/^job/.test(i)?'job':/^emg/.test(i)?'emg':/^(hurt|(part|when|op|still|n)\d+)$/.test(i)?'injury':/^(ache|a(part|feel|long|n)\d+X?)$/.test(i)?'caution':i==='note'?'say':/^meds\d+$/.test(i)?'meds':/^(meds|limit)Q$/.test(i)?i.slice(0,-1):i;
 // 疼痛分數只在顯示時換成白話：0–3 輕微、4–6 中等、7–10 嚴重（資料裡仍存 2/10）
 const painWord=n=>`${+n===0?'不太會':+n<4?'輕微':+n<7?'中等':'嚴重'}（${+n} 分）`;
 const painText=t=>String(t??'').replace(/，還會痛 (\d|10)\/10/g,(m,n)=>'，疼痛'+painWord(n)).replace(/ 還會痛(?: (\d|10)\/10)?（舊傷）/g,(m,n)=>(n?'，'+painWord(n):'，會痛')+'，舊傷').replace(/\s*\b(\d|10)\/10\b/g,(m,n)=>'，'+painWord(n));
