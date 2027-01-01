@@ -26,8 +26,8 @@ const COACH=(()=>{const subs={},rows=new Map(),recs=new Map();let D={students:[]
   else{const{sid,note,...data}=o,priv=data.kind!=='screen';if(!priv)data.note=note||'';await must(sb.from(k).upsert({id,student_id:sid,data}));
    if(priv)await must(note?sb.from('private_notes').upsert({ref_id:id,student_id:sid,note}):sb.from('private_notes').delete().eq('ref_id',id))}
   if(!quiet)await load()}
- async function del(k,id){await must(sb.from(k).delete().eq('id',id));if(k!=='students')await must(sb.from('private_notes').delete().eq('ref_id',id));await load()}
- const db={doc:p=>{const[k,id]=p.split('/');return{set:(o,quiet)=>set(k,id,o,quiet),delete:()=>del(k,id)}},collection:k=>({onSnapshot:f=>{subs[k]=f;f(snap(k))}})};
+ async function del(k,id,quiet){await must(sb.from(k).delete().eq('id',id));if(k!=='students')await must(sb.from('private_notes').delete().eq('ref_id',id));if(!quiet)await load()}
+ const db={doc:p=>{const[k,id]=p.split('/');return{set:(o,quiet)=>set(k,id,o,quiet),delete:quiet=>del(k,id,quiet)}},collection:k=>({onSnapshot:f=>{subs[k]=f;f(snap(k))}})};
  const dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}};
  const $=i=>document.getElementById(i);
  const ready=(async()=>{const{data:{session}}=await sb.auth.getSession();$('gin').addEventListener('click',()=>signIn());$('out').addEventListener('click',signOut);
