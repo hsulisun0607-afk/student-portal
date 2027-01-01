@@ -67,7 +67,7 @@ a{color:var(--blue)}
 #dlg:has(#bx){width:min(560px,calc(100vw - 24px))}#bx{display:grid;gap:14px}#bx h2{font-size:24px;font-weight:900;outline:0}#bx h3{font-size:17px;font-weight:900}#bx h3 small,.jt summary small{color:#ff9d52;font-size:14px;font-weight:400;margin-inline-start:10px}.nd{background:#1c1a18;border-radius:10px;padding:12px;display:grid;gap:6px;margin:0}.nd>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px}.nd dt{color:#b8aea5}.nd dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .pc{display:grid;gap:8px;border:0;padding:0;margin:0}.pks{display:flex;flex-wrap:wrap;gap:8px}#bx .pk{min-height:44px;padding:0 14px;border:1px solid #4a433d;border-radius:8px;background:#0c0c0c;color:#f6f1ec;font-weight:400}#bx .pk[aria-pressed=true]{background:#ff9d52;border-color:#ff9d52;color:#120b06;font-weight:700}
 .jt{border:1px solid #4a433d;border-radius:10px;padding:0 14px}.jt[open]{padding-bottom:14px}.jt summary{display:flex;align-items:center;min-height:50px;list-style:none;color:#f6f1ec;font-size:17px}.jt summary::-webkit-details-marker{display:none}.jt summary b{font-weight:900}.jt summary i{margin-inline-start:auto;font-style:normal;color:#ff9d52}.jt[open] summary i{transform:rotate(180deg)}.jt p{margin:10px 0 6px}
-.own{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-top:1px solid #35302b;padding-top:14px}.c2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.rc{border-bottom:2px solid #ff9d52;padding-bottom:4px;margin-top:8px}.rf{border:1px solid #35302b;border-radius:10px;padding:10px 14px 14px;display:grid;gap:10px;min-width:0;margin:0}.rf legend{font-weight:700;padding:0 6px;margin-inline-start:-6px}#bx label small{display:block;font-weight:400;margin-top:4px}#bx [hidden]{display:none!important}
+.how{display:grid;gap:8px}.how .lb{font-weight:inherit}.ur{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:center}#bx .lrc{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}#bx .lrc input{width:22px;height:22px;min-height:0;margin:0;accent-color:#ff9d52}.own{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-top:1px solid #35302b;padding-top:14px}.c2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.rc{border-bottom:2px solid #ff9d52;padding-bottom:4px;margin-top:8px}.rf{border:1px solid #35302b;border-radius:10px;padding:10px 14px 14px;display:grid;gap:10px;min-width:0;margin:0}.rf legend{font-weight:700;padding:0 6px;margin-inline-start:-6px}#bx label small{display:block;font-weight:400;margin-top:4px}#bx [hidden]{display:none!important}
 .stick{position:sticky;bottom:-20px;background:var(--bg);padding:12px 0 20px;margin-bottom:-20px;border-top:1px solid #35302b}
 .aim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;background:#1c1a18;border-radius:12px;padding:14px 16px;margin-bottom:10px}.aim h3,.notes dt{color:#c9b8b2;font-size:14px;font-weight:400;margin:0 0 2px}.aim p,.notes dd p{margin:0;line-height:1.55;overflow-wrap:anywhere}.notes dl{gap:0!important}.notes dl>div{display:grid!important;grid-template-columns:88px minmax(0,1fr)!important;gap:10px;padding:10px 0;border-top:1px solid #6b3a3e;align-items:start}.notes dl>div:first-child{border-top:0}.notes dd{margin:0}.notes dt{margin:0;line-height:25px}.dot{position:relative;padding-inline-start:16px}.dot::before{content:"";position:absolute;inset-inline-start:2px;top:.66em;width:5px;height:5px;border-radius:50%;background:#f6f1ec}.dot+.dot{margin-top:6px!important}.dot span{display:inline-block;max-width:100%}.nof{color:#c9b8b2;font-size:14px;border-top:1px solid #6b3a3e;padding-top:10px;margin:0}.nil{width:100%;text-align:center}.nil h2{justify-content:center}.nil small{color:#b8aea5;font-size:14px}
 #prt{display:none}
@@ -148,7 +148,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizin
 <label class="f" id="limitL" hidden><span>請簡單描述醫囑</span><input id="limit" placeholder="例如：手術後 3 個月內不能跑跳" maxlength="120"></label></section>
 <section><h2>還有什麼想讓教練知道？</h2><label class="f">想說的話<textarea id="note" rows="2"></textarea></label></section>
 </div><section id="coachOnly"></section><div class="btns sbar"><button type="button" class="bad" id="sdel" data-a="del" style="margin-inline-end:auto">刪除</button><button type="button" data-a="sclose">取消</button><button class="go" id="ssv">儲存</button></div></form></dialog><div id="toast" role="status" hidden></div>
-<script src="supabase.js"></script><script src="shared.js?v=08cf6207"></script><script src="coach.js?v=08cf6207"></script>
+<script src="supabase.js"></script><script src="shared.js?v=057124c2"></script><script src="coach.js?v=057124c2"></script>
 <script>const INTAKE=(()=>{const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
 symptoms:['胸口、脖子、下巴或手臂會痛或悶','休息、躺著或輕鬆活動就會喘，或特別累','頭暈或昏倒過','腳踝水腫','心跳很快或不規則','走路時小腿痛，休息就好',NONE],
@@ -228,7 +228,7 @@ const say=(t,f)=>{undo=f||null;clearTimeout(timer);$('toast').innerHTML=`<span>$
 const run=async f=>{try{await f();return true}catch(e){say(e?.code==='quota_exceeded'?'空間已滿，這筆沒有存進去':'沒有存成功，請確認網路後再試一次');return false}};
 const put=(k,id,o)=>db.doc(k+'/'+id).set(o),nid=()=>crypto.randomUUID();
 
-const needT=id=>{const t=by('tests',id).filter(t=>!['體重','體脂率'].includes(t.item)).sort(desc)[0];return !t?'還沒做第一次檢測':days(t.date)>=56?`上次檢測是 ${Math.floor(days(t.date)/7)} 週前，該再測了`:''};
+const needT=id=>{const t=by('tests',id).filter(t=>!['體重','肌肉量','體脂率'].includes(t.item)).sort(desc)[0];return !t?'還沒做第一次檢測':days(t.date)>=56?`上次檢測是 ${Math.floor(days(t.date)/7)} 週前，該再測了`:''};
 const needP=id=>{const c=cur(id),n=plans(id).find(p=>p.start>today());if(c){const left=-days(end(c));return !n&&left<7?`${c.name}剩 ${left+1} 天，該排下一階段`:''}return n?'':plans(id).length?'上一階段已結束，該排下一階段':'還沒排週期課表'};
 const care=s=>[none(s.caution)?'':painText(s.caution),none(s.avoid)?'':'教練備註：'+s.avoid].filter(Boolean).join('\n');
 const none=x=>!x||/^(無|沒有|沒|否)[。.]?$/.test(String(x).trim()),FORM=new URL('./?openExternalBrowser=1',location.href).href;
@@ -310,30 +310,30 @@ const age=b=>{const a=ageOf(b);return a===null?b||'':a+' 歲（'+b+' 生）'};
 const scr=c=>{const g=LIGHT[c.light]||LIGHT.g;return `<div><b class="${g[2]}">${g[0]}</b>　${E(c.item)}　<span class="mut sm">${E(c.date)}</span>${c.note?`<br>發現：${E(c.note)}`:''}${c.fix?`<br>對策：${E(c.fix)}`:''}</div>`};
 const latest=id=>[...new Map(by('tests',id).filter(t=>t.kind==='screen').sort(desc).reverse().map(t=>[t.item,t])).values()].sort(desc);
 // 檢測評估：從完整清單選配出這位學員的檢測組合（Jacob 2027-01-01）。順序由小而大
-const CATS=['身體組成','關節活動度','動作篩檢','三項肌力','爆發力','速度敏捷','心肺耐力'];
-// [代號, 顯示名稱, 分類, 記錄方式 num 一個數字／lr 左右／lift 肌力／light 燈號和文字, 單位, 怎樣算進步, 存檔用的項目名稱, 關節的部位]
-const ITEMS=[['wt','體重','身體組成','num','kg','none'],['bf','體脂率','身體組成','num','%','none'],
+const CATS=['身體組成','關節活動度','動作篩檢','肌力','爆發力','速度敏捷','心肺耐力'];
+// [代號, 顯示名稱, 分類, 記錄方式 num 一個數字／lr 左右／lift 肌力／dj 高度和 RSI／light 燈號和文字, 單位, 怎樣算進步, 存檔用的項目名稱, 關節的部位]
+const ITEMS=[['mm','肌肉量','身體組成','num','kg','high'],['bf','體脂率','身體組成','num','%','none'],
  ['bs','摸背測試','關節活動度','lr','cm','high','','肩'],['sf','肩屈','關節活動度','lr','°','high','','肩'],['se','肩伸','關節活動度','lr','°','high','','肩'],['sa','肩外展','關節活動度','lr','°','high','','肩'],['sh','肩水平內收','關節活動度','lr','°','high','','肩'],
  ['tr','胸椎旋轉','關節活動度','lr','°','high','','胸椎'],['hi','髖內旋','關節活動度','lr','°','high','','髖'],['he','髖外旋','關節活動度','lr','°','high','','髖'],['th','Thomas 測試','關節活動度','lr','°','low','','髖'],['ad','踝背屈','關節活動度','lr','cm','high','','踝'],['ap','踝蹠屈','關節活動度','lr','°','high','','踝'],
- ['fms','FMS','動作篩檢','light'],['sq','深蹲','三項肌力','lift','kg','high'],['bp','臥推','三項肌力','lift','kg','high'],['dl','硬舉','三項肌力','lift','kg','high'],
- ['cmj','CMJ','爆發力','num','cm','high','反向跳躍（CMJ）高度'],['scj','單腳 CMJ','爆發力','lr','cm','high'],['rsi','RSI','爆發力','num','','high'],
+ ['fms','FMS','動作篩檢','light'],['sq','深蹲','肌力','lift','kg','high'],['bp','臥推','肌力','lift','kg','high'],['dl','硬舉','肌力','lift','kg','high'],
+ ['cmj','CMJ','爆發力','num','cm','high','反向跳躍（CMJ）高度'],['dj','Drop Jump','爆發力','dj','cm','high'],['sj','Squat Jump','爆發力','num','cm','high'],
  ['sp','22.75 m 衝刺','速度敏捷','num','秒','low'],['pa','Pro Agility','速度敏捷','num','秒','low'],
  ['ift','30-15 IFT','心肺耐力','num','km/h','high'],['r24','2.4 公里跑','心肺耐力','num','秒','low'],['s300','300 碼折返跑','心肺耐力','num','秒','low']].map(([k,name,cat,kind,unit='',better='none',item='',part=''])=>({k,name,cat,kind,unit,better,item:item||name,part}));
-const KINDS=[['num','一個數字'],['lr','左右各一個數字'],['light','燈號和文字（像 FMS）']],LIFTS=['1RM','3RM','固定重量次數'];
+const LIFTS=['1RM','3RM','固定重量次數'];
 const menuOfS=s=>({sel:[],cus:[],...(s.menu||{})});
 // 自己新增的項目所有學員共用：從每位學員的組合裡收集
 const customs=()=>{const m=new Map();for(const s of S.students)for(const c of menuOfS(s).cus)if(!m.has(c.k)||(c.at||0)>(m.get(c.k).at||0))m.set(c.k,{item:c.name,part:'',...c});return[...m.values()]};
 const allItems=()=>[...ITEMS,...customs()],catsOf=a=>[...CATS,...new Set(a.map(x=>x.cat).filter(c=>!CATS.includes(c)))];
 const picked=s=>{const a=allItems(),c=catsOf(a),z=menuOfS(s).sel;return a.filter(x=>z.includes(x.k)).sort((p,q)=>c.indexOf(p.cat)-c.indexOf(q.cat))};
 // 一筆成績屬於哪個項目：左右、肌力方法都寫在項目名稱裡，所以舊紀錄照樣比得到
-const ownerOf=(t,a)=>{const n=t.item,b=n.replace(/ [左右]$/,'');return a.find(x=>x.kind==='lift'?LIFTS.slice(0,2).some(l=>n===x.item+' '+l)||n.startsWith(x.item+' ')&&/ 次數$/.test(n):x.item===n||x.kind==='lr'&&x.item===b)};
+const ownerOf=(t,a)=>{const n=t.item,b=n.replace(/ [左右]$/,'');return a.find(x=>x.kind==='lift'?LIFTS.slice(0,2).some(l=>n===x.item+' '+l)||n.startsWith(x.item+' ')&&/ 次數$/.test(n):x.kind==='dj'?n.startsWith(x.item+' '):x.item===n||x.kind==='lr'&&x.item===b)};
 const fmtV=(v,u)=>`<b>${E(v)}</b> ${E(u)}${u==='秒'&&v>=60?` <span class="mut sm">（${Math.floor(v/60)}:${String(num(v%60)).padStart(2,'0')}）</span>`:''}`;
 
 function tests(s){const A=allItems(),P=picked(s),T=by('tests',s.id).sort(desc),C=latest(s.id),cats=[...catsOf(A),'其他紀錄'],R=new Map(cats.map(c=>[c,[]])),G=new Map();
  for(const t of T){const o=ownerOf(t,A),cat=o?o.cat:['筋膜線','關節活動度'].includes(t.item)?'動作篩檢':'其他紀錄';
   if(t.kind==='screen'){const k='S|'+t.item;if(!G.has(k)){const g={screen:true,a:[]};G.set(k,g);R.get(cat).push(g)}G.get(k).a.push(t);continue}
   const side=o?.kind==='lr'?/ ([左右])$/.exec(t.item)?.[1]:'',k=(side?o.item:t.item)+'|'+t.unit;
-  if(!G.has(k)){const g={name:side?o.name:o&&o.kind!=='lift'?o.name:t.item,i:o?A.indexOf(o):999,lr:!!side,a:[]};G.set(k,g);R.get(cat).push(g)}G.get(k).a.push({...t,side})}
+  if(!G.has(k)){const g={name:side?o.name:o&&!['lift','dj'].includes(o.kind)?o.name:t.item,i:o?A.indexOf(o):999,lr:!!side,a:[]};G.set(k,g);R.get(cat).push(g)}G.get(k).a.push({...t,side})}
  const rows=(a,nm)=>`<details><summary>全部紀錄（${a.length} 筆）</summary>${a.map(t=>`<div class="row"><div>${E(t.date)}　${t.side?t.side+' ':''}${fmtV(t.value,t.unit)}${t.note?`<br><span class="mut sm">${E(t.note)}</span>`:''}</div>${ed('test',t)}</div>`).join('')}</details>`,
  one=g=>{const a=g.a;return `<div class="t"><div><b>${E(g.name)}</b><br><span class="mut sm">${E(a[0].date)}${a[1]?`，和 ${E(a[1].date)} 比`:''}</span></div><div class="v">${fmtV(a[0].value,a[0].unit)}<br>${a[1]?diff(a[0],a[1]):'<span class="mut sm">第一次</span>'}</div>${spark([...a].reverse())}${rows(a)}</div>`},
  two=g=>{const sd=x=>g.a.filter(t=>t.side===x),l=sd('左'),r=sd('右'),cell=(n,a)=>`<div><span class="mut sm">${n}</span>${a[0]?`<p>${fmtV(a[0].value,a[0].unit)}</p>${a[1]?diff(a[0],a[1]):'<span class="mut sm">第一次</span>'}`:'<p class="mut">沒記</p>'}</div>`,same=l[0]&&r[0]&&l[0].date===r[0].date;
@@ -349,28 +349,29 @@ let BX=null,BD=false;const bxOpen=()=>{if(!$('dlg').open)$('dlg').showModal();$(
 // 和「注意事項」同一份資料：疼痛、開刀、疾病、醫囑限制、教練備註
 const warnOf=s=>[...lines(s.caution),...lines(s.injury).filter(x=>x.includes('，有開刀')).map(x=>x.split('，有開刀')[0]+'（開過刀）'),...INTAKE.split('medical',s.medical),...(none(s.limit)?[]:['醫囑：'+s.limit]),...(none(s.avoid)?[]:['教練備註：'+s.avoid])].filter(x=>!none(x)).join('\n');
 const stu=()=>S.students.find(x=>x.id===BX.id);
-function pickBox(id,sel){const s=S.students.find(x=>x.id===id);BX={m:'pick',id,sel:new Set(sel||menuOfS(s).sel),was:JSON.stringify([...menuOfS(s).sel].sort())};drawPick();bxOpen()}
+function pickBox(id,sel){const s=S.students.find(x=>x.id===id);BX={m:'pick',id,sel:new Set((sel||menuOfS(s).sel).filter(k=>allItems().some(x=>x.k===k))),was:JSON.stringify([...menuOfS(s).sel].sort())};drawPick();bxOpen()}
 function drawPick(){const s=stu(),A=allItems(),sc=$('dlg').scrollTop,opened=!!$('dlg').querySelector('.jt[open]'),
   chip=x=>`<button type="button" class="pk" data-k="tog" data-i="${E(x.k)}" aria-pressed="${BX.sel.has(x.k)}">${E(x.name)}</button>`,need=[['目標',s.goal],['注意',warnOf(s)]].filter(x=>!none(x[1]));
  $('dlg').innerHTML=`<form id="bx" novalidate><h2 tabindex="-1">選檢測項目</h2>${need.length?`<dl class="nd">${need.map(x=>`<div><dt>${x[0]}</dt><dd>${E(x[1])}</dd></div>`).join('')}</dl>`:''}
  ${catsOf(A).map(c=>{const a=A.filter(x=>x.cat===c),n=a.filter(x=>BX.sel.has(x.k)).length,cnt=`<small data-n="${E(c)}">${n?'已選 '+n:''}</small>`,own=a.filter(x=>x.k.startsWith('c_')),std=a.filter(x=>!x.k.startsWith('c_'));if(!a.length)return'';
   const body=c==='關節活動度'?[...new Set(std.map(x=>x.part))].map(p=>`<p class="mut sm">${p}</p><div class="pks">${std.filter(x=>x.part===p).map(chip).join('')}</div>`).join('')+(own.length?`<p class="mut sm">自己新增</p><div class="pks">${own.map(chip).join('')}</div>`:''):`<div class="pks">${a.map(chip).join('')}</div>`;
-  return c==='關節活動度'?`<details class="jt"${opened?' open':''}><summary><b>${c}</b>${cnt}<i aria-hidden="true">▾</i></summary>${body}</details>`:`<section class="pc"><h3>${E(c)}${cnt}</h3>${body}</section>`}).join('')}
+  return c==='關節活動度'?`<section class="pc"><h3>${c}${cnt}</h3><details class="jt"${opened?' open':''}><summary>選關節<i aria-hidden="true">▾</i></summary>${body}</details></section>`:`<section class="pc"><h3>${E(c)}${cnt}</h3>${body}</section>`}).join('')}
  <div class="own"><button type="button" data-k="new">＋ 自己新增項目</button>${customs().length?'<button type="button" class="txt" data-k="edl">修改自己新增的</button>':''}</div>
  <div class="btns stick"><button type="button" data-k="bye">取消</button><button class="go" id="bxs">儲存組合</button></div></form>`;$('dlg').scrollTop=sc;BD=JSON.stringify([...BX.sel].sort())!==BX.was}
 function cusBox(k){const c=customs().find(x=>x.k===k)||{},cs=catsOf(allItems()),back={id:BX.id,sel:[...BX.sel]};BX={m:'cus',id:BX.id,k:k||'',back};BD=false;
  $('dlg').innerHTML=`<form id="bx" novalidate><h2>${k?'修改':'自己新增'}項目</h2><label>名稱<input id="c-name" value="${E(c.name)}" maxlength="30" autocomplete="off"></label>
  <label>分類<select id="c-cat">${cs.map(x=>`<option ${x===c.cat?'selected':''}>${E(x)}</option>`).join('')}<option value="+">新的分類，自己寫</option></select></label><label id="c-nl" hidden>新分類的名稱<input id="c-new" maxlength="20" autocomplete="off"></label>
- <label>怎麼記錄<select id="c-kind">${KINDS.map(x=>`<option value="${x[0]}" ${x[0]===c.kind?'selected':''}>${x[1]}</option>`).join('')}</select></label>
- <div id="c-num" class="c2"><label>單位<input id="c-unit" value="${E(c.unit)}" maxlength="10" placeholder="例如 秒、下、kg" autocomplete="off"></label><label>怎樣算進步<select id="c-better">${[['high','數字越大越好'],['low','數字越小越好'],['none','不判斷好壞']].map(x=>`<option value="${x[0]}" ${x[0]===c.better?'selected':''}>${x[1]}</option>`).join('')}</select></label></div>
+ <div class="how"><span class="lb">怎麼記錄</span><div class="ur"><span>填寫數字</span><span aria-hidden="true">＋</span><input id="c-unit" value="${E(c.unit)}" maxlength="10" aria-label="單位" placeholder="單位，例如 秒、下、kg" autocomplete="off"></div><label class="lrc"><input id="c-lr" type="checkbox" ${c.kind==='lr'?'checked':''}>左右分開記</label></div>
+ <label>怎樣算進步<select id="c-better">${[['high','數字越大越好'],['low','數字越小越好'],['none','不判斷好壞']].map(x=>`<option value="${x[0]}" ${x[0]===c.better?'selected':''}>${x[1]}</option>`).join('')}</select></label>
  ${k?'<p class="mut sm">改名稱或單位後，以前的紀錄會留在「其他紀錄」，不會跟著改。</p>':''}<p id="bxe" class="err" role="alert" hidden></p>
  <div class="btns">${k?'<button type="button" class="bad" data-k="cdel" style="margin-inline-end:auto">刪除</button>':''}<button type="button" data-k="back">返回</button><button class="go" id="bxs">儲存</button></div></form>`;cusSync();bxOpen();$('c-name').focus()}
-function cusSync(){$('c-nl').hidden=$('c-cat').value!=='+';$('c-num').hidden=$('c-kind').value==='light'}
+function cusSync(){$('c-nl').hidden=$('c-cat').value!=='+'}
 function edlBox(){const back={id:BX.id,sel:[...BX.sel]};BX={m:'edl',id:BX.id,sel:BX.sel,back};$('dlg').innerHTML=`<form id="bx"><h2>修改自己新增的</h2><div class="pks">${customs().map(c=>`<button type="button" class="pk" data-k="ced" data-i="${E(c.k)}">${E(c.name)}</button>`).join('')}</div><div class="btns"><button type="button" data-k="back">返回</button></div></form>`}
 const lastOf=(id,item,unit)=>by('tests',id).filter(t=>t.item===item&&(unit===undefined||t.unit===unit)).sort(desc)[0];
 function recBox(id){const s=S.students.find(x=>x.id===id),P=picked(s);BX={m:'rec',id,ids:{}};BD=false;
  const h=(t,pre='')=>t?`<small class="mut">${pre}${t.date===today()?'今天記過':'上次'} ${E(t.value)} ${E(t.unit)}</small>`:'<small class="mut">第一次</small>',inp=(k,l,u,x)=>`<label>${l}${u?`（${E(u)}）`:''}<input data-v="${E(k)}" inputmode="${/^(bs|th|c_)/.test(k)||u==='秒'?'text':'decimal'}" autocomplete="off">${x}</label>`,tip={bs:'兩手重疊寫正數，碰不到寫負數，例如 -5',th:'大腿高於水平寫正數，低於水平寫負數，數字越小越好'};
  const body=x=>x.kind==='lr'?`${tip[x.k]?`<p class="mut sm">${tip[x.k]}</p>`:''}<div class="c2">${['左','右'].map(d=>inp(x.k+':'+d,d,x.unit,h(lastOf(id,x.item+' '+d,x.unit)))).join('')}</div>`:
+  x.kind==='dj'?`<div class="c2">${inp(x.k+':h','高度','cm',h(lastOf(id,x.item+' 高度')))}${inp(x.k+':i','RSI','',h(lastOf(id,x.item+' RSI')))}</div>`:
   x.kind==='lift'?`<label>怎麼測<select data-l="${E(x.k)}">${LIFTS.map(l=>`<option>${l}</option>`).join('')}</select></label><div class="c2">${inp(x.k+':w','重量','kg',`<span data-h="${E(x.k)}">${h(lastOf(id,x.item+' 1RM'))}</span>`)}<span data-r="${E(x.k)}" hidden>${inp(x.k+':r','次數','下','')}</span></div>`:
   x.kind==='light'?(l=>`<label>結果<select data-g="${E(x.k)}"><option value="">還沒做</option><option value="g">綠燈：沒問題，直接練</option><option value="y">黃燈：有代償或受限，但不痛</option><option value="r">紅燈：會痛，先轉介</option></select>${l?`<small class="mut">上次（${E(l.date)}）${(LIGHT[l.light]||LIGHT.g)[0]}</small>`:''}</label><label>發現（學員看得到）<textarea data-t="${E(x.k)}" rows="2"></textarea></label><label>對策（學員看得到）<textarea data-f="${E(x.k)}" rows="2"></textarea></label>`)(lastOf(id,x.item)):inp(x.k,'成績',x.unit,h(lastOf(id,x.item,x.unit))+(x.unit==='秒'&&x.cat==='心肺耐力'?'<small class="mut">也可以打 12:30</small>':''));
  $('dlg').innerHTML=`<form id="bx" novalidate><h2 tabindex="-1">${E(s.name)}的檢測</h2><p class="mut sm">沒填的項目不會存，可以先存一部分，之後再接著記。</p><label>日期<input id="r-date" type="date" value="${today()}" required></label>
@@ -382,15 +383,16 @@ const numOf=(v,u)=>{v=v.trim().replace(/，/g,'.').replace(/：/g,':');const m=u
 const keepMenu=(s,menu)=>{const{id,...o}=s;return put('students',id,{...o,menu})};
 async function bxSave(){const s=stu(),b=$('bxs');
  if(BX.m==='pick'){const m=menuOfS(s),n=BX.sel.size;b.disabled=true;if(await run(()=>keepMenu(s,{sel:[...BX.sel],cus:[...m.cus,...customs().filter(c=>BX.sel.has(c.k)&&!m.cus.some(y=>y.k===c.k))]}))){BD=false;$('dlg').close();say(n?`已存好 ${n} 個項目`:'組合已清空')}else b.disabled=false;return}
- if(BX.m==='cus'){const v=i=>$(i).value.trim(),name=v('c-name'),cat=$('c-cat').value==='+'?v('c-new'):$('c-cat').value,kind=$('c-kind').value;
+ if(BX.m==='cus'){const v=i=>$(i).value.trim(),name=v('c-name'),cat=$('c-cat').value==='+'?v('c-new'):$('c-cat').value,kind=$('c-lr').checked?'lr':'num';
   if(!name)return bxErr('請寫項目的名稱。',$('c-name'));if(!cat)return bxErr('請寫新分類的名稱。',$('c-new'));if(allItems().some(x=>x.k!==BX.k&&(x.name===name||x.item===name)))return bxErr('已經有同名的項目，請換一個名稱。',$('c-name'));
-  const c={k:BX.k||'c_'+nid().slice(0,8),name,cat,kind,unit:kind==='light'?'':v('c-unit'),better:kind==='light'?'none':$('c-better').value,at:Date.now()},back=BX.back;b.disabled=true;
+  const c={k:BX.k||'c_'+nid().slice(0,8),name,cat,kind,unit:v('c-unit'),better:$('c-better').value,at:Date.now()},back=BX.back;b.disabled=true;
   const hold=BX.k?S.students.filter(x=>menuOfS(x).cus.some(y=>y.k===c.k)):[s];
   if(await run(async()=>{for(const x of hold){const m=menuOfS(x);await keepMenu(x,{...m,cus:[...m.cus.filter(y=>y.k!==c.k),c]})}}))pickBox(back.id,BX.k?back.sel:[...back.sel,c.k]);else b.disabled=false;return}
  const date=$('r-date').value;if(!date)return bxErr('請選日期。',$('r-date'));const out=[],add=(item,unit,better,value)=>out.push({kind:'test',item,unit,better,value}),F1=q=>$('bx').querySelector(q);
  for(const x of picked(s)){const get=(k,u)=>{const e=F1(`[data-v="${k}"]`),t=e.value.trim();if(!t)return null;const n=numOf(t,u);if(!Number.isFinite(n)){bxErr(`「${x.name}」請填數字。`,e);throw 0}return n};
   try{if(x.kind==='num'){const v=get(x.k,x.unit);if(v!==null)add(x.item,x.unit,x.better,v)}
    else if(x.kind==='lr')for(const d of['左','右']){const v=get(x.k+':'+d,x.unit);if(v!==null)add(x.item+' '+d,x.unit,x.better,v)}
+   else if(x.kind==='dj'){const v=get(x.k+':h','cm'),w=get(x.k+':i','');if(v!==null)add(x.item+' 高度','cm','high',v);if(w!==null)add(x.item+' RSI','','high',w)}
    else if(x.kind==='lift'){const l=F1(`[data-l="${x.k}"]`).value,w=get(x.k+':w','kg'),r=l===LIFTS[2]?get(x.k+':r','下'):null;if(l===LIFTS[2]){if((w===null)!==(r===null)){bxErr(`「${x.name}」重量和次數都要填。`,F1(`[data-v="${x.k}:${w===null?'w':'r'}"]`));return}if(w!==null)add(`${x.item} ${w} kg 次數`,'下','high',r)}else if(w!==null)add(x.item+' '+l,'kg','high',w)}
    else{const g=F1(`[data-g="${x.k}"]`).value,n=F1(`[data-t="${x.k}"]`).value.trim(),f=F1(`[data-f="${x.k}"]`).value.trim();if(g)out.push({kind:'screen',item:x.item,light:g,note:n,fix:f});else if(n||f)return bxErr(`「${x.name}」請選結果的燈號。`,F1(`[data-g="${x.k}"]`))}}catch(e){if(e===0)return;throw e}}
  if(!out.length)return bxErr('還沒有填任何成績。');b.disabled=true;
@@ -399,7 +401,7 @@ async function bxSave(){const s=stu(),b=$('bxs');
 const bye=()=>{if(BD&&!BX.sure){BX.sure=true;say('還沒儲存。再按一次就會關閉，不存。');return}BD=false;$('dlg').close()};
 document.addEventListener('submit',e=>{if(e.target.id!=='bx')return;e.preventDefault();e.stopPropagation();bxSave()},true);
 $('dlg').addEventListener('cancel',e=>{if($('bx')){e.preventDefault();BX.back?pickBox(BX.back.id,BX.back.sel):bye()}});
-$('dlg').addEventListener('input',e=>{if(!$('bx'))return;if(BX.m==='rec'||BX.m==='cus'){BD=true;BX.sure=false}if(e.target.id==='c-cat'||e.target.id==='c-kind')cusSync();
+$('dlg').addEventListener('input',e=>{if(!$('bx'))return;if(BX.m==='rec'||BX.m==='cus'){BD=true;BX.sure=false}if(e.target.id==='c-cat')cusSync();
  const k=e.target.dataset.l;if(k){const x=ITEMS.find(i=>i.k===k),l=e.target.value,f=l===LIFTS[2],t=f?by('tests',BX.id).filter(t=>t.item.startsWith(x.item+' ')&&/ 次數$/.test(t.item)).sort(desc)[0]:lastOf(BX.id,x.item+' '+l);$('bx').querySelector(`[data-r="${k}"]`).hidden=!f;$('bx').querySelector(`[data-h="${k}"]`).innerHTML=`<small class="mut">${t?(f?`上次 ${E(t.item.replace(x.item+' ','').replace(' 次數',''))} 做 ${E(t.value)} 下`:`上次 ${E(t.value)} ${E(t.unit)}`):'第一次'}</small>`}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
  if(k==='pick')pickBox(b.dataset.id);else if(k==='rec')recBox(b.dataset.id);else if(k==='bye')bye();else if(k==='new')cusBox();else if(k==='edl')edlBox();else if(k==='ced')cusBox(b.dataset.i);else if(k==='back')pickBox(BX.back.id,BX.back.sel);
@@ -497,4 +499,4 @@ async function start(d){d=d||{};if(d.q)$('q').value=d.q;if(d.tab)tab=d.tab;if(d.
   ()=>{clearTimeout(late);$('msg').hidden=false;$('msg').textContent='讀取中斷了，請重新打開這一頁。'})}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,fs:$('fs').value,tab,F,v:F?vals():null}));
 hot?.ready?hot.ready(start):start(hot?.data);
-}</script><script>(()=>{const V='08cf6207';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='057124c2';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
