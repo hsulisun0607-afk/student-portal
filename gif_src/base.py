@@ -1,0 +1,94 @@
+# 人物畫法沿用「珍妮佛的訓練課表」的 draw.py
+import math
+from PIL import Image, ImageDraw, ImageFont
+W,H,S=480,360,3
+BG='#eef3f1';SK='#e3a582';SKF='#c58763';SH='#f0532d';SHF='#c43f1f';PT='#23405c';PTF='#172b40';SHOE='#fafafa';HAIR='#33241d';EQ='#5b6770';EQL='#a9b4ba';CB='#20282d';HOT='#ffc21a';GR='#d5dfdb';INK='#172b40';BED='#b9c9cf'
+FT='/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
+class C:
+  def __init__(s,k=1,ox=0,oy=0,bg=BG,size=None):
+    w,h=size or(W,H);s.w,s.h=w,h
+    s.im=Image.new('RGBA' if bg is None else 'RGB',(w*S,h*S),(0,0,0,0) if bg is None else bg);s.d=ImageDraw.Draw(s.im);s.k=k;s.ox=ox;s.oy=oy
+  def p(s,q):return((q[0]*s.k+s.ox)*S,(q[1]*s.k+s.oy)*S)
+  def ln(s,a,b,w,c):
+    a=s.p(a);b=s.p(b);r=w*s.k*S/2;s.d.line([a,b],fill=c,width=max(1,int(2*r)))
+    for x,y in(a,b):s.d.ellipse([x-r,y-r,x+r,y+r],fill=c)
+  def limb(s,a,b,w1,w2,c):
+    A=s.p(a);B=s.p(b);r1=w1*s.k*S/2;r2=w2*s.k*S/2;L=math.dist(A,B) or 1;nx=-(B[1]-A[1])/L;ny=(B[0]-A[0])/L
+    s.d.polygon([(A[0]+nx*r1,A[1]+ny*r1),(B[0]+nx*r2,B[1]+ny*r2),(B[0]-nx*r2,B[1]-ny*r2),(A[0]-nx*r1,A[1]-ny*r1)],fill=c)
+    for(x,y),r in((A,r1),(B,r2)):s.d.ellipse([x-r,y-r,x+r,y+r],fill=c)
+  def ci(s,q,r,c):
+    x,y=s.p(q);r*=s.k*S;s.d.ellipse([x-r,y-r,x+r,y+r],fill=c)
+  def el(s,q,rx,ry,c):
+    x,y=s.p(q);rx*=s.k*S;ry*=s.k*S;s.d.ellipse([x-rx,y-ry,x+rx,y+ry],fill=c)
+  def box(s,x0,y0,x1,y1,c,r=3):s.d.rounded_rectangle([*s.p((x0,y0)),*s.p((x1,y1))],r*S*s.k,fill=c)
+  def poly(s,ps,c):s.d.polygon([s.p(q) for q in ps],fill=c)
+  def tx(s,q,t,c='#4c5a61',z=14,a='mm'):z=int(z*1.4) if z<17 else z;s.d.text((q[0]*S,q[1]*S),t,font=ImageFont.truetype(FT,z*S,index=3),fill=c,anchor=a,stroke_width=3*S if z>13 else 2*S,stroke_fill=BG)
+  def gx(s,q,t,c='#4c5a61',z=14,a='mm'):z=int(z*1.4) if z<17 else z;s.d.text((q[0]*S,q[1]*S),t,font=ImageFont.truetype(FT,z*S,index=3),fill=c,anchor=a) # 地面上的字，不描邊
+  def at(s,q):x,y=s.p(q);return(x/S,y/S)
+  def dash(s,a,b,w=2.2,c='#7b8a92',g=7):
+    L=math.dist(a,b);n=max(1,int(L/g))
+    for i in range(0,n,2):s.ln(mix(a,b,i/n),mix(a,b,min(1,(i+.9)/n)),w,c)
+  def out(s):return s.im.resize((s.w,s.h),Image.LANCZOS)
+def mix(a,b,t):return tuple(x+(y-x)*t for x,y in zip(a,b)) if isinstance(a,tuple) else a+(b-a)*t
+def ik(a,b,l1,l2,sg):
+  dx,dy=b[0]-a[0],b[1]-a[1];L=math.hypot(dx,dy) or .01;m=min(L,l1+l2-.3)
+  b=(a[0]+dx/L*m,a[1]+dy/L*m);x=(l1*l1-l2*l2+m*m)/(2*m);h=math.sqrt(max(0,l1*l1-x*x))
+  return (a[0]+dx/L*x-dy/L*h*sg,a[1]+dy/L*x+dx/L*h*sg),b
+def pol(o,ang,l):return(o[0]+l*math.sin(math.radians(ang)),o[1]-l*math.cos(math.radians(ang)))
+def foot(c,an,pitch=0,col=SHOE):
+  a=math.radians(pitch);f=lambda x,y:(an[0]+x*math.cos(a)-y*math.sin(a),an[1]+x*math.sin(a)+y*math.cos(a))
+  c.limb(f(-4,4),f(19,6),11,7,'#8b979d');c.limb(f(-4,2),f(18,4),9,6,col)
+def leg(c,hip,an,far=0,sg=-1,pitch=0,k=None):
+  if k is None:k,an=ik(hip,an,62,60,sg)
+  foot(c,an,pitch,'#d5dcdf' if far else SHOE)
+  c.limb(k,an,15,10,SKF if far else SK);c.limb(hip,mix(k,an,.12),23,17,PTF if far else PT);return k
+def arm(c,sh,hd,far=0,sg=1,el=None):
+  if el is None:el,hd=ik(sh,hd,40,38,sg)
+  k=SKF if far else SK
+  c.limb(el,hd,11,8,k);c.ci(hd,5.5,k);c.limb(sh,el,14,11,k);c.limb(sh,mix(sh,el,.5),17,15,SHF if far else SH)
+def sarm(c,sh,a,far=0,b=None): # 直臂；b＝前臂另外的方向
+  e=pol(sh,a,40);h=pol(e,a if b is None else b,38);arm(c,sh,h,far,el=e);return e,h
+def head(c,sh,hd,face=1):
+  c.ci(hd,15,SK);a=math.atan2(hd[1]-sh[1],hd[0]-sh[0]);bx,by=c.p(hd);r=16*c.k*S;d=math.degrees(a)
+  c.d.pieslice([bx-r,by-r,bx+r,by+r],d-120*(face>0)-20*(face<0),d+20*(face>0)+120*(face<0),fill=HAIR)
+  c.ci(pol(hd,d+90+88*face,15),3,SK)
+def torso(c,hip,sh,hd,face=1):
+  c.limb(mix(sh,hd,.15),mix(sh,hd,.65),11,10,SKF)
+  c.limb(hip,mix(hip,sh,.2),25,24,PT);c.limb(mix(hip,sh,.18),mix(hip,sh,.9),24,31,SH);head(c,sh,hd,face)
+def fhead(c,h,back=0):
+  if back:c.ci(h,15.5,HAIR);return
+  c.ci(h,15,SK);x,y=c.p(h);r=16*c.k*S;c.d.pieslice([x-r,y-r,x+r,y+r],185,355,fill=HAIR)
+  for e in(-5,5):c.ci((h[0]+e,h[1]+3),1.6,HAIR)
+def front(c,x,hy,feet,which=(0,1)):
+  for i in which:
+    q=(-1,1)[i];f=feet[i];h=(x+q*10,hy);k=mix(h,f,.5);c.limb(mix(h,f,.98),(f[0]+q*4,f[1]+5),12,10,SHOE);c.limb(k,f,15,10,SK);c.limb(h,k,23,17,PT)
+def fbody(c,x,sy,hy):
+  c.limb((x,sy-20),(x,sy),11,12,SKF);c.poly([(x-25,sy),(x+25,sy),(x+17,hy-8),(x-17,hy-8)],SH);c.limb((x-20,sy+3),(x+20,sy+3),14,14,SH);c.limb((x-11,hy-2),(x+11,hy-2),20,20,PT)
+def ground(c,y=314):c.box(-400,y,1000,y+300,GR,0)
+def ez(u):return .5-.5*math.cos(math.pi*max(0,min(1,u)))
+def rep(u,a=.08,up=.38,hold=.22,dn=.28): # 停→動→停→回
+  if u<a:return 0
+  u-=a
+  if u<up:return ez(u/up)
+  if u<up+hold:return 1
+  return 1-ez((u-up-hold)/dn)
+def keys(u,K): # [(時間, 值…)]
+  for(a,*x),(b,*y)in zip(K,K[1:]):
+    if u<=b:
+      t=ez((u-a)/((b-a) or 1));return[mix(p,q,t) for p,q in zip(x,y)]
+  return list(K[-1][1:])
+def table(c,x0,x1,y,g=314):
+  for x in(x0+18,x1-18):c.box(x-4,y+8,x+4,g,EQ)
+  c.box(x0,y,x1,y+12,BED,4)
+def gauge(c,o,a0,v,sg,r=44,L=92,lab='0 度',txt=None,lr=None,tr=None):
+  # 0 度虛線、現在的線、黃色扇形、數字；sg＝往哪邊轉（pol 的方向）
+  a1=a0+sg*v;x,y=c.p(o);R=r*c.k*S;lo,hi=sorted((a0,a1))
+  if hi-lo>1:c.d.arc([x-R,y-R,x+R,y+R],lo-90,hi-90,fill=HOT,width=int(6*S))
+  c.dash(o,pol(o,a0,L));c.ln(o,pol(o,a1,L*.96),2.2,HOT);c.ci(o,4,HOT)
+  if lab:c.tx(c.at(pol(o,a0,lr or L+16)),lab,z=14)
+  c.tx(c.at(pol(o,(a0+a1)/2,tr or r+27)),txt or f'{round(v)}°',INK,24)
+def view(c,t):c.tx((14,24),t,z=15,a='lm')
+def phone(c,q,a,far=0):
+  u=pol((0,0),a,1);n=(-u[1],u[0]);P=lambda l,w:(q[0]+u[0]*l+n[0]*w,q[1]+u[1]*l+n[1]*w)
+  c.poly([P(-10,-3),P(10,-3),P(10,3),P(-10,3)],CB);c.poly([P(-7,-3.4),P(7,-3.4),P(7,-1.6),P(-7,-1.6)],HOT)
+def plate(c,q,r=26):c.ci(q,r,CB);c.ci(q,r*.72,EQ);c.ci(q,r*.28,EQL)

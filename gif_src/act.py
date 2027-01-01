@@ -1,0 +1,141 @@
+from base import *
+def stick(c,a,b):c.ln(a,b,4.5,'#b8864b')
+# ── FMS ──
+def ds(u):
+  c=C(1,4,8);ground(c);t=rep(u);an=(232,300);hip=mix((230,180),(192,252),t);sh=pol(hip,mix(2,30,t),84);hd=pol(sh,mix(4,10,t),33);b=mix((234,26),(240,104),t)
+  leg(c,(hip[0]+4,hip[1]),(an[0]+7,an[1]-3),1);arm(c,sh,(b[0]+3,b[1]),1,el=mix(sh,b,.52));leg(c,hip,an);torso(c,hip,sh,hd);arm(c,sh,b,el=mix(sh,b,.52));c.ci(b,5,'#b8864b')
+  if t>.9:c.dash((150,252),(290,252),2.2,HOT);c.tx(c.at((120,252)),'大腿低於水平',z=14,a='mm') if 0 else c.tx((116,256),'低於水平',z=15)
+  view(c,'側面・長棍舉過頭');c.tx((464,24),'腳跟不離地',z=15,a='rm');return c
+def hs(u):
+  c=C(1,20,6);ground(c);x,y=keys(u,[(0,232,300),(.1,232,300),(.24,214,262),(.36,262,238),(.5,284,300),(.62,284,300),(.74,262,238),(.86,214,262),(1,232,300)]);an=(224,301)
+  hip=(222,179);sh=pol(hip,1,84);hd=pol(sh,4,33);c.box(250,246,254,314,EQL);leg(c,hip,an,1);c.ci((252,250),4.5,HOT)
+  p=0 if y>285 else -6;leg(c,(hip[0]+2,hip[1]),(x,y),pitch=p);torso(c,hip,sh,hd);b=(sh[0]-11,sh[1]-7);arm(c,sh,b,el=(sh[0]+12,sh[1]+32));c.ci(b,5,'#b8864b')
+  view(c,'側面・長棍扛肩');c.tx(c.at((330,250)),'線＝膝下高度',z=14);return c
+def il(u):
+  c=C(1,10,6);ground(c);c.box(140,309,330,315,'#b8864b',1);t=rep(u);f=(286,297);r=mix((172,291),(176,291),t);hip=mix((236,190),(232,246),t);sh=pol(hip,0,84);hd=pol(sh,3,33)
+  leg(c,hip,r,1,pitch=mix(30,52,t));leg(c,(hip[0]+2,hip[1]),f);bx=hip[0]-17
+  a2=(bx,hip[1]-6);arm(c,(sh[0]-2,sh[1]),a2,1,el=(sh[0]-34,sh[1]+40));torso(c,hip,sh,hd);stick(c,(bx,hd[1]-34),(bx,hip[1]+16));a1=(bx,hd[1]+18);arm(c,sh,a1,el=(sh[0]+22,sh[1]-28))
+  view(c,'側面・長棍貼背');c.tx((464,24),'後膝碰到前腳跟後方',z=15,a='rm');return c
+def sm(u):
+  from rom import back
+  c=C(1.25,-60,-44);ground(c);t=rep(u,.1,.25,.4,.2);x,sy,hy=240,116,198;m=sy+36;g=mix(44,13,t);hi=(x-3,m-g);lo=(x+3,m+g);back(c,x,sy,hy,hi,lo,1)
+  if t>.9:
+    for q in(hi,lo):c.dash((q[0]+6,q[1]),(x+66,q[1]),2,INK)
+    c.ln((x+62,hi[1]+2),(x+62,lo[1]-2),3,HOT);X,Y=c.at((x+72,m));c.tx((X,Y),'量兩拳距離',INK,20,'lm')
+  view(c,'從背後看・兩手握拳');return c
+def as_(u):
+  from rom import lie,straight,body,HP,SD
+  c=C(1.28,-112,-67);ground(c);v=78*rep(u);lie(c);a=90-v;k=pol(HP,a,62);an=pol(k,a,60);top=118
+  for x,l in((HP[0]+31,'大腿中點'),(HP[0]+64,'膝蓋')):c.dash((x,top),(x,268),2);X,Y=c.at((x,278));c.tx((X+(6 if l[0]=='大' else -6),Y),l,z=14,a='rm' if l[0]=='大' else 'lm')
+  straight(c,1);leg(c,HP,an,k=k,pitch=-82-v);body(c);sarm(c,SD,92);c.ci(an,5,HOT)
+  view(c,'側面・膝蓋伸直抬腿');c.tx((464,24),'看腳踝超過哪條線',z=15,a='rm');return c
+def tp(u):
+  c=C(1.15,-50,-50);ground(c);t=rep(u);an=(376,300);a=mix(-88.5,-71,t);hip=pol(an,a,122);sh=pol(hip,a,84);hd=pol(sh,a-3,33);h=(158,308)
+  arm(c,(sh[0]+4,sh[1]-3),(h[0]+5,h[1]-2),1,sg=-1);c.limb((an[0]-1,an[1]),(an[0]+1,an[1]+9),11,9,SHOE);k=mix(hip,an,.51);c.limb(k,an,15,10,SK);c.limb(hip,mix(k,an,.12),23,17,PT);torso(c,hip,sh,hd,-1);arm(c,sh,h,sg=-1)
+  if t>.9:c.ln(an,sh,2.4,'#ffffff')
+  view(c,'側面・從趴著整個推起');c.tx((464,24),'身體一直線，腰不下沉',z=15,a='rm');return c
+def rs(u):
+  c=C(1.1,-30,-26);ground(c);e,=keys(u,[(0,0),(.08,0),(.28,1),(.4,1),(.58,-1),(.7,-1),(.92,0),(1,0)]);hip=(292,243);sh=(210,234);hd=(178,228)
+  arm(c,(sh[0]+4,sh[1]),(sh[0]+4,309),1,el=(sh[0]+6,272));k=(294,304);c.limb(k,(352,305),15,10,SKF);c.limb((352,305),(364,309),9,7,'#d5dcdf');c.limb((hip[0]+2,hip[1]),k,23,18,PTF)
+  if e>=0:ta,sa,ua,fa=mix(180,88,e),mix(92,90,e),mix(180,-84,0) if 0 else 180+e*96,180+e*96
+  else:ta,sa,ua,fa=mix(180,262,-e),mix(92,120,-e),mix(180,112,-e),mix(180,232,-e)
+  an0=pol(hip,ta,62);an=pol(an0,sa,60)
+  c.limb(an0,an,15,10,SK);c.limb(an,pol(an,sa+mix(0,12,0),13),9,7,SHOE);c.limb(hip,an0,23,18,PT);torso(c,hip,sh,hd,-1);el=pol(sh,ua,40);arm(c,sh,pol(el,fa,38),el=el)
+  if e<-.9:c.ci(mix(el,an0,.5),7,HOT)
+  view(c,'側面・同側手腳');c.tx((464,24),'手肘碰膝蓋' if e<-.5 else '伸直' if e>.5 else ' ',z=20,a='rm');return c
+# ── 肌力 ──
+def sq(u):
+  c=C(1.05,-14,-12);ground(c);t=rep(u);an=(232,300);hip=mix((228,180),(184,249),t);sh=pol(hip,mix(6,38,t),84);hd=pol(sh,mix(6,18,t),33);b=(sh[0]-10,sh[1]-4)
+  leg(c,(hip[0]+4,hip[1]),(an[0]+7,an[1]-3),1);leg(c,hip,an);torso(c,hip,sh,hd);plate(c,b);arm(c,sh,(b[0]+10,b[1]+4),el=(sh[0]-4,sh[1]+36))
+  if t>.9:c.dash((130,249),(290,249),2.2,HOT);c.tx((100,214),'大腿和地面平行',z=14)
+  view(c,'側面');return c
+def bp(u):
+  c=C(1.2,-80,-50);ground(c);t=rep(u);hip=(262,234);sh=(178,232);hd=(145,229);b=mix((182,150),(200,202),t);c.box(118,249,290,261,BED,4)
+  for x in(140,268):c.box(x-4,260,x+4,314,EQ)
+  leg(c,(hip[0]+3,hip[1]),(330,299),1,k=(322,240));leg(c,hip,(322,302),k=(318,243));el=ik(sh,b,42,40,1)[0]
+  arm(c,(sh[0]+2,sh[1]),(b[0]+2,b[1]),1,el=(el[0]+2,el[1]));torso(c,hip,sh,hd);arm(c,sh,b,el=el);plate(c,b,24);view(c,'側面');c.tx((464,24),'槓碰到胸口再推直',z=15,a='rm');return c
+def dl(u):
+  c=C(1.05,-14,-12);ground(c);t=1-rep(u,.14,.34,.24,.26);an=(226,300);hip=mix((230,180),(180,232),t);ta=mix(2,64,t);sh=pol(hip,ta,84);hd=pol(sh,mix(4,50,t),33);b=mix((247,176),(255,288),t)
+  leg(c,(hip[0]+4,hip[1]),(an[0]+7,an[1]-3),1);leg(c,hip,an);torso(c,hip,sh,hd);el=mix(sh,b,.52);plate(c,b);arm(c,sh,b,el=el);view(c,'側面');c.tx((464,24),'背保持平',z=15,a='rm');return c
+def gr(u):
+  c=C(1.25,-70,-76);ground(c);t=rep(u);hip=(210,238);c.box(176,251,244,262,EQ,4)
+  for z in(184,236):c.box(z-4,260,z+4,314,EQ)
+  for f,o in((1,5),(0,0)):leg(c,(hip[0]+o,hip[1]-o/2),(272+o,302-o/2),f,k=(272+o,239-o/2))
+  sh=pol(hip,0,84);hd=pol(sh,4,33);torso(c,hip,sh,hd);el=(sh[0],sh[1]+40);h=(el[0]+40,el[1]);c.box(h[0]-4,h[1]-16,h[0]+6,h[1]+20,CB,2);c.box(h[0]-8,h[1]-28,h[0]+10,h[1]-13,EQ,3);c.box(h[0]+9-3*t,h[1]-12,h[0]+13-3*t,h[1]+17,EQL,1);arm(c,sh,h,el=el);c.ci((h[0]+3,h[1]),7,SK)
+  c.ln((el[0]-12,el[1]+13),(el[0]-12,el[1]+13),.1,BG);X,Y=c.at((h[0]+70,h[1]-16));c.tx((X,Y),f'{round(42*t)} kg',INK,30);c.tx((X,Y+36),'用力握到底' if t>.5 else '手肘 90 度',z=16);view(c,'側面・坐姿');return c
+# ── 跳躍 ──
+def jb(c,x,y,d,pitch=0):
+  # d＝蹲的深度 0–1，y＝離地高度
+  an=(x,301-y-(7 if pitch else 0));hip=(x-2-30*d,an[1]-121+54*d);sh=pol(hip,2+34*d,84);hd=pol(sh,4+12*d,33)
+  leg(c,(hip[0]+3,hip[1]),(an[0]+5,an[1]-2),1,pitch=pitch);leg(c,hip,an,pitch=pitch);torso(c,hip,sh,hd);h=mix(hip,sh,.16);arm(c,sh,(h[0]+4,h[1]),el=(mix(sh,h,.5)[0]-26,mix(sh,h,.5)[1]+2));return hd
+def jump(kind):
+  K=dict(cmj=[(0,0,0),(.16,0,0),(.32,0,1),(.42,0,0),(.58,62,0),(.74,0,0),(.82,0,.5),(1,0,0)],sj=[(0,0,0),(.06,0,0),(.2,0,1),(.5,0,1),(.58,0,0),(.71,56,0),(.84,0,0),(.9,0,.45),(1,0,0)])[kind]
+  def f(u):
+    c=C(.98,6,20);ground(c);y,d=keys(u,K)
+    for a,b in zip(K,K[1:]):
+      if a[0]<=u<=b[0] and (a[1]>0 or b[1]>0):q=(u-a[0])/(b[0]-a[0]);y=b[1]*(1-(1-q)**2) if b[1]>0 else a[1]*(1-q*q);d=0
+    jb(c,226,y,d,48 if y>3 else 0)
+    if y>3:
+      c.dash((270,309),(330,309),2);c.dash((270,309-y),(330,309-y),2);c.ln((312,309),(312,309-y),3,HOT);X,Y=c.at((326,309-y/2));c.tx((X,Y),'高度',INK,22,'lm')
+    view(c,'側面・手插腰');t='蹲下馬上跳' if kind=='cmj' else '停住 2–3 秒' if .2<u<.5 else '直接往上跳' if u>=.5 else '先蹲好'
+    c.tx((464,24),t,z=20,a='rm');return c
+  return f
+def dj(u):
+  c=C(.94,26,26);ground(c);c.box(96,270,176,314,EQ,2);c.tx(c.at((136,292)),'箱子',BG,14) if 0 else c.gx(c.at((136,292)),'箱子','#ffffff',15)
+  B=44;K=[(0,140,B,0),(.14,140,B,0),(.26,186,B+2,.05),(.38,232,0,.05),(.46,234,0,.55),(.53,234,0,0),(.68,236,66,0),(.84,238,0,0),(.91,238,0,.45),(1,238,0,0)]
+  x,y,d=keys(u,K)
+  if .26<u<.38:y=(B+2)*(1-((u-.26)/.12)**2);d=0
+  if .53<u<.68:q=(u-.53)/.15;y=66*(1-(1-q)**2)
+  if .68<=u<.84:q=(u-.68)/.16;y=66*(1-q*q)
+  air=y>3 and u>.27;jb(c,x,y,d,40 if air else 0)
+  if u>.53 and y>3:c.dash((284,309),(344,309),2);c.dash((284,309-y),(344,309-y),2);c.ln((326,309),(326,309-y),3,HOT);X,Y=c.at((340,309-y/2));c.tx((X,Y),'高度',INK,22,'lm')
+  view(c,'側面・手插腰');c.tx((464,24),'往前踏出，不要跳' if u<.38 else '觸地越短越好' if u<.53 else '馬上往上跳' if u<.8 else ' ',z=20,a='rm');return c
+# ── 跑步 ──
+def runner(p,walk=0):
+  # 面向右的跑者，回傳透明圖；p＝步態週期
+  c=C(.62,-62,-22,None,(150,190));b=4*abs(math.sin(2*math.pi*p))*(0 if walk else 1);hip=(220,188-b);sh=pol(hip,4 if walk else 13,84);hd=pol(sh,8 if walk else 12,33)
+  def st(q):
+    q%=1;A,Bk=(34,-34) if walk else (46,-52)
+    if q<.5:
+      w=q/.5;y=300;return(hip[0]+mix(A,Bk,w),y-(0 if walk else 6*abs(w-.5)*2*(w>.5))),max(0,w-.6)*90
+    w=(q-.5)/.5;return(hip[0]+mix(Bk,A,ez(w)),300-(18 if walk else 66)*math.sin(math.pi*w)**.8*(1.0 if w<.5 else .8)),mix(50,-8,w)
+  def am(q,far):
+    a=(24 if walk else 46)*math.cos(2*math.pi*q);e=pol(sh,180-a,38);arm(c,sh,pol(e,180-a-(25 if walk else 88),34),far,el=e)
+  am(p,1);a,t=st(p+.5);leg(c,hip,a,1,pitch=t);a,t=st(p);leg(c,hip,a,0,pitch=t);torso(c,hip,sh,hd);am(p+.5,0);return c.im
+def put(c,x,y,p,dr=1,walk=0): # x,y＝腳底中心（畫面座標）
+  im=runner(p,walk)
+  if dr<0:im=im.transpose(Image.FLIP_LEFT_RIGHT)
+  cx=(220*.62-62)*S;cx=cx if dr>0 else im.width-cx;c.im.paste(im,(int(x*S-cx),int(y*S-(309*.62-22)*S)),im);c.d=ImageDraw.Draw(c.im)
+def line(c,x,t='',y0=250,y1=336,col='#ffffff'):c.d.line([(x*S,y0*S),(x*S,y1*S)],fill=col,width=5*S);c.gx((x,y1+12),t,INK,14) if t else 0
+def track(c,y=262):c.d.rectangle([0,y*S,W*S,H*S],fill=GR)
+def sp(u):
+  c=C();track(c,250);line(c,90,'起點',250,330);line(c,350,'終點',250,330,HOT);t=max(0,min(1,(u-.14)/.78));x=mix(66,452,t**1.25);put(c,x,300,t*5)
+  r=max(0,min(1,(x-66)/284));c.tx((240,60),f'{3.1*min(1,max(0,t/.78)):.1f} 秒',INK,34);c.tx((240,98),'過終點線才減速',z=16);return c
+def pa(u):
+  c=C();track(c,250);L,M,R=76,240,404
+  for x in(L,M,R):line(c,x,'',250,326)
+  c.gx((M,338),'中線',INK,14);c.gx((158,338),'4.6 m',INK,14);c.gx((322,338),'4.6 m',INK,14)
+  x,=keys(u,[(0,M),(.1,M),(.3,R-14),(.66,L+14),(.88,M),(1,M)]);dr=1 if u<.3 else -1 if u<.66 else 1;p=x/62*dr;put(c,x,300,p if .1<u<.88 else .12,dr)
+  c.tx((240,48),'① 往一側 4.6 m' if u<.3 else '② 折返 9.1 m' if u<.66 else '③ 回中線 4.6 m',INK,24);c.tx((240,82),'每條線都要碰到',z=16);return c
+def shut(c,u,laps,L=70,R=410):
+  q=min(u,.9999)*laps;n=int(q);w=q-n;w=w*w*(3-2*w)*.35+w*.65;d=1 if n%2==0 else -1;return(mix(L+16,R-16,w) if d>0 else mix(R-16,L+16,w)),d,n
+def s300(u):
+  c=C();track(c,250);line(c,60,'起點',250,330);line(c,420,'',250,330);c.gx((240,342),'22.86 m（25 碼）',INK,14);x,d,n=shut(c,u,6,60,420);put(c,x,300,x/62*d,d)
+  c.tx((240,48),f'第 {n//2+1} 趟來回',INK,26);c.tx((240,84),'來回 6 趟，腳要碰線',z=16);return c
+def ift(u):
+  c=C();track(c,250);line(c,60,'',250,330);line(c,420,'',250,330);c.gx((240,342),'40 m',INK,14)
+  if u<.62:x,d,n=shut(c,u/.62,2,60,420);put(c,x,300,x/62*d,d);a,b='跑 30 秒','速度每級加 0.5 km/h'
+  else:w=(u-.62)/.38;x=mix(76,170,w);put(c,x,300,w*2,1,1);a,b='走 15 秒','休息，準備下一級'
+  c.tx((240,48),a,INK,28);c.tx((240,84),b,z=16);return c
+def r24(u):
+  c=C();track(c,262);N=7
+  for i in range(N+1):x=(i*80-u*320)%(N*80)-40;c.d.rectangle([x*S,318*S,(x+40)*S,323*S],fill='#ffffff')
+  put(c,210,306,u*4);t=u;c.d.rounded_rectangle([70*S,108*S,410*S,120*S],6*S,fill='#c3cfca');c.d.rounded_rectangle([70*S,108*S,(70+12+328*t)*S,120*S],6*S,fill=HOT);c.tx((240,48),f'{2.4*t:.1f} 公里',INK,30);c.tx((240,82),'用能撐完全程的最快速度',z=16);return c
+# ── 身體組成 ──
+def body(u):
+  c=C(1,0,2);ground(c);x,sy,hy=226,104,186;c.box(180,304,300,316,EQ,4);c.box(284,120,298,308,EQ);c.box(262,92,322,126,CB,5);c.box(268,98,316,120,'#dfe8ea',2)
+  front(c,x,hy,((x-16,290),(x+16,290)))
+  for z in(-1,1):s=(x+z*24,sy+4);sarm(c,s,180-z*26);h=pol(s,180-z*26,80);c.ln(pol(h,z*64,9),pol(h,z*64,-9),6,CB);c.ln(h,(288,176),2,CB)
+  fbody(c,x,sy,hy);fhead(c,(x,sy-32));t=u*1.0;c.d.rounded_rectangle([272*S,(104+2)*S,(272+40*t)*S,(112+2)*S],2*S,fill=HOT);view(c,'站直不動，手臂不碰身體');return c
+A=dict(ds=ds,hs=hs,il=il,sm=sm,tp=tp,rs=rs,sq=sq,bp=bp,dl=dl,gr=gr,cmj=jump('cmj'),sj=jump('sj'),dj=dj,sp=sp,pa=pa,ift=ift,r24=r24,s300=s300,mm=body)
+A['as']=as_
