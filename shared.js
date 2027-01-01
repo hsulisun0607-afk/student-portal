@@ -19,7 +19,7 @@ const painText=t=>String(t??'').replace(/，還會痛 (\d|10)\/10/g,(m,n)=>'，�
 const markDates=()=>document.querySelectorAll('input[type=date]').forEach(e=>e.toggleAttribute('data-empty',!e.value));
 for(const t of['input','change'])document.addEventListener(t,markDates);addEventListener('load',markDates);
 // 摸背測試的左右寫清楚是哪隻手在上（Jacob 2027-01-01）；資料裡仍存「摸背測試 左／右」
-const handOf=d=>d==='左'?'左手上 / 右手下':'右手上 / 左手下',sideName=(item,d)=>item==='摸背測試'?handOf(d):d,itemName=t=>String(t).replace(/^肌肉量(?= |$)/,'骨骼肌重').replace(/^摸背測試 ([左右])$/,(_,d)=>'摸背測試（'+handOf(d)+'）');
+const handOf=d=>d==='左'?'左手上 / 右手下':'右手上 / 左手下',sideName=(item,d)=>item==='摸背測試'?handOf(d):d,itemName=t=>String(t).replace(/^肌肉量(?= |$)/,'骨骼肌重').replace(/^(?:反向跳躍（(CMJ)）|(DJ|SJ) )高度$/,(_,a,b)=>(a||b)+' 跳躍高度').replace(/^摸背測試 ([左右])$/,(_,d)=>'摸背測試（'+handOf(d)+'）');
 // 60 秒以上寫成幾分幾秒
 const secs=(v,u)=>u==='秒'&&+v>=60?`${Math.floor(v/60)} 分 ${Math.round(v%60*100)/100} 秒`:`${v} ${u}`;
 // 換算 1RM：NSCA《Essentials》Table 17.7 的 %1RM，只算到 10 下
