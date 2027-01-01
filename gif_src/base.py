@@ -105,15 +105,12 @@ def keys(u,K): # [(時間, 值…)]
 def table(c,x0,x1,y,g=314):
   for x in(x0+18,x1-18):c.box(x-4,y+8,x+4,g,EQ)
   c.box(x0,y,x1,y+12,BED,4)
-def gauge(c,o,a0,v,sg,r=44,L=92,lab='0 度',txt=None,lr=None,tr=None):
+def gauge(c,o,a0,v,sg,r=44,L=92,lab='0 度',txt=None,lr=None,tr=None,mn=8): # mn＝角度小於這個就不寫數字，免得壓在身上
   # 0 度虛線、現在的線、黃色扇形、數字；sg＝往哪邊轉（pol 的方向）
   a1=a0+sg*v;x,y=c.p(o);R=r*c.k*S;lo,hi=sorted((a0,a1))
   if hi-lo>1:c.d.arc([x-R,y-R,x+R,y+R],lo-90,hi-90,fill=HOT,width=int(6*S))
   c.dash(o,pol(o,a0,L));c.ln(o,pol(o,a1,L*.96),2.2,HOT);c.ci(o,4,HOT)
   if lab:c.tx(c.at(pol(o,a0,lr or L+16)),lab,z=14)
-  c.tx(c.at(pol(o,(a0+a1)/2,tr or r+27)),txt or f'{round(v)}°',INK,24)
+  if txt or v>=mn:c.tx(c.at(pol(o,(a0+a1)/2,tr or r+27)),txt or f'{round(v)}°',INK,24)
 def view(c,t):c.tx((14,24),t,z=15,a='lm')
-def phone(c,q,a,far=0): # q＝手機中心，a＝長邊方向；螢幕朝著看的人
-  P=lambda l,w:pol(pol(q,a,l),a+90,w);c.poly([P(-14,-5.5),P(-12,-7.5),P(12,-7.5),P(14,-5.5),P(14,5.5),P(12,7.5),P(-12,7.5),P(-14,5.5)],CB);c.poly([P(-11.5,-5.5),P(11.5,-5.5),P(11.5,5.5),P(-11.5,5.5)],'#e8f4ee')
-  c.ln(P(-9,0),P(9,0),1.3,'#7b8a92');c.ci(P(0,0),3,'#3fae6a')
 def plate(c,q,r=26):c.ci(q,r,CB);c.ci(q,r*.72,EQ);c.ci(q,r*.28,EQL)

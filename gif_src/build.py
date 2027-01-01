@@ -1,10 +1,10 @@
 import rom,act,base,os
 from PIL import Image
 from concurrent.futures import ProcessPoolExecutor as P
-LONG=dict(j_tfl=1,bs=44,rs=44,cmj=44,sj=48,dj=50,sp=34,pa=48,s300=100,ift=100,r12=64,hs=40,mm=24)
+SEC=dict(mm=2,bs=4.2,rs=4,cmj=3.8,sj=4.2,dj=4.2,sp=3.8,pa=4.2,s300=13,ift=10,r12=9.5,hs=4) # 幾秒一輪，其他 3 秒；每秒 20 格
 A={**rom.A,**act.A}
 def go(k):
-  f=A[k];N=max(LONG.get(k,34),24 if k=='mm' else 34);ms=70 if N<60 else 80
+  f=A[k];ms=50 if k!='s300' else 60;N=int(SEC.get(k,3)*1000/ms)
   fr=[f(i/N).out() for i in range(N)];pal=Image.new('RGB',(480,1080))
   for i,z in enumerate((0,.3,.6)):pal.paste(fr[int(N*z)],(0,360*i))
   pal=pal.quantize(64);pl=pal.getpalette()[:192]
