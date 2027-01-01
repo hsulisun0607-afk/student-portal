@@ -2,8 +2,9 @@
 import math
 from PIL import Image, ImageDraw, ImageFont
 W,H,S=480,360,3
-BG='#eef3f1';SK='#e3a582';SKF='#c58763';SH='#f0532d';SHF='#c43f1f';PT='#23405c';PTF='#172b40';SHOE='#fafafa';HAIR='#33241d';EQ='#5b6770';EQL='#a9b4ba';CB='#20282d';HOT='#ffc21a';GR='#d5dfdb';INK='#172b40';BED='#b9c9cf'
+BG='#eef3f1';SK='#e3a582';SKF='#c58763';SH='#f0532d';SHF='#c43f1f';PT='#23405c';PTF='#172b40';SHOE='#3c8591';HAIR='#33241d';EQ='#5b6770';EQL='#a9b4ba';CB='#20282d';HOT='#ffc21a';GR='#d5dfdb';INK='#172b40';BED='#b9c9cf'
 FT='/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
+SHOEF='#2a626c'
 class C:
   def __init__(s,k=1,ox=0,oy=0,bg=BG,size=None):
     w,h=size or(W,H);s.w,s.h=w,h
@@ -16,6 +17,12 @@ class C:
     A=s.p(a);B=s.p(b);r1=w1*s.k*S/2;r2=w2*s.k*S/2;L=math.dist(A,B) or 1;nx=-(B[1]-A[1])/L;ny=(B[0]-A[0])/L
     s.d.polygon([(A[0]+nx*r1,A[1]+ny*r1),(B[0]+nx*r2,B[1]+ny*r2),(B[0]-nx*r2,B[1]-ny*r2),(A[0]-nx*r1,A[1]-ny*r1)],fill=c)
     for(x,y),r in((A,r1),(B,r2)):s.d.ellipse([x-r,y-r,x+r,y+r],fill=c)
+  def flat(s,a,b,w1,w2,c): # 像 limb，但 b 那端是平的（褲管）
+    A=s.p(a);B=s.p(b);r1=w1*s.k*S/2;r2=w2*s.k*S/2;L=math.dist(A,B) or 1;nx=-(B[1]-A[1])/L;ny=(B[0]-A[0])/L
+    s.d.polygon([(A[0]+nx*r1,A[1]+ny*r1),(B[0]+nx*r2,B[1]+ny*r2),(B[0]-nx*r2,B[1]-ny*r2),(A[0]-nx*r1,A[1]-ny*r1)],fill=c);s.d.ellipse([A[0]-r1,A[1]-r1,A[0]+r1,A[1]+r1],fill=c)
+  def blob(s,ps,c,n=3): # 圓滑的多邊形
+    for _ in range(n):ps=[q for a,z in zip(ps,ps[1:]+ps[:1]) for q in(mix(a,z,.25),mix(a,z,.75))]
+    s.poly(ps,c)
   def ci(s,q,r,c):
     x,y=s.p(q);r*=s.k*S;s.d.ellipse([x-r,y-r,x+r,y+r],fill=c)
   def el(s,q,rx,ry,c):
@@ -35,19 +42,32 @@ def ik(a,b,l1,l2,sg):
   b=(a[0]+dx/L*m,a[1]+dy/L*m);x=(l1*l1-l2*l2+m*m)/(2*m);h=math.sqrt(max(0,l1*l1-x*x))
   return (a[0]+dx/L*x-dy/L*h*sg,a[1]+dy/L*x+dx/L*h*sg),b
 def pol(o,ang,l):return(o[0]+l*math.sin(math.radians(ang)),o[1]-l*math.cos(math.radians(ang)))
-def foot(c,an,pitch=0,col=SHOE,flip=0): # flip＝趴著時腳底朝後
-  a=math.radians(pitch);f=lambda x,y0:(lambda y:(an[0]+x*math.cos(a)-y*math.sin(a),an[1]+x*math.sin(a)+y*math.cos(a)))(-y0 if flip else y0)
-  c.limb(f(-4,4),f(19,6),11,7,'#8b979d');c.limb(f(-4,2),f(18,4),9,6,col)
+def foot(c,an,pitch=0,col=SHOE,flip=0): # 側面的鞋子。pitch 0＝平踩、腳尖朝右；flip＝腳底翻到另一面
+  far=col!=SHOE;a=math.radians(pitch)
+  def f(x,y):
+    if flip:y=-y
+    return(an[0]+x*math.cos(a)-y*math.sin(a),an[1]+x*math.sin(a)+y*math.cos(a))
+  c.blob([f(*q) for q in((-7,-8),(5.5,-8),(8,-3),(15,0),(22.5,3),(25,7.5),(23,10.5),(-7.5,10.5),(-9,3))],SHOEF if far else SHOE,2)
+  c.ln(f(-6.3,9.9),f(22.4,9.9),3.4,'#cfd8da' if far else '#ffffff');c.ln(f(-5.6,-6.8),f(4.6,-6.8),2.2,'#cfd8da' if far else '#ffffff')
+  for x,y in((9,-1.6),(12.6,-.2)):c.ln(f(x,y),f(x-1.6,y+3.4),1.3,'#cfd8da' if far else '#ffffff')
+def shank(c,k,an,far=0):
+  q=SKF if far else SK;c.limb(k,an,15,9.5,q);d=math.dist(k,an) or 1;n=(-(an[1]-k[1])/d,(an[0]-k[0])/d);W=((0,7.4),(.16,7.5),(.34,7.4),(.55,6.5),(.8,5.2),(1,4.7));P=[[mix(k,an,t) for t,_ in W]]*1;L=[(p[0]+n[0]*w*z,p[1]+n[1]*w*z) for z,o in((1,1),(-1,-1)) for p,w in list(zip(P[0],[w for _,w in W]))[::o]];c.poly(L,q)
+def thigh(c,h,k,far=0): # 大腿＋膝蓋，褲管停在膝蓋上面
+  c.limb(h,k,21,15.4,SKF if far else SK);c.flat(h,mix(h,k,.68),24,21,PTF if far else PT)
 def leg(c,hip,an,far=0,sg=-1,pitch=0,k=None):
   if k is None:k,an=ik(hip,an,62,60,sg)
-  foot(c,an,pitch,'#d5dcdf' if far else SHOE)
-  c.limb(k,an,15,10,SKF if far else SK);c.limb(hip,mix(k,an,.12),23,17,PTF if far else PT);return k
+  shank(c,k,an,far);foot(c,an,pitch,SHOEF if far else SHOE);thigh(c,hip,k,far);return k
+def ohand(c,w,a,far=0,th=1,wide=1): # 張開的手：手掌、四指、拇指（th＝拇指在哪一側）
+  q=SKF if far else SK
+  for d,l in((-4,12),(-1.4,14.5),(1.4,14),(4,11.5)):c.limb(pol(pol(w,a,3),a+90,d*wide),pol(pol(w,a,3+l),a+90,d*wide*1.2),3.3,2.7,q)
+  c.limb(pol(w,a,-2),pol(w,a,5),9.5,10.5 if wide==1 else 8,q)
+  if th:c.limb(pol(pol(w,a,0),a+90*th,3),pol(pol(w,a,7),a+90*th,8.5),4,3.2,q)
 def arm(c,sh,hd,far=0,sg=1,el=None):
   if el is None:el,hd=ik(sh,hd,40,38,sg)
   k=SKF if far else SK
   c.limb(el,hd,11,8,k);c.ci(hd,5.5,k);c.limb(sh,el,14,11,k);c.limb(sh,mix(sh,el,.5),17,15,SHF if far else SH)
-def sarm(c,sh,a,far=0,b=None): # 直臂；b＝前臂另外的方向
-  e=pol(sh,a,40);h=pol(e,a if b is None else b,38);arm(c,sh,h,far,el=e);return e,h
+def sarm(c,sh,a,far=0,b=None,th=1,wide=1): # 直臂、手張開；b＝前臂另外的方向
+  z=a if b is None else b;e=pol(sh,a,40);h=pol(e,z,34);arm(c,sh,h,far,el=e);ohand(c,h,z,far,th,wide);return e,h
 def head(c,sh,hd,face=1):
   c.ci(hd,15,SK);a=math.atan2(hd[1]-sh[1],hd[0]-sh[0]);bx,by=c.p(hd);r=16*c.k*S;d=math.degrees(a)
   c.d.pieslice([bx-r,by-r,bx+r,by+r],d-120*(face>0)-20*(face<0),d+20*(face>0)+120*(face<0),fill=HAIR)
@@ -59,9 +79,13 @@ def fhead(c,h,back=0):
   if back:c.ci(h,15.5,HAIR);return
   c.ci(h,15,SK);x,y=c.p(h);r=16*c.k*S;c.d.pieslice([x-r,y-r,x+r,y+r],185,355,fill=HAIR)
   for e in(-5,5):c.ci((h[0]+e,h[1]+3),1.6,HAIR)
+def fshoe(c,f,a=180): # 正面（或從上方）看的鞋子，a＝小腿方向
+  F=lambda x,y:pol(pol(f,a,y),a-90,x)
+  c.blob([F(-5.6,-6),F(5.6,-6),F(7.6,3),F(7.4,10.5),F(-7.4,10.5),F(-7.6,3)],SHOE,2);c.ln(F(-5.8,10),F(5.8,10),3.2,'#ffffff');c.ln(F(-4.4,-5),F(4.4,-5),2.2,'#ffffff')
+  for y in(-1,2.4):c.ln(F(-2.6,y),F(2.6,y),1.3,'#ffffff')
 def front(c,x,hy,feet,which=(0,1)):
   for i in which:
-    q=(-1,1)[i];f=feet[i];h=(x+q*10,hy);k=mix(h,f,.5);c.limb(mix(h,f,.98),(f[0]+q*4,f[1]+5),12,10,SHOE);c.limb(k,f,15,10,SK);c.limb(h,k,23,17,PT)
+    q=(-1,1)[i];f=feet[i];h=(x+q*10,hy);k=mix(h,f,.5);a=math.degrees(math.atan2(f[0]-k[0],k[1]-f[1]));shank(c,k,f);fshoe(c,f,a);thigh(c,h,k)
 def fbody(c,x,sy,hy):
   c.limb((x,sy-20),(x,sy),11,12,SKF);c.poly([(x-25,sy),(x+25,sy),(x+17,hy-8),(x-17,hy-8)],SH);c.limb((x-20,sy+3),(x+20,sy+3),14,14,SH);c.limb((x-11,hy-2),(x+11,hy-2),20,20,PT)
 def ground(c,y=314):c.box(-400,y,1000,y+300,GR,0)

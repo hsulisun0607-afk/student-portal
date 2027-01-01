@@ -1,7 +1,7 @@
 import rom,act,base,os
 from PIL import Image
 from concurrent.futures import ProcessPoolExecutor as P
-LONG=dict(j_tfl=1,bs=44,rs=44,cmj=44,sj=48,dj=50,sp=34,pa=48,s300=100,ift=64,r24=64,hs=40,mm=24)
+LONG=dict(j_tfl=1,bs=44,rs=44,cmj=44,sj=48,dj=50,sp=34,pa=48,s300=100,ift=100,r24=64,hs=40,mm=24)
 A={**rom.A,**act.A}
 def go(k):
   f=A[k];N=max(LONG.get(k,34),24 if k=='mm' else 34);ms=70 if N<60 else 80
