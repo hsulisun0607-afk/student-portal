@@ -79,7 +79,7 @@ button{min-height:52px;padding:0 20px;border:1px solid var(--line);border-radius
 <label class="f"><span>每週可以上課<span class=nw>幾次 <b class="rq">*</b></span></span><input id="freq" type="number" min="1" max="14" inputmode="numeric"></label>
 <label class="f"><span>有時間自主訓練<span class=nw>嗎？ <b class="rq">*</b></span></span><select id="solo"><option value="">請選擇</option><option>沒有</option><option>每週 1 次</option><option>每週 2 次</option><option>每週 3 次以上</option></select></label>
 </section>
-<section><h2>健康與傷病</h2><p>請照實填。這些不會讓你不能運動，而是讓教練知道怎麼練才安全。</p>
+<section><h2>健康與傷病</h2>
 <label class="f"><span>平均每天睡幾<span class=nw>小時 <b class="rq">*</b></span></span><input id="sleep" type="number" step="0.5" min="0" max="24" inputmode="decimal"></label>
 <fieldset data-k="symptoms"><legend>最近有沒有這些狀況？（可複<span class=nw>選） <b class="rq">*</b></span><small>休息或活動時都算</small></legend></fieldset>
 <fieldset data-k="medical"><legend>醫師有沒有說過你有這些疾病？（可複<span class=nw>選） <b class="rq">*</b></span></legend></fieldset>
@@ -91,8 +91,8 @@ button{min-height:52px;padding:0 20px;border:1px solid var(--line);border-radius
 <label class="f"><span>目前還有其他地方或部位會痛或不適<span class=nw>嗎？ <b class="rq">*</b></span></span><select id="ache"><option value="">請選擇</option><option>沒有</option><option>有</option></select></label>
 <div id="aches" class="cards" hidden></div>
 <button type="button" id="moreA" hidden>＋ 再加一個部位</button>
-<label class="f"><span>是否有醫囑告知不能運<span class=nw>動？ <b class="rq">*</b></span></span><select id="limitQ"><option value="">請選擇</option><option>否</option><option>是</option></select></label>
-<label class="f" id="limitL" hidden><span>請簡單描述<span class=nw>醫囑 <b class="rq">*</b></span></span><input id="limit" placeholder="例如：手術後 3 個月內不能運動" maxlength="120"></label></section>
+<label class="f"><span>是否有醫囑告知運動時需注意的事<span class=nw>項？ <b class="rq">*</b></span></span><select id="limitQ"><option value="">請選擇</option><option>否</option><option>是</option></select></label>
+<label class="f" id="limitL" hidden><span>請簡單描述<span class=nw>醫囑 <b class="rq">*</b></span></span><input id="limit" placeholder="例如：手術後 3 個月內不能跑跳" maxlength="120"></label></section>
 <section><h2>還有什麼想讓教練知道？</h2><label class="f">想說的話<textarea id="note" rows="2"></textarea></label></section>
 <p class="note" id="signed" hidden></p>
 <section id="cons"><h2>個人資料同意</h2>
@@ -103,7 +103,7 @@ button{min-height:52px;padding:0 20px;border:1px solid var(--line);border-radius
 <p id="err" role="alert" hidden></p>
 <button class="go" id="go">送出</button><button type="button" id="cancel" hidden>取消修改</button></form>
 </div>
-<script src="supabase.js"></script><script src="shared.js?v=5d12c13e"></script>
+<script src="supabase.js"></script><script src="shared.js?v=08cf6207"></script>
 <script>{
 const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
@@ -151,7 +151,7 @@ $('fm').addEventListener('submit',e=>{e.preventDefault();const a=ageOf(v('birth'
  if(!(+v('sleep')>0&&+v('sleep')<=24))return bad('sleep','請填平均每天睡幾小時。');if(!got('symptoms').length)return bad('symptoms0','請勾選最近的狀況，沒有就勾「以上都沒有」。');if($('symptomsX').checked&&!v('symptomsOther'))return bad('symptomsOther','請寫下你最近的狀況。');if(!got('medical').length)return bad('medical0','請勾選疾病，沒有就勾「以上都沒有」。');if($('medicalX').checked&&!none(v('medOther')))return bad('medOther','請寫下是什麼疾病。');
  if(!v('medsQ'))return bad('medsQ','請選是否有在用藥。');if(v('medsQ')==='是'&&!medsAll())return bad('meds','請寫下在用什麼藥。');if(!v('hurt'))return bad('hurt','請選有沒有受過傷或開過刀。');const J=[];for(let i=0;i<injN();i++){for(const [k,m] of [['part','請填受傷或開刀的部位。'],['when','請選多久以前。'],['op','請選有沒有開刀。'],['still','請選還會不會痛。']])if(!v(k+i))return bad(k+i,m);if(v('still'+i)==='會'&&!(v('n'+i)&&+v('n'+i)>=0&&+v('n'+i)<=10))return bad('n'+i,'請填 0 到 10，10 最痛。');J.push({p:v('part'+i),w:v('when'+i),o:v('op'+i)==='有',s:v('still'+i)==='會',n:v('n'+i)})}
  if(!v('ache'))return bad('ache','請選目前有沒有其他地方或部位會痛或不適。');const K=[];for(let i=0;i<acheN();i++){for(const [k,m] of [['part','請填會痛或不適的部位。'],['feel','請選是什麼感覺。'],['long','請選持續多久了。']])if(!v('a'+k+i))return bad('a'+k+i,m);else if(k==='feel'&&!sv('afeel'+i))return bad('afeel'+i+'X','請寫下是什麼感覺。');if(!(v('an'+i)&&+v('an'+i)>=0&&+v('an'+i)<=10))return bad('an'+i,'請填 0 到 10，10 最嚴重。');K.push(`${v('apart'+i)} ${sv('afeel'+i)} ${v('an'+i)}/10，${v('along'+i)}`)}
- if(!v('limitQ'))return bad('limitQ','請選是否有醫囑告知不能運動。');if(v('limitQ')==='是'&&!none(v('limit')))return bad('limit','請簡單描述醫囑。');
+ if(!v('limitQ'))return bad('limitQ','請選是否有醫囑告知運動時需注意的事項。');if(v('limitQ')==='是'&&!none(v('limit')))return bad('limit','請簡單描述醫囑。');
  if(!$('cons').hidden){if(!$('ok').checked)return bad('ok','請先勾選同意，教練才能使用你的資料。');if(!v('sign'))return bad('sign','請在同意人簽名打上名字。');if(a<18&&!v('parent'))return bad('parent','未滿 18 歲，請家長或監護人一起看過並填名字。');}
  $('err').hidden=true;const no=a=>a.filter(x=>x!==NONE).join('、')||'無',d=new Date(),day=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  const sy=no(got('symptoms').map(x=>x==='其他'?none(v('symptomsOther')):x).filter(Boolean)),md=[no(got('medical').filter(x=>x!=='其他')),$('medicalX').checked?none(v('medOther')):'',...J.filter(x=>x.o&&x.w==='半年內').map(x=>'近期手術：'+x.p)].filter(x=>x&&x!=='無').join('、')||'無';
@@ -205,7 +205,7 @@ plan(){if(!P.length)return '<p class="note">教練還沒放上課表。</p>';con
  ${(p.days||[]).map(y=>`<details ${now?'open':''}><summary>${E(y.name)}</summary>${(y.ex||[]).map((x,n)=>`<div class="ex"><span class="mut">${n+1}</span><span>${E(x.name)}</span><b>${E(x.sets&&x.reps?x.sets+' × '+x.reps:x.sets?x.sets+' 組':x.reps||'')}</b><small>${E([x.rpe&&'用力程度 '+x.rpe+' 分',x.rest&&'休息 '+x.rest,x.note].filter(Boolean).join('，'))}</small></div>`).join('')}</details>`).join('')}</article>`}).join('')+'<p class="mut">用力程度是 0 到 10 分，10 是用盡全力。</p>'}};
 const rank=(p,t)=>p.start<=t&&t<=end(p)?0:p.start>t?1:2;
 function fillData(s,t,p){me={profile:s.profile||{},avoid:s.avoid};T=t.map(x=>x.data).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0));P=p.map(x=>x.data).filter(x=>x.start&&x.weeks);}
-function show(){if(me.profile.name)$('hi').textContent=String(me.profile.name)+'，你好';$('fm').hidden=true;$('view').hidden=false;$('tabs').hidden=false;for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===tab);$('view').innerHTML=(me.avoid&&tab!=='test'?`<p class="warn" style="white-space:pre-wrap"><b>避免的動作</b>\n${E(me.avoid)}</p>`:'')+V[tab]()}
+function show(){if(me.profile.name)$('hi').textContent=String(me.profile.name)+'，你好';$('fm').hidden=true;$('view').hidden=false;$('tabs').hidden=false;for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===tab);$('view').innerHTML=(me.avoid&&tab!=='test'?`<p class="warn" style="white-space:pre-wrap"><b>教練備註</b>\n${E(me.avoid)}</p>`:'')+V[tab]()}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;msg('');show()}});
 $('view').addEventListener('click',e=>{if(e.target.closest('[data-edit]'))reEdit()});$('cancel').addEventListener('click',show);
 $('gin').addEventListener('click',async()=>{const{error}=await signIn();if(error)$('lmsg').textContent='登入沒有成功，請再試一次。'});$('out').addEventListener('click',()=>{dirty=false;signOut()});
@@ -234,4 +234,4 @@ async function preview(){const w=n=>{const d=new Date();d.setDate(d.getDate()-7*
   if(me.profile.name&&me.profile.consent)show();else edit()}
  catch{msg('現在讀不到資料。請確認網路，再重新打開這一頁；如果一直這樣，請告訴教練。')}})();
 
-}</script><script>(()=>{const V='5d12c13e';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='08cf6207';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
