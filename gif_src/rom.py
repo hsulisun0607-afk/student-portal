@@ -135,4 +135,23 @@ def th(u):
   c=C(1.28,-100,-67);ground(c);v=mix(12,-12,rep(u));table(c,112,292,249);k2=pol((HP[0]-2,HP[1]-3),-38,62);an2=pol(k2,112,54);leg(c,(HP[0]-2,HP[1]-3),an2,1,k=k2,pitch=20)
   a=90-v;k=pol(HP,a,62);an=pol(k,176,60);leg(c,HP,an,k=k,pitch=18);body(c);arm(c,SD,(k2[0]+8,k2[1]+8),sg=-1)
   gauge(c,HP,90,abs(v),-1 if v>0 else 1,r=88,L=128,lab='',txt=' ',tr=100);c.tx(c.at((421,218)),'水平＝0',z=14);n=round(v);X,Y=c.at((392,150));c.tx((X,Y),f'{"−" if n<0 else "+" if n>0 else ""}{abs(n)}',INK,34);c.tx((X,Y+30),'低於水平' if n<0 else '高於水平' if n>0 else ' ',z=15);view(c,'側面・躺在床尾');return c
-A=dict(j_sfl=sfl,j_sex=sex,j_sab=sab,j_sad=sad,j_sir=srot(1,70),j_ser=srot(-1,90),j_shb=shb,j_shd=shd,j_tfl=spine(1,12,47),j_tex=spine(-1,8,30),j_tlf=tlf,j_tro=tro,j_hfl=hfl,j_hex=hex_,j_hab=hside(1,42,-0),j_had=hside(-1,22,32),j_hir=hrot(1,38),j_her=hrot(-1,40),j_kfl=kfl,j_kex=kex,j_adf=adf,j_apf=apf,j_aiv=heel(1,30),j_aev=heel(-1,14),bs=bs,th=th)
+# 腕：側面看屈曲伸展，從上方看橈偏尺偏（右手掌心朝下，拇指在上面那側）
+def hand(c,w,a):
+  q=lambda l,d=0:pol(pol(w,a,l),a+90,d)
+  return q
+def wside(sg,V):
+  def f(u):
+    c=C(1.5,-110,-120);ground(c,330);v=V*rep(u);table(c,60,250,238,330);w=(266,222);c.limb((60,222),(150,222),30,28,SH);c.limb((140,222),w,25,16,SK)
+    a=90+sg*v;k=pol(w,a,34);c.limb(w,k,16,15,SK);f1=pol(k,a+(14 if sg>0 else 4),20);c.limb(k,f1,13,10,SK);c.limb(f1,pol(f1,a+(26 if sg>0 else 8),16),10,8,SK);t=pol(w,a,14);c.limb(t,pol(t,a+22,24),10,8,SKF)
+    gauge(c,w,90,v,sg,r=46,L=82,lr=98,tr=70);view(c,'側面・掌心朝下');return c
+  return f
+def wtop(sg,V):
+  def f(u):
+    c=C(1.5,-90,-150);v=V*rep(u);c.box(30,120,262,330,BED,6);w=(250,222);c.limb((40,222),(132,222),36,34,SH);c.limb((124,222),w,30,20,SK);a=90+sg*v
+    q=lambda l,d:pol(pol(w,a,l),a+90,d)
+    c.limb(q(12,-8),q(30,-22),11,10,SKF);c.limb(q(30,-22),q(46,-25),10,8,SKF)
+    c.poly([q(0,-10),q(36,-16),q(36,16),q(0,10)],SK)
+    for d,l in((-12.5,64),(-4.2,70),(4.2,66),(12.5,56)):c.limb(q(34,d),q(l,d*1.15),8.6,7,SK)
+    gauge(c,w,90,v,sg,r=82,L=98,lr=112,tr=104);c.tx(c.at((300,132)),'拇指側',z=14);c.tx(c.at((300,312)),'小指側',z=14);view(c,'從上方看・右手掌心朝下');return c
+  return f
+A=dict(j_wfl=wside(1,75),j_wex=wside(-1,65),j_wrd=wtop(-1,20),j_wud=wtop(1,30),j_sfl=sfl,j_sex=sex,j_sab=sab,j_sad=sad,j_sir=srot(1,70),j_ser=srot(-1,90),j_shb=shb,j_shd=shd,j_tfl=spine(1,12,47),j_tex=spine(-1,8,30),j_tlf=tlf,j_tro=tro,j_hfl=hfl,j_hex=hex_,j_hab=hside(1,42,-0),j_had=hside(-1,22,32),j_hir=hrot(1,38),j_her=hrot(-1,40),j_kfl=kfl,j_kex=kex,j_adf=adf,j_apf=apf,j_aiv=heel(1,30),j_aev=heel(-1,14),bs=bs,th=th)
