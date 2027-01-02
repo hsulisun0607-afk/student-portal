@@ -5,6 +5,15 @@ W,H,S=480,360,3
 BG='#eef3f1';SK='#e3a582';SKF='#c58763';SH='#f0532d';SHF='#c43f1f';PT='#23405c';PTF='#172b40';SHOE='#3c8591';HAIR='#33241d';EQ='#5b6770';EQL='#a9b4ba';CB='#20282d';HOT='#ffc21a';GR='#d5dfdb';INK='#172b40';BED='#b9c9cf'
 FT='/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
 SHOEF='#2a626c'
+# 圖上的字（Jacob 2027-01-02 09:09）：下面說明欄寫過的，圖片就不再寫；只留角度、0 度、數值、部位名稱、從哪個方向看
+DROP=set("""肩膀不聳起來|肩膀不跟著轉|上臂往側邊打開 90 度|前臂朝天花板|往腳的方向倒|往頭的方向倒（朝你）|手臂往地板的方向放|往另一側肩膀抱過去|腰靠椅背不動|屁股不離開椅子|大腿垂直地面|自己用力把腳背往上勾
+腳跟不離地|低於水平線|線＝膝下高度|腳跟點地|後膝碰到前腳跟後方|量兩拳距離|身體一直線，腰不下沉|伸直|手肘剛好碰膝蓋|大腿和地面平行|槓碰到胸口再推直|背保持平|手肘 90 度
+蹲下馬上跳|先蹲好|停住 2–3 秒|直接往上跳|一腳往前跨出|雙腳一起落地|馬上一起往上跳|過終點線才減速|每條線都要碰到|嗶聲響時，人要在黃色區裡（線旁邊 3 公尺）|往前走到最近的線，從那裡開始下一級|12 分鐘內盡量跑遠|時間到，停下來記距離|來回 6 趟，腳要碰線|看腳踝超過哪條線|手臂離開身體""".replace('\n','|').split('|'))
+SWAP={'跑 30 秒：A→B→C→B→A':'跑 30 秒','① 往一側 4.6 m':'① 4.6 m','② 折返 9.1 m':'② 9.1 m','③ 回中線 4.6 m':'③ 4.6 m'}
+def cut(t):return '' if t in DROP else SWAP.get(t,t)
+VIEW=('從頭頂看','從背後看','從上方看','只看小腿和腳','從腳跟這面看','右手') # 標題只留看圖猜不到的
+def vcut(t):
+  k=[w for w in VIEW if w in t];return '・'.join(k)
 class C:
   def __init__(s,k=1,ox=0,oy=0,bg=BG,size=None):
     w,h=size or(W,H);s.w,s.h=w,h
@@ -29,8 +38,14 @@ class C:
     x,y=s.p(q);rx*=s.k*S;ry*=s.k*S;s.d.ellipse([x-rx,y-ry,x+rx,y+ry],fill=c)
   def box(s,x0,y0,x1,y1,c,r=3):s.d.rounded_rectangle([*s.p((x0,y0)),*s.p((x1,y1))],r*S*s.k,fill=c)
   def poly(s,ps,c):s.d.polygon([s.p(q) for q in ps],fill=c)
-  def tx(s,q,t,c='#4c5a61',z=14,a='mm'):z=int(z*1.4) if z<17 else z;s.d.text((q[0]*S,q[1]*S),t,font=ImageFont.truetype(FT,z*S,index=3),fill=c,anchor=a,stroke_width=3*S if z>13 else 2*S,stroke_fill=BG)
-  def gx(s,q,t,c='#4c5a61',z=14,a='mm'):z=int(z*1.4) if z<17 else z;s.d.text((q[0]*S,q[1]*S),t,font=ImageFont.truetype(FT,z*S,index=3),fill=c,anchor=a) # 地面上的字，不描邊
+  def tx(s,q,t,c='#4c5a61',z=14,a='mm'):
+    t=cut(t)
+    if not t.strip():return
+    z=int(z*1.4) if z<17 else z;s.d.text((q[0]*S,q[1]*S),t,font=ImageFont.truetype(FT,z*S,index=3),fill=c,anchor=a,stroke_width=3*S if z>13 else 2*S,stroke_fill=BG)
+  def gx(s,q,t,c='#4c5a61',z=14,a='mm'):
+    t=cut(t)
+    if not t.strip():return
+    z=int(z*1.4) if z<17 else z;s.d.text((q[0]*S,q[1]*S),t,font=ImageFont.truetype(FT,z*S,index=3),fill=c,anchor=a) # 地面上的字，不描邊
   def at(s,q):x,y=s.p(q);return(x/S,y/S)
   def dash(s,a,b,w=2.2,c='#7b8a92',g=7):
     L=math.dist(a,b);n=max(1,int(L/g))
@@ -112,5 +127,5 @@ def gauge(c,o,a0,v,sg,r=44,L=92,lab='0 度',txt=None,lr=None,tr=None,mn=8): # mn
   c.dash(o,pol(o,a0,L));c.ln(o,pol(o,a1,L*.96),2.2,HOT);c.ci(o,4,HOT)
   if lab:c.tx(c.at(pol(o,a0,lr or L+16)),lab,z=14)
   if txt or v>=mn:c.tx(c.at(pol(o,(a0+a1)/2,tr or r+27)),txt or f'{round(v)}°',INK,24)
-def view(c,t):c.tx((14,24),t,z=15,a='lm')
+def view(c,t):c.tx((14,24),vcut(t),z=15,a='lm')
 def plate(c,q,r=26):c.ci(q,r,CB);c.ci(q,r*.72,EQ);c.ci(q,r*.28,EQL)
