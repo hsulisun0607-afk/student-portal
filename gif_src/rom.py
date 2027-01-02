@@ -152,10 +152,16 @@ def kex(u):
   c=C(1.28,-130,-67);ground(c);w=90*rep(u);v=90-w;table(c,112,331,249);far=pol((HP[0]+65,HP[1]-2),178,58);leg(c,(HP[0]+3,HP[1]-2),far,1,k=(HP[0]+65,HP[1]-2));k=(HP[0]+62,HP[1]+1);an=pol(k,90+v,60);leg(c,HP,an,k=k,pitch=v-82);body(c);sarm(c,SD,92,th=-1)
   gauge(c,k,180,w,-1,r=42,L=80,lab='',txt=f'{round(w)}°' if w>6 else ' ',tr=72);c.tx(c.at((k[0]-26,k[1]+74)),'0 度',z=14);c.tx((404,100),'伸直＝90',z=17) if w>85 else 0;view(c,'側面・仰臥，小腿懸在床尾外');return c
 # 踝
+def lowshoe(c,an,pitch): # 近看用的低筒鞋：腳踝露出來，鞋口避開小腿，勾腳、壓腳都不會卡到
+  a=math.radians(pitch);f=lambda x,y:(an[0]+x*math.cos(a)-y*math.sin(a),an[1]+x*math.sin(a)+y*math.cos(a))
+  c.ci(an,5,SK);c.limb(f(0,0),f(-3,4),10,10,SK);c.limb(f(0,0),f(8,4.5),10,8,SK)
+  c.blob([f(*q) for q in((-8.6,3),(-5,3.6),(-.5,5.4),(4,4),(7.5,.2),(10,.8),(15.5,3),(22.5,4.6),(25,7.8),(23.5,10.5),(-7.6,10.5),(-9,7))],SHOE,3)
+  c.ln(f(-6.6,10.3),f(22.8,10.3),3.2,'#ffffff')
+  for x,y in((10.6,1.9),(13.8,3.1)):c.ln(f(x,y),f(x-1.5,y+3),1.2,'#ffffff')
 def adf(u):
-  c=C(2.3,-640,-330);v=18*rep(u);c.box(100,240,352,250,BED,3);c.limb((270,228),(312,228),21,16,SK);c.flat((262,228),(297,228),24,21,PT);an=(372,228);shank(c,(312,228),an);foot(c,an,-90-v);gauge(c,an,0,v,-1,r=27,L=36,lab='',tr=42);c.tx(c.at((an[0]+9,an[1]-38)),'0 度',a='lm');view(c,'側面・仰臥，只看小腿和腳');c.tx((14,54),'自己用力把腳背往上勾',z=15,a='lm');return c
+  c=C(2.3,-640,-330);v=18*rep(u);c.box(100,240,352,250,BED,3);c.limb((270,228),(312,228),21,16,SK);c.flat((262,228),(297,228),24,21,PT);an=(372,228);shank(c,(312,228),an);lowshoe(c,an,-90-v);gauge(c,an,0,v,-1,r=27,L=36,lab='',tr=42);c.tx(c.at((an[0]+9,an[1]-38)),'0 度',a='lm');view(c,'側面・仰臥，只看小腿和腳');c.tx((14,54),'自己用力把腳背往上勾',z=15,a='lm');return c
 def apf(u):
-  c=C(2.3,-640,-330);v=48*rep(u);c.box(100,240,352,250,BED,3);c.limb((270,228),(312,228),21,16,SK);c.flat((262,228),(297,228),24,21,PT);an=(372,228);shank(c,(312,228),an);foot(c,an,-90+v);gauge(c,an,0,v,1,r=27,L=36,lab='',tr=40);c.tx(c.at((an[0]-9,an[1]-37)),'0 度',a='rm');view(c,'側面・仰臥，只看小腿和腳');return c
+  c=C(2.3,-640,-330);v=48*rep(u);c.box(100,240,352,250,BED,3);c.limb((270,228),(312,228),21,16,SK);c.flat((262,228),(297,228),24,21,PT);an=(372,228);shank(c,(312,228),an);lowshoe(c,an,-90+v);gauge(c,an,0,v,1,r=27,L=36,lab='',tr=40);c.tx(c.at((an[0]-9,an[1]-37)),'0 度',a='rm');view(c,'側面・仰臥，只看小腿和腳');return c
 def heel(sg,V):
   def f(u):
     c=C(1.5,-120,-60);v=V*rep(u);c.box(60,20,420,150,BED,6)
