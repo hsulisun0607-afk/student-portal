@@ -1,7 +1,7 @@
 import rom,act,base,os
 from PIL import Image
 from concurrent.futures import ProcessPoolExecutor as P
-SEC=dict(j_sir=4.5,j_ser=4.5,j_cro=4,j_sfl=4.5,j_sab=4.5,j_shd=4.5,mm=2,bs=4.2,rs=4,cmj=3.8,sj=4.2,dj=4.2,sp=3.8,pa=4.2,s300=13,ift=13,r12=9.5,hs=4) # 幾秒一輪，其他 3 秒；每秒 20 格
+SEC=dict(j_efl=4.5,j_eex=4.5,j_epr=4.5,j_esu=4.5,j_sir=4.5,j_ser=4.5,j_cro=4,j_sfl=4.5,j_sab=4.5,j_shd=4.5,mm=2,bs=4.2,rs=4,cmj=3.8,sj=4.2,dj=4.2,sp=3.8,pa=4.2,s300=13,ift=13,r12=9.5,hs=4) # 幾秒一輪，其他 3 秒；每秒 20 格
 A={**rom.A,**act.A}
 def go(k):
   f=A[k];ms=50 if k!='s300' else 60;N=int(SEC.get(k,3)*1000/ms)

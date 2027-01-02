@@ -269,23 +269,31 @@ def ctop(u): # 仰臥，從頭頂看（Jacob 2027-01-02 10:08 改躺姿，才能
   gauge(c,o,0,v,1,r=47,L=62,lr=72,tr=62,mn=12);view(c,'從頭頂看・仰臥');return c
 # 肘、前臂
 def efl(u):
-  c=C(1.28,-107,-67);ground(c);v=140*rep(u);lie(c);straight(c,1);straight(c);body(c);e=pol(SD,90,42);h=pol(e,90-v,34);arm(c,SD,h,el=e);ohand(c,h,90-v,th=-1,wide=.9);gauge(c,e,90,v,-1,r=50,L=80,lab='',tr=74);c.tx(c.at((e[0]+98,e[1]-14)),'0 度',z=14);view(c,'側面・仰臥');return c
+  c=C(1.28,-107,-67);ground(c);v=140*hold(u);lie(c);straight(c,1);straight(c);body(c);e=pol(SD,90,42);h=pol(e,90-v,34);arm(c,SD,h,el=e);ohand(c,h,90-v,th=-1,wide=.9);(aphone(c,e,90-v,1,18,5.5),minus(c,v,140,(330,70))) if v>139.5 else 0;gauge(c,e,90,v,-1,r=50,L=80,lab='',tr=74);c.tx(c.at((e[0]+98,e[1]-14)),'0 度',z=14);view(c,'側面・仰臥');return c
 def eex(u):
-  c=C(1.28,-107,-67);ground(c);v=90*rep(u);lie(c);straight(c,1);straight(c);body(c);o=(SD[0]+2,SD[1]-4);e=pol(o,92,42);h=pol(e,v,34);c.ci((e[0]-3,e[1]+12),7,EQL);arm(c,o,h,el=e);ohand(c,h,v,th=-1,wide=.9);gauge(c,e,0,v,1,r=52,L=76,lr=90,mn=36,tr=80);c.tx((404,100),'伸直＝90',z=17) if v>85 else 0;view(c,'側面・仰臥');return c
+  c=C(1.28,-107,-67);ground(c);v=90*hold(u);lie(c);straight(c,1);straight(c);body(c);o=(SD[0]+2,SD[1]-4);e=pol(o,92,42);h=pol(e,v,34);c.ci((e[0]-3,e[1]+12),7,EQL);arm(c,o,h,el=e);ohand(c,h,v,th=-1,wide=.9);(aphone(c,e,v,-1,18,5.5),minus(c,v,90,(330,64),90)) if v>89.5 else 0;gauge(c,e,0,v,1,r=52,L=76,lr=90,mn=36,tr=80);c.tx((404,100),'伸直＝90',z=17) if v>85 else 0;view(c,'側面・仰臥');return c
 def fsit(c,x,hy): # 正面坐在椅子上的腿
   c.box(x-48,hy+8,x+48,hy+19,EQ,4)
   for z in(-40,40):c.box(x+z-4,hy+18,x+z+4,314,EQ)
   for z in(-1,1):k=(x+z*19,hy+16);shank(c,k,(k[0],hy+108));fshoe(c,(k[0],hy+110));c.limb((x+z*11,hy+2),k,24,20,PT);c.ci((k[0],k[1]+5),8.6,SK)
 def esp(sg,V):
-  # 正面看：受測的是右手（畫面左邊），手握筆，筆尖朝上是 0
+  # 正面看：受測的是右手（畫面左邊），手指伸直朝著你，拇指朝上是 0。轉到底才放手機：旋前立在手背、旋後立在掌心（Jacob 2027-01-02 11:57）
   def f(u):
-    c=C(1.16,-52,-18);ground(c);v=V*rep(u);x,sy,hy=250,104,186;fsit(c,x,hy)
+    c=C(1.16,26,-18);ground(c);v=V*hold(u);x,sy,hy=250,104,186;fsit(c,x,hy)
     sarm(c,(x+24,sy+4),172);fbody(c,x,sy,hy);fhead(c,(x,sy-27));s=(x-24,sy+4);e=(x-33,sy+44);c.limb(s,e,15,13,SK);c.limb(s,mix(s,e,.55),17.5,15.5,SHF)
-    # 拳頭朝著你：四根手指疊著、拇指壓在上面，中間握筆
-    c.ci(e,8.2,SK)
-    a=sg*v;q=lambda l,d:pol(pol(e,a,l*.72),a+90,d*.72);c.ln(q(-32,0),q(50,0),3,'#b8864b');c.blob([q(-13,-9),q(13,-9),q(13,9),q(-13,9)],SKF,2)
-    for i in range(4):c.limb(q(8.6-i*5.8,-6*sg*-1),q(8.6-i*5.8,5.5*sg*-1),4,3.7,SK)
-    c.limb(q(11,-7*sg*-1),q(13.5,4*sg*-1),3.9,3.3,SK);c.ln(q(14,0),q(50,0),3,'#b8864b')
-    gauge(c,e,0,v,sg,r=50,L=62,lab='',txt=' ',tr=72);X,Y=c.at(e);c.tx((X-76,Y-40),f'{round(v)}°',INK,30);c.tx((X,Y-92),'0 度',z=14);view(c,'正面・握一支筆');return c
+    a=sg*v;top=v>V-.5;Q,R=(94,222),80
+    X,Y=c.at(e);c.d.line([(X*S,Y*S),((Q[0]+R-2)*S,(Q[1]-8)*S)],fill=EQL,width=3*S)
+    def hand1(c): # 從指尖看手掌：四根手指並排、拇指在一側
+      q=lambda l,d:pol(pol(e,a,l),a+90,d)
+      c.ci(e,6.6,SKF);c.limb(q(8,0),q(-8,0),9.8,8.8,SKF);c.limb(q(4,3.5),q(12.5,6.5),6.6,5.4,SKF)
+      for l,r in((9,4),(3.2,4.3),(-2.8,4.2),(-8.4,3.6)):c.ci(q(l,-.3),r,SKF);c.ci(q(l,-.3),r-.5,SK)
+      c.ci(q(12.5,6.5),3.2,SK)
+      if top:phone(c,pol(e,a-90*sg,-9.5),a-90*sg)
+    hand1(c)
+    k=2.9;z=C(k,Q[0]-k*e[0],Q[1]+20-k*e[1],bg='#ffffff');hand1(z)
+    m=Image.new('L',c.im.size,0);ImageDraw.Draw(m).ellipse([(Q[0]-R)*S,(Q[1]-R)*S,(Q[0]+R)*S,(Q[1]+R)*S],fill=255);c.im.paste(z.im,(0,0),m);c.d.ellipse([(Q[0]-R)*S,(Q[1]-R)*S,(Q[0]+R)*S,(Q[1]+R)*S],outline=EQL,width=4*S)
+    c.tx((Q[0],Q[1]+R+18),'指尖朝你',z=14)
+    if top:minus(c,v,V,(Q[0]-8,46),90)
+    gauge(c,e,0,v,sg,r=50,L=62,lab='',txt=' ',tr=72);X,Y=c.at(e);c.tx((X-104,Y-62),f'{round(v)}°',INK,30);c.tx((X,Y-92),'0 度',z=14);view(c,'正面');return c
   return f
 A=dict(j_efl=efl,j_eex=eex,j_epr=esp(1,80),j_esu=esp(-1,80),j_cfl=cside(1,45),j_cex=cside(-1,55),j_clf=cfront,j_cro=ctop,j_wfl=wside(1,75),j_wex=wside(-1,65),j_wrd=wtop(-1,20),j_wud=wtop(1,30),j_sfl=sfl,j_sex=sex,j_sab=sab,j_sad=sad,j_sir=srot(1,70),j_ser=srot(-1,80),j_shb=shb,j_shd=shd,j_tfl=spine(1,35),j_tex=spine(-1,22),j_tlf=tlf,j_tro=tro,j_hfl=hfl,j_hex=hex_,j_hab=hside(1,42,-0),j_had=hside(-1,22,32),j_hir=hrot(1,38),j_her=hrot(-1,40),j_kfl=kfl,j_kex=kex,j_adf=adf,j_apf=apf,j_aiv=heel(1,30),j_aev=heel(-1,14),bs=bs,th=th)
