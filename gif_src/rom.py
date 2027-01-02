@@ -248,9 +248,16 @@ def cfront(u):
   for e in(-5,5):c.ci(pol(pol(h,v+90,e),v+180,3),1.6,HAIR)
   phone(c,h,v)
   gauge(c,b,0,v,1,r=61,L=73,lab='',txt=f'{round(v)}°' if v>6 else ' ',tr=80);c.tx(c.at((x-38,b[1]-60)),'0 度',z=14);view(c,'正面・坐姿');c.tx((464,24),'肩膀不聳起來',z=15,a='rm');return c
-def ctop(u):
-  c=C(1.7,-168,-190);v=70*rep(u);o=(240,232);c.box(182,255,298,266,EQ,4);c.limb((196,238),(284,238),40,40,SH);c.ci(pol(o,v,25),5,SK);c.ci(o,25,SK);X,Y=c.p(o);r=25*c.k*S;c.d.pieslice([X-r,Y-r,X+r,Y+r],v-90+52,v-90+308,fill=HAIR);c.ci(o,17,HAIR)
-  gauge(c,o,0,v,1,r=46,L=70,lr=80,tr=66,mn=30);view(c,'從頭頂看・坐姿');c.tx((464,24),'肩膀不跟著轉',z=15,a='rm');return c
+def ctop(u): # 仰臥，從頭頂看（Jacob 2027-01-02 10:08 改躺姿，才能用水平儀量）
+  c=C(1.75,-180,-166);ground(c,344);v=70*hold(u);X,Y=240,232
+  c.box(X-84,Y+25,X+84,Y+36,BED,5)
+  for x in(X-68,X+68):c.box(x-4,Y+34,x+4,360,EQ)
+  for z in(-1,1):c.limb((X+z*46,Y+13),(X+z*50,Y+17),19,15,SHF)
+  c.blob([(X-50,Y-2),(X-34,Y-17),(X-12,Y-24),(X+12,Y-24),(X+34,Y-17),(X+50,Y-2),(X+48,Y+17),(X+28,Y+25),(X-28,Y+25),(X-48,Y+17)],SH,2);c.ln((X,Y-20),(X,Y-12),1.6,SHF)
+  o=(X,Y+5);R=lambda x,y:pol(pol(o,v,-y),v+90,x) # 頭跟著轉，x 往右、y 往下（還沒轉時）
+  for z in(-1,1):c.ci(R(z*19,1),3.4,SKF)
+  c.ci(o,19,SK);c.ci(R(0,-19),3.7,SK);c.blob([R(*q) for q in((-18.5,-4),(-10,-11),(0,-13),(10,-11),(18.5,-4),(19.5,8),(10,19.5),(-10,19.5),(-19.5,8))],HAIR,2)
+  phone(c,pol(o,v-90,22),v+90);gauge(c,o,0,v,1,r=47,L=62,lr=72,tr=62,mn=12);view(c,'從頭頂看・仰臥');return c
 # 肘、前臂
 def efl(u):
   c=C(1.28,-107,-67);ground(c);v=140*rep(u);lie(c);straight(c,1);straight(c);body(c);e=pol(SD,90,42);h=pol(e,90-v,34);arm(c,SD,h,el=e);ohand(c,h,90-v,th=-1,wide=.9);gauge(c,e,90,v,-1,r=50,L=80,lab='',tr=74);c.tx(c.at((e[0]+98,e[1]-14)),'0 度',z=14);view(c,'側面・仰臥');return c
