@@ -218,15 +218,18 @@ def wtop(sg,V):
     gauge(c,w,90,v,sg,r=82,L=98,lr=112,tr=104);c.tx(c.at((300,132)),'拇指側',z=14);c.tx(c.at((300,312)),'小指側',z=14);view(c,'從上方看・右手掌心朝下');return c
   return f
 # 頸椎
+def phone(c,h,a): # 手機側邊貼在頭頂，螢幕朝你（Jacob 2027-01-02 09:37：頸椎屈曲、伸展、側屈要畫）
+  q=lambda x,y:pol(pol(h,a,14+y),a+90,x)
+  c.poly([q(-15.5,1.5),q(-14,0),q(14,0),q(15.5,1.5),q(15.5,14.5),q(14,16),q(-14,16),q(-15.5,14.5)],INK);c.poly([q(-12.6,2),q(12.6,2),q(12.6,14),q(-12.6,14)],'#dfe8ea');c.ln(q(14,7),q(14,9),.9,'#8d999f')
 def cside(sg,V):
   def f(u):
     c=C(1.14,-6,-36);ground(c,314);v=V*rep(u);hip=(196,246);c.box(170,258,236,269,EQ,4);c.box(170,152,180,266,EQ,3);[c.box(z-4,266,z+4,314,EQ) for z in(177,229)];sh=(194,162);b=(194,150);hd=pol(b,sg*v,25)
     leg(c,hip,(260,303),k=(258,247));torso(c,hip,sh,pol(sh,0,33));c.ci((194,133),17,BG);c.ci(pol(sh,0,29),20.5,BG);c.box(170,152,180,200,EQ,3)
-    c.limb((194,150),mix(b,hd,.6),12,11,SKF);c.limb((194,164),(194,166),30,30,SH);head(c,b,hd);arm(c,sh,(226,226),el=(192,204))
-    gauge(c,b,0,v,sg,r=63,L=78,lab='',txt=f'{round(v)}°' if v>6 else ' ',tr=86);c.tx(c.at((b[0]+(-34 if sg>0 else 34),b[1]-66)),'0 度',z=14);view(c,'側面・坐姿');return c
+    c.limb((194,150),mix(b,hd,.6),12,11,SKF);c.limb((194,164),(194,166),30,30,SH);head(c,b,hd);phone(c,hd,sg*v);arm(c,sh,(226,226),el=(192,204))
+    gauge(c,b,0,v,sg,r=63,L=78,lab='',txt=f'{round(v)}°' if v>6 else ' ',tr=86);c.tx(c.at((b[0]+(-39 if sg>0 else 39),b[1]-66)),'0 度',z=14);view(c,'側面・坐姿');return c
   return f
 def cfront(u):
-  c=C(1.14,-34,-3);ground(c);v=40*rep(u);x,sy,hy=240,104,186;fsit(c,x,hy);sarm(c,(x-24,sy+4),188,th=-1);sarm(c,(x+24,sy+4),172);b=(x,sy-3);q=b
+  c=C(1.14,-34,-3);ground(c);v=40*rep(u);x,sy,hy=240,104,186;c.box(x-41,sy-5,x+41,hy+14,EQ,7);fsit(c,x,hy);sarm(c,(x-24,sy+4),188,th=-1);sarm(c,(x+24,sy+4),172);b=(x,sy-3);q=b
   N=[(x,sy+6),b]
   for i in range(1,5):q=pol(q,v*i/4,1.9);N.append(q)
   h=pol(q,v,15.5);N.append(pol(q,v,6))
@@ -234,9 +237,10 @@ def cfront(u):
   c.poly([(x-25,sy),(x+25,sy),(x+17,hy-8),(x-17,hy-8)],SH);c.limb((x-20,sy+3),(x+20,sy+3),14,14,SH);c.limb((x-11,hy-2),(x+11,hy-2),20,20,PT)
   c.ci(h,15,SK);X,Y=c.p(h);r=16*c.k*S;c.d.pieslice([X-r,Y-r,X+r,Y+r],185+v,355+v,fill=HAIR)
   for e in(-5,5):c.ci(pol(pol(h,v+90,e),v+180,3),1.6,HAIR)
-  gauge(c,b,0,v,1,r=58,L=70,lab='',txt=f'{round(v)}°' if v>6 else ' ',tr=80);c.tx(c.at((x-32,b[1]-58)),'0 度',z=14);view(c,'正面・坐姿');c.tx((464,24),'肩膀不聳起來',z=15,a='rm');return c
+  phone(c,h,v)
+  gauge(c,b,0,v,1,r=61,L=73,lab='',txt=f'{round(v)}°' if v>6 else ' ',tr=80);c.tx(c.at((x-38,b[1]-60)),'0 度',z=14);view(c,'正面・坐姿');c.tx((464,24),'肩膀不聳起來',z=15,a='rm');return c
 def ctop(u):
-  c=C(1.7,-168,-190);v=70*rep(u);o=(240,232);c.limb((196,238),(284,238),40,40,SH);c.ci(pol(o,v,25),5,SK);c.ci(o,25,SK);X,Y=c.p(o);r=25*c.k*S;c.d.pieslice([X-r,Y-r,X+r,Y+r],v-90+52,v-90+308,fill=HAIR);c.ci(o,17,HAIR)
+  c=C(1.7,-168,-190);v=70*rep(u);o=(240,232);c.box(182,255,298,266,EQ,4);c.limb((196,238),(284,238),40,40,SH);c.ci(pol(o,v,25),5,SK);c.ci(o,25,SK);X,Y=c.p(o);r=25*c.k*S;c.d.pieslice([X-r,Y-r,X+r,Y+r],v-90+52,v-90+308,fill=HAIR);c.ci(o,17,HAIR)
   gauge(c,o,0,v,1,r=46,L=70,lr=80,tr=66,mn=30);view(c,'從頭頂看・坐姿');c.tx((464,24),'肩膀不跟著轉',z=15,a='rm');return c
 # 肘、前臂
 def efl(u):
