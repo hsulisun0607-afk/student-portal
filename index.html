@@ -96,14 +96,14 @@ button{min-height:52px;padding:0 20px;border:1px solid var(--line);border-radius
 <section><h2>還有什麼想讓教練知道？</h2><label class="f">想說的話<textarea id="note" rows="2"></textarea></label></section>
 <p class="note" id="signed" hidden></p>
 <section id="cons"><h2>個人資料同意</h2>
-<div class="note"><ul><li><b>誰在蒐集：</b>許禮舜 教練</li><li><b>用途：</b>安排你的檢測、課表和訓練安全，不作其他用途</li><li><b>內容：</b>你在這份表填的資料，包含健康與傷病史</li><li><b>怎麼使用：</b>存在這個網站的雲端資料庫（Supabase，機房在日本東京），只有你和教練看得到，不提供給其他人</li><li><b>保存多久：</b>訓練期間，到結束訓練後 1 年</li><li><b>你的權利：</b>可以隨時要求查看、複製、更正、停止使用或刪除，直接跟教練說</li><li><b>不想提供：</b>可以不填，但教練可能無法安全地幫你安排訓練</li></ul></div>
-<label class="ck"><input type="checkbox" id="ok"><span>我已閱讀以上內容，同意教練蒐集和使用我的資料，包含健康與傷病<span class=nw>資料 <b class="rq">*</b></span></span></label>
+<div class="note"><ul><li><b>誰在蒐集：</b>許禮舜 教練。</li><li><b>用途：</b>安排你的檢測、課表和訓練安全，不作其他用途。</li><li><b>內容：</b>你在這份表填的資料，包含健康與傷病史。</li><li><b>怎麼使用：</b>存在這個網站的雲端資料庫（Supabase，機房在日本東京），只有你和教練看得到，不提供給其他人。</li><li><b>保存多久：</b>訓練期間，到結束訓練後 1 年。</li><li><b>你的權利：</b>可以隨時要求查看、複製、更正、停止使用或刪除，直接跟教練說。</li><li><b>不想提供：</b>可以不填，但教練可能無法安全地幫你安排訓練。</li></ul></div>
+<label class="ck"><input type="checkbox" id="ok"><span>我已閱讀以上內容，同意教練蒐集和使用我的資料，包含健康與傷病資<span class=nw>料。 <b class="rq">*</b></span></span></label>
 <label class="f"><span>同意人簽名（打字即可，後續會提供紙本同意書供親筆簽<span class=nw>名） <b class="rq">*</b></span></span><input id="sign"></label>
 <label class="f">家長或監護人姓名（未滿 18 歲必填）<input id="parent"></label></section>
 <p id="err" role="alert" hidden></p>
 <button class="go" id="go">送出</button><button type="button" id="cancel" hidden>取消修改</button></form>
 </div>
-<script src="supabase.js"></script><script src="shared.js?v=7e12a4a5"></script>
+<script src="supabase.js"></script><script src="shared.js?v=7e84e58c"></script>
 <script>{
 const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
@@ -234,4 +234,17 @@ async function preview(){const w=n=>{const d=new Date();d.setDate(d.getDate()-7*
   if(me.profile.name&&me.profile.consent)show();else edit()}
  catch{msg('現在讀不到資料。請確認網路，再重新打開這一頁；如果一直這樣，請告訴教練。')}})();
 
-}</script><script>(()=>{const V='7e12a4a5';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='7e84e58c';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script><style>#ptr{position:fixed;left:50%;top:0;z-index:19;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#1b1714;border:1px solid #ff9d52;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(-60px)}#ptr.back{transition:transform .25s,opacity .25s}#ptr svg{width:22px;height:22px}#ptr.go svg{animation:ptr .8s linear infinite}@keyframes ptr{to{transform:rotate(1turn)}}</style>
+<script>/* 往下拉重新整理（Jacob 2027-01-02 10:00）：只在 iPhone 主畫面圖示打開時用，Safari 和 Android 本來就有。填表中、開著視窗、進場動畫時不動；重新整理後回到原本的分頁 */
+(()=>{const K='ptr-tab',tabs=()=>[...document.querySelectorAll('[role=tab],#tabs [data-t]')],key=b=>b.id||b.dataset.t;
+ try{const k=sessionStorage.getItem(K);if(k){sessionStorage.removeItem(K);let n=0;const t=setInterval(()=>{const b=tabs().find(x=>key(x)===k&&x.offsetParent);if(b){if(b.getAttribute('aria-selected')!=='true')b.click();clearInterval(t)}else if(++n>60)clearInterval(t)},150)}}catch{}
+ if(navigator.standalone!==true)return;
+ const el=document.createElement('div');el.id='ptr';el.setAttribute('role','status');el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#ff9d52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/></svg>';document.body.append(el);
+ const ic=el.firstChild,MAX=96,OK=62;let y0=null,x0=0,d=0,on=false,go=false;
+ const busy=()=>{const f=document.getElementById('fm');return go||document.querySelector('dialog[open]')||document.getElementById('intro')||(f&&f.offsetParent)};
+ const top=()=>document.querySelector('header')?.getBoundingClientRect().bottom||0,draw=()=>{el.style.transform=`translateY(${top()-50+d}px)`;el.style.opacity=Math.min(1,d/40);ic.style.transform=go?'':`rotate(${d*3}deg)`};
+ const back=()=>{el.classList.add('back');el.style.opacity=0;el.style.transform=`translateY(${top()-60}px)`;y0=null;on=false;d=0};
+ document.addEventListener('touchstart',e=>{y0=null;on=false;if(e.touches.length!==1||scrollY>0||busy()||e.target.closest('input,textarea,select'))return;y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});
+ document.addEventListener('touchmove',e=>{if(y0===null)return;const t=e.touches[0],dy=t.clientY-y0,dx=t.clientX-x0;if(e.touches.length>1)return back();if(!on){if(Math.abs(dx)>Math.abs(dy)||dy<0||scrollY>0){if(Math.hypot(dx,dy)>6)y0=null;return}if(dy<6)return;on=true;el.classList.remove('back')}if(e.cancelable)e.preventDefault();d=Math.max(0,Math.min(MAX,dy*.5));draw()},{passive:false});
+ const end=()=>{if(y0===null||!on){y0=null;return}if(d<OK||busy())return back();go=true;on=false;d=OK;el.classList.add('back','go');draw();el.setAttribute('aria-label','重新整理中');try{const b=tabs().find(x=>x.getAttribute('aria-selected')==='true'&&x.offsetParent);if(b)sessionStorage.setItem(K,key(b))}catch{}setTimeout(()=>location.reload(),350)};
+ document.addEventListener('touchend',end);document.addEventListener('touchcancel',()=>{if(y0!==null)back()})})()</script></body></html>
