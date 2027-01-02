@@ -313,11 +313,19 @@ def esp(sg,V):
     sarm(c,(x+24,sy+4),172);fbody(c,x,sy,hy);fhead(c,(x,sy-27));s=(x-24,sy+4);e=(x-33,sy+44);c.limb(s,e,15,13,SK);c.limb(s,mix(s,e,.55),17.5,15.5,SHF)
     a=sg*v;Q,R=(94,222),80
     X,Y=c.at(e);c.d.line([(X*S,Y*S),((Q[0]+R-2)*S,(Q[1]-8)*S)],fill=EQL,width=3*S)
-    def hand1(c): # 從正前方看握住手機的右手：手機直立，手指繞過螢幕下半部（Jacob 2027-01-02 19:30）
-      q=lambda l,d:pol(pol(e,a,l),a+90,d)
-      c.limb(q(8,-6),q(-9,-6),12,11,SKF);fphone(c,q(9,0),a,1.12)
-      for l,x in((-9.4,6.2),(-4.2,7.6),(1.1,8),(6.3,7.2)):c.limb(q(l,-9),q(l,x),5.6,5,SKF);c.limb(q(l,-9),q(l,x),4.6,4,SK)
-      c.limb(q(8,-10),q(12.4,-3),6.4,5.4,SKF);c.limb(q(8,-10),q(12.4,-3),5.4,4.4,SK)
+    def hand1(c): # 從正前方看握住手機的右手：手背在左邊，手指往右包過螢幕，大拇指橫過食指上方（Jacob 2027-01-02 19:30、19:49 重畫）
+      q=lambda l,d:pol(pol(e,a,l),a+90,d);NL='#f6d3bb'
+      c.blob([q(*z) for z in((11,-9),(8,-12.4),(0,-13),(-8,-12),(-13.5,-8),(-13.5,2),(-8,6),(8,6),(12,0))],SKF,3) # 手掌在手機後面
+      fphone(c,q(10,0),a,1.12)
+      F=((-10.6,4.9,-10.4,4.6,-1.1),(-5.9,5.5,-11.6,7.0,-.7),(-.6,5.9,-12,8.2,-.3),(4.9,5.8,-11.4,7.2,.1)) # 小指到食指：高度、粗細、指節、指尖、往下斜
+      for l,w,x0,x1,t in F:
+        m=(x0+x1)/2-1;c.limb(q(l,x0),q(l+.5,m),w+1.1,w+.7,SKF);c.limb(q(l+.5,m),q(l+t,x1),w+.7,w-.3,SKF)
+      c.blob([q(*z) for z in((9.5,-8.5),(7,-13.2),(0,-14),(-7,-13.2),(-12,-10),(-9,-7.5),(0,-8.5),(7,-7))],SK,3)
+      for l,w,x0,x1,t in F:
+        m=(x0+x1)/2-1;c.limb(q(l,x0),q(l+.5,m),w,w-.3,SK);c.limb(q(l+.5,m),q(l+t,x1),w-.3,w-1.2,SK);c.limb(q(l+t*.95,x1-.9),q(l+t,x1+.3),w-3,w-3.2,NL)
+      for o,z in((1.1,SKF),(0,SK)):
+        c.limb(q(6.6,-10.6),q(11.4,-6.2),7.4+o,6.6+o,z);c.limb(q(11.4,-6.2),q(12.2,2.6),6.6+o,5+o,z)
+      c.limb(q(6.2,-10.8),q(9.6,-8),7,6.4,SK);c.limb(q(12.3,1.1),q(12.4,2.9),3,2.7,NL)
     hand1(c)
     k=2.3;z=C(k,Q[0]-k*e[0],Q[1]+14-k*e[1],bg='#ffffff');hand1(z)
     m=Image.new('L',c.im.size,0);ImageDraw.Draw(m).ellipse([(Q[0]-R)*S,(Q[1]-R)*S,(Q[0]+R)*S,(Q[1]+R)*S],fill=255);c.im.paste(z.im,(0,0),m);c.d.ellipse([(Q[0]-R)*S,(Q[1]-R)*S,(Q[0]+R)*S,(Q[1]+R)*S],outline=EQL,width=4*S)
