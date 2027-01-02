@@ -149,7 +149,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizin
 <label class="f" id="limitL" hidden><span>請簡單描述醫囑</span><input id="limit" placeholder="例如：手術後 3 個月內不能跑跳" maxlength="120"></label></section>
 <section><h2>還有什麼想讓教練知道？</h2><label class="f">想說的話<textarea id="note" rows="2"></textarea></label></section>
 </div><section id="coachOnly"></section><div class="btns sbar"><button type="button" class="bad" id="sdel" data-a="del" style="margin-inline-end:auto">刪除</button><button type="button" data-a="sclose">取消</button><button class="go" id="ssv">儲存</button></div></form></dialog><div id="toast" role="status" hidden></div>
-<script src="supabase.js"></script><script src="shared.js?v=d1dbf29b"></script><script src="coach.js?v=d1dbf29b"></script>
+<script src="supabase.js"></script><script src="shared.js?v=6bc42449"></script><script src="coach.js?v=6bc42449"></script>
 <script>const INTAKE=(()=>{const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
 symptoms:['胸口、脖子、下巴或手臂會痛或悶','休息、躺著或輕鬆活動就會喘，或特別累','頭暈或昏倒過','腳踝水腫','心跳很快或不規則','走路時小腿痛，休息就好',NONE],
@@ -363,7 +363,7 @@ const TIP={mm:['姿勢：面對機器站直，手臂伸直，大手臂不要碰�
  j_wrd:['姿勢：坐姿，前臂平放桌上、掌心朝下。','0 度：中指和前臂中線成一直線。','怎麼算：手掌往拇指那側偏的角度。前臂跟著動就停。'],
  j_wud:['姿勢：坐姿，前臂平放桌上、掌心朝下。','0 度：中指和前臂中線成一直線。','怎麼算：手掌往小指那側偏的角度。前臂跟著動就停。'],
  j_shb:['姿勢：仰臥，手臂往側邊平舉，像「大」字，肩膀靠近床邊。','工具：手機裡的水平儀。','手機放：長邊貼著上臂，螢幕朝教練（站在頭的上方）。','0 度：手臂和床面一樣高。','怎麼算：手臂往地板的方向放，手機顯示幾度就記幾度。','何時停：背開始離開床面就停。'],
- j_shd:['姿勢：仰臥，手臂往側邊平舉，像「大」字，手肘彎曲。','工具：手機裡的水平儀。','手機放：手臂先往另一側肩膀抱到底，再把手機長邊貼著上臂，螢幕朝教練（站在頭的上方）。','0 度：手臂平放在側邊。','怎麼算：180 減手機的度數。例如手機顯示 55，就是 125。','何時停：背開始離開床面就停。'],
+ j_shd:['姿勢：仰臥，手臂往側邊平舉，像「大」字，手肘彎曲。','工具：手機裡的水平儀。','手機放：手臂先往另一側肩膀抱到底，再把手機長邊貼著上臂外側，螢幕朝教練（站在頭的上方）。','0 度：手臂平放在側邊。','怎麼算：180 減手機的度數。例如手機顯示 55，就是 125。','何時停：背開始離開床面就停。'],
  j_tfl:['姿勢：坐在矮椅背的椅子，腰貼著椅背，雙手抱胸。','工具：手機裡的水平儀。','手機放：上背，兩邊肩胛骨中間偏上。側邊貼著背，螢幕朝教練（站在側面）。','0 度：坐直時歸零。','怎麼算：上背往前捲到底，手機顯示幾度就記幾度。','何時停：腰離開椅背之前就停，不然腰的動作也會算進去。'],
  j_tex:['姿勢：坐在矮椅背的椅子，腰貼著椅背，雙手抱胸。','工具：手機裡的水平儀。','手機放：上背，兩邊肩胛骨中間偏上。側邊貼著背，螢幕朝教練（站在側面）。','0 度：坐直時歸零。','怎麼算：上背往後伸到底，手機顯示幾度就記幾度。','何時停：屁股往前滑，或腰往前挺，就停。'],
  j_tlf:['姿勢：坐姿，雙手抱胸，屁股不離開椅子。','工具：手機裡的水平儀。','手機放：上背，兩邊肩胛骨中間偏上，平貼著背，螢幕朝教練（站在後面）。不放頭頂，因為脖子歪也會算進去。','0 度：坐直時歸零。','怎麼算：往側邊彎到底，手機顯示幾度就記幾度。','何時停：另一邊屁股離開椅子就停。'],
@@ -702,4 +702,4 @@ async function start(d){d=d||{};if(d.q)$('q').value=d.q;if(d.tab)tab=d.tab;if(d.
   ()=>{clearTimeout(late);$('msg').hidden=false;$('msg').textContent='讀取中斷了，請重新打開這一頁。'})}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,fs:$('fs').value,tab,F,v:F?vals():null}));
 hot?.ready?hot.ready(start):start(hot?.data);
-}</script><script>(()=>{const V='d1dbf29b';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='6bc42449';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
