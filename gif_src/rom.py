@@ -24,8 +24,8 @@ def mark(c,v,V,q): # 用網站量：起始姿勢歸零、做到底記錄（Jacob
   if t:c.tx(q,t,HOT if 0 else INK,26)
   return True
 def sfl(u):
-  c=C(1.28,-107,-67);ground(c);v=170*hold2(u);lie(c);bent(c);body(c);sarm(c,SD,90-v,th=-1)
-  if mark(c,v,170,(330,70)):fphone(c,pol(SD,90-v,27),90-v)
+  c=C(1.28,-107,-67);ground(c);v=165*hold2(u);lie(c);bent(c);body(c);sarm(c,SD,90-v,th=-1)
+  if mark(c,v,165,(330,70)):aphone(c,SD,90-v,-1,31,8) # 二頭肌上
   gauge(c,SD,90,v,-1,r=52,L=96);view(c,'側面・仰臥');return c
 def sex(u):
   c=C(1.28,-107,-67);ground(c);v=55*hold2(u);lie(c,x1=384);pleg(c,91.5);body(c,1);sarm(c,SD,90-v);aphone(c,SD,90-v,-1,30) if mark(c,v,55,(330,70)) else 0;gauge(c,SD,90,v,-1,r=58,L=96,mn=27);view(c,'側面・俯臥');return c
@@ -35,8 +35,8 @@ def bedtop(c,x=240,w=150):c.box(x-w/2,14,x+w/2,352,BED,10)
 def fig(c,x,sy,hy,legs=(0,1),feet=None,back=0):
   front(c,x,hy,feet or((x-15,hy+120),(x+15,hy+120)),legs);fbody(c,x,sy,hy);fhead(c,(x,sy-27),back)
 def sab(u):
-  c=C(1,0,0);ground(c);v=170*hold2(u);x,sy,hy=240,112,194;sarm(c,(x-24,sy+4),186,th=-1);fig(c,x,sy,hy,feet=((x-17,302),(x+17,302)));o=(x+24,sy+4);sarm(c,o,180-v,th=-1)
-  if mark(c,v,170,(384,60)):fphone(c,pol(o,180-v,27),180-v)
+  c=C(1,0,0);ground(c);v=150*hold2(u);x,sy,hy=240,112,194;sarm(c,(x-24,sy+4),186,th=-1);fig(c,x,sy,hy,feet=((x-17,302),(x+17,302)));o=(x+24,sy+4);sarm(c,o,180-v,th=-1)
+  if mark(c,v,150,(384,60)):aphone(c,o,180-v,-1,36,7) # 上臂外側
   gauge(c,o,180,v,-1,r=50,L=92,lab='');c.tx((x+46,sy+96),'0 度',a='lm');view(c,'正面・站姿');return c
 def sad(u):
   c=C(1,0,0);ground(c);v=42*hold2(u);x,sy,hy=240,108,190;sarm(c,(x-24,sy+4),186,th=-1);fig(c,x,sy,hy,feet=((x-17,298),(x+17,298)));o=(x+24,sy+4);sarm(c,o,180+v);aphone(c,o,180+v,-1,26) if mark(c,v,42,(384,70)) else 0;gauge(c,o,180,v,1,r=62,L=104,lab='');c.tx((x+50,sy+106),'0 度',a='lm');view(c,'正面・站姿');return c
@@ -80,7 +80,7 @@ def shb(u):
   c=C(1.25,-20,-66);ground(c,330);v=32*hold2(u);cx=184;Y=222;o=(cx+42,Y+4);cross(c,cx,Y);sarm(c,o,90+v,th=0);c.limb(o,pol(o,90+v,20),19,17,SHF);aphone(c,o,90+v,-1,26) if mark(c,v,32,(380,68)) else 0;crown(c,cx,Y);gauge(c,o,90,v,1,r=60,L=108,lr=124,tr=92);view(c,'從頭頂看・仰臥');c.tx((464,24),'手臂往地板的方向放',z=15,a='rm');return c
 def shd(u):
   c=C(1.25,-20,-66);ground(c,330);v=125*hold2(u);cx=184;Y=222;o=(cx+42,Y+2);cross(c,cx,Y);z=90-v;e=pol(o,z,42);h=pol(e,-v,34);c.limb(e,h,12.5,9,SK);ohand(c,h,-v,th=0);c.limb(o,e,17,13,SK);c.limb(o,mix(o,e,.55),20,17,SHF);crown(c,cx,Y)
-  if mark(c,v,125,(380,68)):fphone(c,pol(o,z,23),z)
+  if mark(c,v,125,(380,68)):aphone(c,o,z,1,24,9) # 上臂外側
   gauge(c,o,90,v,-1,r=60,L=100,lr=118,tr=88);view(c,'從頭頂看・仰臥');c.tx((464,24),'往另一側肩膀抱過去',z=15,a='rm');return c
 # 胸椎
 def chain(base,a12,a1,l=14):
@@ -151,17 +151,30 @@ def hfl(u):
   c=C(1.28,-112,-67);ground(c);v=118*hold2(u);lie(c);straight(c,1);a=90-v;k=pol(HP,a,62);an=pol(k,a+v*1.02,60);leg(c,HP,an,k=k,pitch=-82+v*.02+ (v>20)*0);body(c);sarm(c,SD,92,th=-1);aphone(c,HP,a,-1,44,10) if mark(c,v,118,(404,58)) else 0;gauge(c,HP,90,v,-1,r=52,L=92,lab='',txt=' ');c.tx((404,110),f'{round(v)}°',INK,34);c.tx(c.at((396,206)),'0 度');view(c,'側面・仰臥');return c
 def hex_(u):
   c=C(1.28,-112,-67);ground(c);v=20*hold2(u);lie(c,x1=384);pleg(c,91.5,far=1);pleg(c,90-v);prone(c);aphone(c,HP,90-v,-1,44,10) if mark(c,v,20,(300,70)) else 0;gauge(c,HP,90,v,-1,r=92,L=130,lab='0 度',lr=158,tr=112);view(c,'側面・俯臥');return c
-def bleg(c,h,a,far=0): # 從背後看的直腿：腳尖朝另一面，看到腳跟
-  k=pol(h,a,62);an=pol(k,a,58);shank(c,k,an,far);c.limb(pol(an,a,2),pol(an,a,11),11,13.5,SHOEF if far else SHOE);e=pol(an,a,17);c.ln(pol(e,a+90,-5.5),pol(e,a+90,5.5),3.4,'#cfd8da' if far else '#ffffff');thigh(c,h,k,far)
-def hside(ab,V): # 側躺、從背後看（2027-01-02 12:48 改：仰臥時腿是平的移動，手機的重力感應量不到）
+def hshoe(c,f,a=180,far=0,k=1): # 從腳跟看的鞋子，大小和 fshoe 一樣
+  F=lambda x,y:pol(pol(f,a,y*k),a-90,x*k);W='#cfd8da' if far else '#ffffff'
+  c.blob([F(-5.4,-6),F(5.4,-6),F(6.6,2),F(7.2,10.5),F(-7.2,10.5),F(-6.6,2)],SHOEF if far else SHOE,2);c.ln(F(-5.8,10),F(5.8,10),3.2*k,W);c.ln(F(-4.2,-5),F(4.2,-5),2.2*k,W);c.ln(F(0,-2.5),F(0,3),2.4*k,W)
+def bleg(c,h,a,far=0): # 從背後看的直腿
+  k=pol(h,a,62);an=pol(k,a,58);shank(c,k,an,far);hshoe(c,an,a,far);thigh(c,h,k,far)
+class Turn: # 把站著的人轉成躺著：同一套畫法，只換座標
+  def __init__(t,c,o,a,sx=1):t.c,t.o,t.a,t.sx=c,o,a,sx
+  def T(t,q):return pol(pol(t.o,t.a,q[1]),t.a-90,q[0]*t.sx)
+  def limb(t,a,b,*w):t.c.limb(t.T(a),t.T(b),*w)
+  def flat(t,a,b,*w):t.c.flat(t.T(a),t.T(b),*w)
+  def poly(t,P,q):t.c.poly([t.T(x) for x in P],q)
+  def blob(t,P,*w):t.c.blob([t.T(x) for x in P],*w)
+  def ci(t,a,*w):t.c.ci(t.T(a),*w)
+  def ln(t,a,b,*w):t.c.ln(t.T(a),t.T(b),*w)
+def hside(ab,V): # 側躺、從背後看（仰臥時腿是平的移動，手機的重力感應量不到）
   def f(u):
-    c=C(1.28,-107,-67);ground(c);v=V*hold2(u);table(c,112,430,249);T,B=(270,217),(270,238);c.limb((192,242),(128,243),13,10,SKF)
+    c=C(1.28,-107,-67);ground(c);v=V*hold2(u);table(c,112,430,249);t=Turn(c,(188,222),95,.86);T,B=(270,218),(270,238)
+    lo=t.T((-20,3));c.limb(lo,(150,242),14,11,SKF);c.limb((150,242),(126,243),11,8,SKF);ohand(c,(124,243),270,1,0)
     if ab:bleg(c,B,90,1);bleg(c,T,90-v)
-    else:
-      c.limb((318,216),(326,238),14,10,SKF);c.limb((326,240),(330,243),12,11,SHOEF);c.limb(T,(318,216),24,17,SKF);c.flat(T,(300,216.5),25,21,PTF);bleg(c,B,90-v)
-    c.limb((268,217),(268,237),25,25,PT);c.blob([(184,204),(202,202),(234,211),(262,206),(264,248),(234,247),(202,249),(184,246)],SH,3);c.limb((186,226),(166,226),12,12,SKF);c.ci((153,226),16,HAIR)
+    else: # 上面的腳彎起來踩在前面
+      k=(318,214);shank(c,k,(324,234),1);hshoe(c,(324,234),168,1);thigh(c,T,k,1);bleg(c,B,90-v)
+    fbody(t,0,0,86);fhead(t,(0,-27),1);sarm(c,t.T((17,6)),98,th=0)
     o=T if ab else B
-    if mark(c,v,V,(150,70)):aphone(c,o,90-v,-1,46,9.5)
+    if mark(c,v,V,(150,70)):aphone(c,o,90-v,-1,46 if ab else 54,9.5)
     gauge(c,o,90,v,-1,r=88,L=134,lab='0 度' if ab else '',lr=152,tr=108);view(c,'從背後看');return c
   return f
 def hrot(sg,V):
@@ -176,10 +189,10 @@ def hrot(sg,V):
     fphone(c,pol(K[1],180-sg*v,33),180-sg*v) if mark(c,v,V,(396,64)) else 0;gauge(c,K[1],180,v,-sg,r=46,L=84,lab='',tr=74);c.tx(c.at((K[1][0],322)),'0 度',z=13);view(c,'正面・坐在床邊');return c
   return f
 def kfl(u):
-  c=C(1.28,-112,-67);ground(c);v=130*hold2(u);lie(c,x1=384);pleg(c,91.5,far=1);k,_=pleg(c,91,v);prone(c);aphone(c,k,91-v,-1,42,6.5) if mark(c,v,130,(120,70)) else 0
+  c=C(1.28,-112,-67);ground(c);v=130*hold2(u);lie(c,x1=350);pleg(c,91.5,far=1);k,_=pleg(c,91,v);prone(c);aphone(c,k,91-v,1,39,5.6) if mark(c,v,130,(120,70)) else 0
   gauge(c,k,90,v,-1,r=36,L=84,lab='',tr=60);c.tx(c.at((k[0]+104,k[1]-2)),'0 度');view(c,'側面・俯臥');return c
 def kex(u):
-  c=C(1.28,-130,-67);ground(c);w=90*hold2(u);v=90-w;table(c,112,331,249);far=pol((HP[0]+65,HP[1]-2),178,58);leg(c,(HP[0]+3,HP[1]-2),far,1,k=(HP[0]+65,HP[1]-2));k=(HP[0]+62,HP[1]+1);an=pol(k,90+v,60);leg(c,HP,an,k=k,pitch=v-82);body(c);sarm(c,SD,92,th=-1);aphone(c,k,90+v,-1,36,7) if mark(c,w,90,(404,60)) else 0
+  c=C(1.28,-130,-67);ground(c);w=90*hold2(u);v=90-w;table(c,112,331,249);far=pol((HP[0]+65,HP[1]-2),178,58);leg(c,(HP[0]+3,HP[1]-2),far,1,k=(HP[0]+65,HP[1]-2));k=(HP[0]+62,HP[1]+1);an=pol(k,90+v,60);leg(c,HP,an,k=k,pitch=v-82);body(c);sarm(c,SD,92,th=-1);aphone(c,k,90+v,1,40,5.6) if mark(c,w,90,(404,60)) else 0
   gauge(c,k,180,w,-1,r=42,L=80,lab='',txt=f'{round(w)}°' if w>6 else ' ',tr=72);c.tx(c.at((k[0]-26,k[1]+74)),'0 度',z=14);view(c,'側面・仰臥，小腿懸在床尾外');return c
 # 踝
 def lowshoe(c,an,pitch): # 近看用的低筒鞋：腳踝露出來，鞋口避開小腿，勾腳、壓腳都不會卡到
@@ -190,19 +203,22 @@ def lowshoe(c,an,pitch): # 近看用的低筒鞋：腳踝露出來，鞋口避�
   for x,y in((10.6,1.9),(13.8,3.1)):c.ln(f(x,y),f(x-1.5,y+3),1.2,'#ffffff')
 def sole(c,an,p): # 手機長邊貼著腳底
   a=math.radians(p);x,y=8,10;h=(an[0]+x*math.cos(a)-y*math.sin(a),an[1]+x*math.sin(a)+y*math.cos(a));phone(c,pol(h,p,14),180+p,.8)
+def instep(c,an,p): # 手機長邊貼著腳背（蹠屈的對側）
+  a=math.radians(p);x,y=17.5,3.2;h=(an[0]+x*math.cos(a)-y*math.sin(a),an[1]+x*math.sin(a)+y*math.cos(a));phone(c,pol(h,p+17,-14),p+17,.7)
 def adf(u):
   c=C(2.3,-640,-330);v=18*hold2(u);c.box(100,240,352,250,BED,3);c.limb((270,228),(312,228),21,16,SK);c.flat((262,228),(297,228),24,21,PT);an=(372,228);shank(c,(312,228),an);lowshoe(c,an,-90-v);sole(c,an,-90-v) if mark(c,v,18,(404,50)) else 0;gauge(c,an,0,v,-1,r=27,L=36,lab='',tr=42);c.tx(c.at((an[0]+9,an[1]-38)),'0 度',a='lm');view(c,'側面・仰臥，只看小腿和腳');c.tx((14,54),'自己用力把腳背往上勾',z=15,a='lm');return c
 def apf(u):
-  c=C(2.3,-640,-330);v=48*hold2(u);c.box(100,240,352,250,BED,3);c.limb((270,228),(312,228),21,16,SK);c.flat((262,228),(297,228),24,21,PT);an=(372,228);shank(c,(312,228),an);lowshoe(c,an,-90+v);sole(c,an,-90+v) if mark(c,v,48,(404,50)) else 0;gauge(c,an,0,v,1,r=27,L=36,lab='',tr=40);c.tx(c.at((an[0]-9,an[1]-37)),'0 度',a='rm');view(c,'側面・仰臥，只看小腿和腳');return c
-def heel(sg,V): # 俯臥、膝蓋彎 90 度、腳底朝天花板，從腳尖這面看右腳（2027-01-02 12:48 改：腿伸直時腳是平的轉，手機量不到）
+  c=C(2.3,-640,-330);v=48*hold2(u);c.box(100,240,352,250,BED,3);c.limb((270,228),(312,228),21,16,SK);c.flat((262,228),(297,228),24,21,PT);an=(372,228);shank(c,(312,228),an);lowshoe(c,an,-90+v);instep(c,an,-90+v) if mark(c,v,48,(404,50)) else 0;gauge(c,an,0,v,1,r=27,L=36,lab='',tr=40);c.tx(c.at((an[0]-9,an[1]-37)),'0 度',a='rm');view(c,'側面・仰臥，只看小腿和腳');return c
+def heel(sg,V): # 站著、受測腳離地，從腳跟這面看右腳（Jacob 2027-01-02 18:50 要原本的畫法加手機；原本俯臥時腳是平的轉，手機量不到，所以改站姿）
   def f(u):
-    c=C(1.5,-120,-60);v=V*hold2(u);a=sg*v;c.box(40,262,440,330,BED,6);c.el((236,250),74,26,PTF);c.el((236,246),52,20,PT)
-    o2=(184,236);c.blob([(o2[0]+x,o2[1]+y) for x,y in((-13,-20),(13,-20),(15,6),(11,24),(-11,24),(-15,6))],SHOEF,3);c.blob([(o2[0]+x,o2[1]+y) for x,y in((-9,-15),(9,-15),(11,5),(8,19),(-8,19),(-11,5))],'#cfd8da',3)
-    k=(276,250);an=(276,146);c.limb(k,(276,262),38,38,PT);c.limb(k,(276,214),35,35,SK);c.limb((276,214),an,35,18,SK)
-    q=lambda x,y:pol(pol(an,a,y),a+90,x);c.blob([q(-13,-8),q(13,-8),q(19,4),q(18,19),q(-18,19),q(-19,4)],SHOE,3);c.ln(q(-15,18),q(15,18),5,'#ffffff')
-    for y in(-1,4):c.ln(q(-5,y),q(5,y),2,'#ffffff')
-    if mark(c,v,V,(112,84)):phone(c,pol(an,a,7),a,1.5)
-    gauge(c,an,0,v,sg,r=62,L=76,lab='',tr=80);c.tx(c.at((276-sg*22,76)),'0 度',z=13);c.tx(c.at((232,150)),'內側',z=14);c.tx(c.at((320,150)),'外側',z=14);view(c,'從腳尖這面看');return c
+    c=C(1.5,-120,-60);v=V*hold2(u);ground(c,222)
+    for x,a,far,y in((196,0,1,184),(276,v*sg,0,168)):
+      an=(x,y);co=SKF if far else SK;W=((20,16),(64,16.5),(84,18.6),(104,18),(126,13.6),(148,9.4),(168,8.2),(184,8.4));d=y-184
+      c.ln((x,y-4),(x+(-1 if far else 1)*0,y),16,co);hshoe(c,pol(an,180+a,14),180+a,far,2.05);c.ci(an,8.2,co)
+      c.blob([(x-w,Y+d) for Y,w in W]+[(x+w,Y+d) for Y,w in W[::-1]],co,3);c.flat((x,0),(x,62+d),46,40,PTF if far else PT)
+    o=(276,168);c.ln((276,92),o,2.2,HOT);n=180+sg*v+(-90 if sg>0 else 90)
+    if mark(c,v,V,(396,64)):phone(c,pol(pol(o,180+sg*v,28),n,.4),n,1.1)
+    gauge(c,o,180,v,sg,r=56,L=70,lab='',tr=68);c.tx(c.at((276,266)),'0 度',z=13);c.tx(c.at((222,266)),'內側',z=14);c.tx(c.at((330,266)),'外側',z=14);view(c,'從腳跟這面看');return c
   return f
 # 背後摸：上臂也會動。t＝0 手還很遠，t＝1 上臂貼近耳朵、手摸到最低。前臂長度固定，手摸多低由上臂決定
 def reach(x,sy,t,fist=0):
@@ -241,7 +257,7 @@ def wside(sg,V):
   def f(u):
     c=C(1.5,-110,-120);ground(c,330);v=V*hold2(u);table(c,60,250,238,330);w=(266,222);c.limb((60,222),(150,222),30,28,SH);c.limb((140,222),w,25,16,SK)
     a=90+sg*v;k=pol(w,a,34);c.limb(w,k,16,15,SK);f1=pol(k,a+(14 if sg>0 else 4),20);c.limb(k,f1,13,10,SK);c.limb(f1,pol(f1,a+(26 if sg>0 else 8),16),10,8,SK);t=pol(w,a,14);c.limb(t,pol(t,a+22,24),10,8,SKF)
-    aphone(c,w,a,-1,26,8.5,1.35) if mark(c,v,V,(130,70)) else 0;gauge(c,w,90,v,sg,r=46,L=82,lr=98,tr=70);view(c,'側面・掌心朝下');return c
+    aphone(c,w,a,-sg,26,8.5,1.35) if mark(c,v,V,(130,70)) else 0;gauge(c,w,90,v,sg,r=46,L=82,lr=98,tr=70);view(c,'側面・掌心朝下');return c
   return f
 def wtop(sg,V): # 前臂側放桌上、拇指朝上，看到手背（2027-01-02 12:48 改：掌心朝下時手是平的移動，手機量不到）
   def f(u):
@@ -313,4 +329,4 @@ def esp(sg,V):
     mark(c,v,V,(Q[0]-4,46))
     gauge(c,e,0,v,sg,r=50,L=62,lab='',txt=' ',tr=72);X,Y=c.at(e);c.tx((X-104,Y-62),f'{round(v)}°',INK,30);c.tx((X,Y-92),'0 度',z=14);view(c,'正面');return c
   return f
-A=dict(j_efl=efl,j_eex=eex,j_epr=esp(1,80),j_esu=esp(-1,80),j_cfl=cside(1,45),j_cex=cside(-1,55),j_clf=cfront,j_cro=ctop,j_wfl=wside(1,75),j_wex=wside(-1,65),j_wrd=wtop(-1,20),j_wud=wtop(1,30),j_sfl=sfl,j_sex=sex,j_sab=sab,j_sad=sad,j_sir=srot(1,70),j_ser=srot(-1,80),j_shb=shb,j_shd=shd,j_tfl=spine(1,35),j_tex=spine(-1,22),j_tlf=tlf,j_tro=tro,j_hfl=hfl,j_hex=hex_,j_hab=hside(1,42),j_had=hside(0,22),j_hir=hrot(1,38),j_her=hrot(-1,40),j_kfl=kfl,j_kex=kex,j_adf=adf,j_apf=apf,j_aiv=heel(-1,30),j_aev=heel(1,14),bs=bs,th=th)
+A=dict(j_efl=efl,j_eex=eex,j_epr=esp(1,80),j_esu=esp(-1,80),j_cfl=cside(1,45),j_cex=cside(-1,55),j_clf=cfront,j_cro=ctop,j_wfl=wside(1,75),j_wex=wside(-1,65),j_wrd=wtop(-1,20),j_wud=wtop(1,30),j_sfl=sfl,j_sex=sex,j_sab=sab,j_sad=sad,j_sir=srot(1,70),j_ser=srot(-1,80),j_shb=shb,j_shd=shd,j_tfl=spine(1,35),j_tex=spine(-1,22),j_tlf=tlf,j_tro=tro,j_hfl=hfl,j_hex=hex_,j_hab=hside(1,42),j_had=hside(0,22),j_hir=hrot(1,38),j_her=hrot(-1,40),j_kfl=kfl,j_kex=kex,j_adf=adf,j_apf=apf,j_aiv=heel(1,30),j_aev=heel(-1,14),bs=bs,th=th)
