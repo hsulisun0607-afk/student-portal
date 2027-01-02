@@ -293,20 +293,21 @@ def fsit(c,x,hy): # 正面坐在椅子上的腿
   for z in(-40,40):c.box(x+z-4,hy+18,x+z+4,314,EQ)
   for z in(-1,1):k=(x+z*19,hy+16);shank(c,k,(k[0],hy+108));fshoe(c,(k[0],hy+110));c.limb((x+z*11,hy+2),k,24,20,PT);c.ci((k[0],k[1]+5),8.6,SK)
 def esp(sg,V):
-  # 正面看：受測的是右手（畫面左邊），手指伸直朝著你，拇指朝上是 0。轉到底才放手機，都貼手背；旋後時手背朝下，從下面貼（Jacob 2027-01-02 11:57、12:00）
+  # 正面看：受測的是右手（畫面左邊），手指伸直朝著你，拇指朝上是 0。轉到底才放手機，旋前貼手背、旋後貼手心，轉完手機都在上面（Jacob 2027-01-02 11:57、12:00）
   def f(u):
     c=C(1.16,26,-18);ground(c);v=V*hold2(u);x,sy,hy=250,104,186;fsit(c,x,hy)
     sarm(c,(x+24,sy+4),172);fbody(c,x,sy,hy);fhead(c,(x,sy-27));s=(x-24,sy+4);e=(x-33,sy+44);c.limb(s,e,15,13,SK);c.limb(s,mix(s,e,.55),17.5,15.5,SHF)
-    a=sg*v;top=True;Q,R=(94,222),80
+    a=sg*v;Q,R=(94,222),80
     X,Y=c.at(e);c.d.line([(X*S,Y*S),((Q[0]+R-2)*S,(Q[1]-8)*S)],fill=EQL,width=3*S)
     def hand1(c): # 從指尖看手掌：四根手指並排、拇指在一側
       q=lambda l,d:pol(pol(e,a,l),a+90,d)
+      if sg<0:phone(c,pol(e,a+90,-9.5),a+90) # 旋後貼手心（Jacob 2027-01-02 18:48）；在手指後面，先畫
       c.ci(e,6.6,SKF);c.limb(q(8,0),q(-8,0),9.8,8.8,SKF);c.limb(q(4,3.5),q(12.5,6.5),6.6,5.4,SKF)
       for l,r in((9,4),(3.2,4.3),(-2.8,4.2),(-8.4,3.6)):c.ci(q(l,-.3),r,SKF);c.ci(q(l,-.3),r-.5,SK)
       c.ci(q(12.5,6.5),3.2,SK)
-      if top:phone(c,pol(e,a-90,-9.5),a-90)
+      if sg>0:phone(c,pol(e,a-90,-9.5),a-90)
     hand1(c)
-    k=2.9;z=C(k,Q[0]-k*e[0],Q[1]+20*sg-k*e[1],bg='#ffffff');hand1(z)
+    k=2.6;z=C(k,Q[0]-k*e[0],Q[1]+12-k*e[1],bg='#ffffff');hand1(z)
     m=Image.new('L',c.im.size,0);ImageDraw.Draw(m).ellipse([(Q[0]-R)*S,(Q[1]-R)*S,(Q[0]+R)*S,(Q[1]+R)*S],fill=255);c.im.paste(z.im,(0,0),m);c.d.ellipse([(Q[0]-R)*S,(Q[1]-R)*S,(Q[0]+R)*S,(Q[1]+R)*S],outline=EQL,width=4*S)
     c.tx((Q[0],Q[1]+R+18),'指尖朝你',z=14)
     mark(c,v,V,(Q[0]-4,46))
