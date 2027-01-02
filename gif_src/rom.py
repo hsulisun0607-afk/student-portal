@@ -20,7 +20,7 @@ def aphone(c,o,a,s=1,l=24,w=6.5):p=pol(o,a,l);phone(c,pol(p,a+90*s,w-14),a+90*s)
 def hold(u):return rep(u,.05,.3,.42,.2) # 到最高點停久一點，才看得到放手機和計算
 def hold2(u):return rep(u,.24,.22,.3,.18) # 起始停一下（歸零）、做到底停一下（記錄）
 def mark(c,v,V,q): # 用網站量：起始姿勢歸零、做到底記錄（Jacob 2027-01-02 12:20）。回傳要不要畫手機
-  t='歸零' if v<.5 else '記錄' if v>V-.5 else ''
+  t='開始測量' if v<.5 else '記錄' if v>V-.5 else ''
   if t:c.tx(q,t,HOT if 0 else INK,26)
   return bool(t)
 def minus(c,v,V,q,T=180): # 到底了才放手機：T 減手機的度數
