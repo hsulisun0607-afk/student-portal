@@ -149,7 +149,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizin
 <label class="f" id="limitL" hidden><span>請簡單描述醫囑</span><input id="limit" placeholder="例如：手術後 3 個月內不能跑跳" maxlength="120"></label></section>
 <section><h2>還有什麼想讓教練知道？</h2><label class="f">想說的話<textarea id="note" rows="2"></textarea></label></section>
 </div><section id="coachOnly"></section><div class="btns sbar"><button type="button" class="bad" id="sdel" data-a="del" style="margin-inline-end:auto">刪除</button><button type="button" data-a="sclose">取消</button><button class="go" id="ssv">儲存</button></div></form></dialog><div id="toast" role="status" hidden></div>
-<script src="supabase.js"></script><script src="shared.js?v=fafa06ed"></script><script src="coach.js?v=fafa06ed"></script>
+<script src="supabase.js"></script><script src="shared.js?v=81ed7b4d"></script><script src="coach.js?v=81ed7b4d"></script>
 <script>const INTAKE=(()=>{const $=i=>document.getElementById(i),NONE='以上都沒有';
 const OPT={goals:['體態雕塑／減脂','增加肌肉','變得更有力','提升運動表現','改善不適、恢復活動能力','維持健康'],
 symptoms:['胸口、脖子、下巴或手臂會痛或悶','休息、躺著或輕鬆活動就會喘，或特別累','頭暈或昏倒過','腳踝水腫','心跳很快或不規則','走路時小腿痛，休息就好',NONE],
@@ -343,7 +343,7 @@ const fmTable=(m,o)=>{if(!m||!Object.keys(m).length)return'';const c=k=>{const v
 const fmGet=()=>Object.fromEntries([...$('bx').querySelectorAll('[data-k=fm][aria-pressed=true]')].map(b=>[b.dataset.m,+b.dataset.s]));
 const fmDraw=auto=>{const m=fmGet(),g=$('bx').querySelector('[data-g=fms]'),t=fmTot(m),n=Object.keys(m).length;if(auto)g.value=fmLight(m);$('fmt').textContent=t!==null?`總分 ${t} / 21`:n?`還有 ${12-n} 格沒填，可以先存`:''};
 // 每個項目的簡易說明（標準化用，Jacob 2027-01-01），顯示在「檢測動作示例」（guide.js）。來源：Jacob 的「各大關節活動度檢測流程」、NSCA《Essentials》第 13、17 章；其餘是通用量角規則
-const TIP={mm:['姿勢：面對機器站直，手臂伸直、離開身體，測量時不說話','時間：同一台機器、同一時段，測前排尿，不要剛吃飽或剛運動完'],bf:['姿勢：面對機器站直，手臂伸直、離開身體，測量時不說話','時間：同一台機器、同一時段，測前排尿，不要剛吃飽或剛運動完'],
+const TIP={mm:['姿勢：面對機器站直，手臂伸直，大手臂不要碰到腋下，測量時不說話','時間：同一台機器、同一時段，測前排尿，不要剛吃飽或剛運動完'],bf:['姿勢：面對機器站直，手臂伸直，大手臂不要碰到腋下，測量時不說話','時間：同一台機器、同一時段，測前排尿，不要剛吃飽或剛運動完'],
  j_sfl:['姿勢：仰臥屈膝，下背貼床，手臂伸直、掌心朝內','0 度：手臂貼在身體旁邊','怎麼算：往頭上抬，上臂和軀幹的夾角。抬到耳朵旁約 180'],
  j_sex:['姿勢：俯臥，手臂伸直、掌心朝內','0 度：手臂貼在身體旁邊','怎麼算：往後抬，上臂和軀幹的夾角'],
  j_sab:['姿勢：仰臥，掌心朝前（每次都用同一姿勢）','0 度：手臂貼在身體旁邊','怎麼算：從側邊往上打開，上臂和軀幹的夾角。到耳朵旁約 180'],
@@ -700,4 +700,4 @@ async function start(d){d=d||{};if(d.q)$('q').value=d.q;if(d.tab)tab=d.tab;if(d.
   ()=>{clearTimeout(late);$('msg').hidden=false;$('msg').textContent='讀取中斷了，請重新打開這一頁。'})}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,fs:$('fs').value,tab,F,v:F?vals():null}));
 hot?.ready?hot.ready(start):start(hot?.data);
-}</script><script>(()=>{const V='fafa06ed';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
+}</script><script>(()=>{const V='81ed7b4d';let n=0;const ck=async()=>{if(document.getElementById('intro'))return;try{const q=new URLSearchParams(location.search),busy=()=>{const f=document.getElementById('fm');return document.querySelector('dialog[open]')||(n>1&&f&&!f.hidden&&!document.getElementById('dlg'))};n++;if(q.has('code')||q.has('error')||busy())return;const t=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{8}$/.test(t)||t===V||q.get('v')===t||busy())return;q.set('v',t);location.replace(location.pathname+'?'+q+location.hash)}catch{}};ck();document.addEventListener('introend',ck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setInterval(ck,120000)})()</script></body></html>
