@@ -25,7 +25,7 @@ def sfl(u):
   if top:aphone(c,SD,90-v,1,30);minus(c,v,170,(330,70))
   gauge(c,SD,90,v,-1,r=52,L=96);view(c,'側面・仰臥');return c
 def sex(u):
-  c=C(1.28,-107,-67);ground(c);v=55*rep(u);lie(c,x1=384);pleg(c,91.5);body(c,1);sarm(c,SD,90-v);aphone(c,SD,90-v,-1,30);gauge(c,SD,90,v,-1,r=58,L=100,lab='');c.tx(c.at((330,196)),'0 度');view(c,'側面・俯臥');return c
+  c=C(1.28,-107,-67);ground(c);v=55*rep(u);lie(c,x1=384);pleg(c,91.5);body(c,1);sarm(c,SD,90-v);aphone(c,SD,90-v,-1,30);gauge(c,SD,90,v,-1,r=58,L=96,mn=27);view(c,'側面・俯臥');return c
 def pleg(c,a=90,bend=0,far=0): # 趴著的腿：a＝大腿方向，bend＝膝蓋彎幾度；腳尖朝下、懸在床邊
   h=(HP[0]+(3 if far else 0),HP[1]-(2 if far else 0));k=pol(h,a,62);an=pol(k,a-bend,60);shank(c,k,an,far);foot(c,an,62+(a-90)-bend,SHOEF if far else SHOE,1);thigh(c,h,k,far);return k,an
 def bedtop(c,x=240,w=150):c.box(x-w/2,14,x+w/2,352,BED,10)
@@ -50,10 +50,14 @@ def srot(sg,V):
       d.limb(e,h,13*min(1,.9+.1*g),9.5*g,SK if sg<0 else SK)
       for dx,l in((-4,12),(-1.4,14.5),(1.4,14),(4,11.5)):d.limb((h[0]+dx*g,h[1]),(h[0]+dx*g*1.15,h[1]-3-l*z),3.5*g,3*g,SK)
       d.ci(h,6.2*g,SK);d.limb((h[0]-3,h[1]),(h[0]-8.5,h[1]-7*z),4,3.2,SK)
+    def edge(): # 手機從側面看是一條：螢幕朝旁邊的教練
+      cs,sn=math.cos(math.radians(v)),math.sin(math.radians(v));y0,y1=e[1]-41*cs-21*sn,e[1]-11*cs-5*sn
+      x=e[0]+(0 if sg>0 else 9.5);d.box(x-2.5,y0,x+3,y1,INK,1.5);d.box(x+1.6,y0+1.5,x+3.4,y1-1.5,'#dfe8ea',.5)
+      d.tx((e[0]+(27 if sg>0 else 33),(y0+y1)/2),'手機',z=12)
     if sg>0:fore()
     d.limb(n,e,16,13,SK);d.limb(n,mix(n,e,.5),18,16,SH)
-    if sg<0:fore()
-    else:d.ci(e,7,SK)
+    if sg<0:fore();edge()
+    else:d.ci(e,7,SK);edge()
     d.ci((X,Y-4),17,HAIR);d.ci((X,Y-22),4,SK);d.d.pieslice([(X-16)*S,(Y-20)*S,(X+16)*S,(Y+12)*S],215,325,fill=SK)
     c.gx((X+14,346),'上臂往側邊打開 90 度',INK,13);c.tx((X+30,Y-82),'往腳的方向倒' if sg>0 and v>12 else '往頭的方向倒（朝你）' if v>12 else '前臂朝天花板',z=14)
     c.d.line([(262*S,44*S),(262*S,322*S)],fill='#c3cfca',width=2*S);view(c,'側面・仰臥');c.tx((276,24),'從頭頂看',z=15,a='lm');x,y=c.at((o[0],o[1]));c.tx((x+34,y+46),'手肘在這',z=13);c.d.line([(x*S,(y+4)*S),((x+10)*S,(y+36)*S)],fill='#4c5a61',width=int(1.5*S));return c
@@ -257,7 +261,7 @@ def ctop(u): # 仰臥，從頭頂看（Jacob 2027-01-02 10:08 改躺姿，才能
   o=(X,Y+5);R=lambda x,y:pol(pol(o,v,-y),v+90,x) # 頭跟著轉，x 往右、y 往下（還沒轉時）
   for z in(-1,1):c.ci(R(z*19,1),3.4,SKF)
   c.ci(o,19,SK);c.ci(R(0,-19),3.7,SK);c.blob([R(*q) for q in((-18.5,-4),(-10,-11),(0,-13),(10,-11),(18.5,-4),(19.5,8),(10,19.5),(-10,19.5),(-19.5,8))],HAIR,2)
-  phone(c,pol(o,v-90,22),v+90);gauge(c,o,0,v,1,r=47,L=62,lr=72,tr=62,mn=12);view(c,'從頭頂看・仰臥');return c
+  phone(c,pol(o,v,3.5),v);gauge(c,o,0,v,1,r=47,L=62,lr=72,tr=62,mn=12);view(c,'從頭頂看・仰臥');return c
 # 肘、前臂
 def efl(u):
   c=C(1.28,-107,-67);ground(c);v=140*rep(u);lie(c);straight(c,1);straight(c);body(c);e=pol(SD,90,42);h=pol(e,90-v,34);arm(c,SD,h,el=e);ohand(c,h,90-v,th=-1,wide=.9);gauge(c,e,90,v,-1,r=50,L=80,lab='',tr=74);c.tx(c.at((e[0]+98,e[1]-14)),'0 度',z=14);view(c,'側面・仰臥');return c
