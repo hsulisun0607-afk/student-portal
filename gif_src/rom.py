@@ -233,16 +233,24 @@ def adf(u):
   c=C(2.3,-640,-330);v=18*hold2(u);c.box(100,240,352,250,BED,3);c.limb((270,228),(312,228),21,16,SK);c.flat((262,228),(297,228),24,21,PT);an=(372,228);shank(c,(312,228),an);lowshoe(c,an,-90-v);sole(c,an,-90-v) if mark(c,v,18,(404,50)) else 0;gauge(c,an,0,v,-1,r=27,L=36,lab='',tr=42);c.tx(c.at((an[0]+9,an[1]-38)),'0 度',a='lm');view(c,'側面・仰臥，只看小腿和腳');c.tx((14,54),'自己用力把腳背往上勾',z=15,a='lm');return c
 def apf(u):
   c=C(2.3,-640,-330);v=48*hold2(u);c.box(100,240,352,250,BED,3);c.limb((270,228),(312,228),21,16,SK);c.flat((262,228),(297,228),24,21,PT);an=(372,228);shank(c,(312,228),an);lowshoe(c,an,-90+v);sole(c,an,-90+v) if mark(c,v,48,(404,50)) else 0;gauge(c,an,0,v,1,r=27,L=36,lab='',tr=40);c.tx(c.at((an[0]-9,an[1]-37)),'0 度',a='rm');view(c,'側面・仰臥，只看小腿和腳');return c
-def heel(sg,V): # 趴在治療床上、腳懸在床邊，從上方看右腳（Jacob 2027-01-02 20:04）；手機平放，用陀螺儀量
+def side(c,o,R,on=1): # 小圖：從側面看（坐著、腳尖朝右），手機直立，長邊橫貼在前腳掌下面。o、R 是畫面座標
+  f=R/50*1.95;z=C(f,o[0]-f*107,o[1]-f*106);an=(100,100);z.limb((100,50),(100,84),19,13,SK);z.limb((100,84),an,13,9.5,SK);lowshoe(z,an,0)
+  if on:z.ln((116,113.2),(116,126),2.6,INK)
+  B=[(o[0]-R)*S,(o[1]-R)*S,(o[0]+R)*S,(o[1]+R)*S];m=Image.new('L',c.im.size,0);ImageDraw.Draw(m).ellipse(B,fill=255);c.im.paste(z.im,(0,0),m);c.d.ellipse(B,outline=EQL,width=4*S)
+def wshoe(c,f,a=180,far=0,k=1): # 近看用的正面鞋子，形狀和 fshoe 一樣
+  F=lambda x,y:pol(pol(f,a,y*k),a-90,x*k);W='#cfd8da' if far else '#ffffff'
+  c.blob([F(-5.6,-6),F(5.6,-6),F(7.6,3),F(7.4,10.5),F(-7.4,10.5),F(-7.6,3)],SHOEF if far else SHOE,2);c.ln(F(-5.8,10),F(5.8,10),3.2*k,W);c.ln(F(-4.4,-5),F(4.4,-5),2.2*k,W)
+  for y in(-1,2.4):c.ln(F(-2.6,y),F(2.6,y),1.3*k,W)
+def heel(sg,V): # 坐在床邊、小腿垂下、腳懸空，從正面看左腳；手機直立、長邊橫貼前腳掌（Jacob 2027-01-03 01:51 改坐姿：手機平放量不到）
   def f(u):
-    c=C(1.5,-120,-60);v=V*hold2(u);c.box(20,10,460,150,BED,6)
+    c=C(1.5,-120,-60);v=V*hold2(u);c.box(60,24,420,56,BED,6)
     for x,a,far,y in((196,0,1,168),(276,v*sg,0,168)):
-      an=(x,y);co=SKF if far else SK;W=((20,16),(64,16.5),(84,18.6),(104,18),(126,13.6),(148,9.4),(168,8.2),(184,8.4));d=y-184
-      c.ln((x,y-4),(x+(-1 if far else 1)*0,y),16,co);hshoe(c,pol(an,180+a,14),180+a,far,2.05);c.ci(an,8.2,co)
-      c.blob([(x-w,Y+d) for Y,w in W]+[(x+w,Y+d) for Y,w in W[::-1]],co,3);c.flat((x,0),(x,62+d),46,40,PTF if far else PT)
-    o=(276,168);c.ln((276,92),o,2.2,HOT);n=180+sg*v+(-90 if sg>0 else 90)
-    if mark(c,v,V,(396,64)):phone(c,pol(pol(o,180+sg*v,28),n,.4),n,1.1)
-    gauge(c,o,180,v,sg,r=56,L=70,lab='',tr=68);c.tx(c.at((276,258)),'0 度',z=13);c.tx(c.at((226,258)),'內側',z=14);c.tx(c.at((326,258)),'外側',z=14);view(c,'從上方看');return c
+      an=(x,y);co=SKF if far else SK;W=((44,17),(64,16.5),(84,17.6),(104,16.6),(126,12.8),(148,9.4),(168,8.2),(184,8.4));d=y-184
+      c.blob([(x-w,Y+d) for Y,w in W]+[(x+w,Y+d) for Y,w in W[::-1]],co,3);c.ln((x,y-4),(x,y),16,co);wshoe(c,pol(an,180+a,14),180+a,far,2.05)
+      c.limb((x+(8 if far else -8),22),(x,48),48,40,PTF if far else PT);c.ci((x,64),14.5,co)
+    o=(276,168);c.ln((276,76),o,2.2,HOT);n=180+sg*v;on=mark(c,v,V,(408,104));gauge(c,o,180,v,sg,r=64,L=74,lab='',tr=79)
+    if on:phone(c,pol(o,n,23.6),n,1.1)
+    side(c,(410,214),58,on);c.tx(c.at((276,271)),'0 度',z=13);c.tx(c.at((226,271)),'內側',z=14);c.tx(c.at((322,271)),'外側',z=14);view(c,'正面・坐在床邊，只看小腿和腳');return c
   return f
 # 背後摸：上臂也會動。t＝0 手還很遠，t＝1 上臂貼近耳朵、手摸到最低。前臂長度固定，手摸多低由上臂決定
 def reach(x,sy,t,fist=0):
