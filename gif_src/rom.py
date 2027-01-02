@@ -186,13 +186,13 @@ def hrot(sg,V):
       if i==0 and sg<0:an=(k[0],k[1]+50);col=SKF;shank(c,k,an,1)
       else:an=pol(k,a,62);shank(c,k,an)
       fshoe(c,an,a);c.limb((x+(-10,10)[i],hy+2),k,24,20,PT if i else PTF);c.ci(pol(k,180,4),8.4,SK if i or sg>0 else SKF)
-    fphone(c,pol(K[1],180-sg*v,33),180-sg*v) if mark(c,v,V,(396,64)) else 0;gauge(c,K[1],180,v,-sg,r=46,L=84,lab='',tr=74);c.tx(c.at((K[1][0],322)),'0 度',z=13);view(c,'正面・坐在床邊');return c
+    aphone(c,K[1],180-sg*v,-sg,35,7) if mark(c,v,V,(396,64)) else 0;gauge(c,K[1],180,v,-sg,r=46,L=84,lab='',tr=74);c.tx(c.at((K[1][0],322)),'0 度',z=13);view(c,'正面・坐在床邊');return c
   return f
 def kfl(u):
-  c=C(1.28,-112,-67);ground(c);v=130*hold2(u);lie(c,x1=350);pleg(c,91.5,far=1);k,_=pleg(c,91,v);prone(c);aphone(c,k,91-v,1,39,5.6) if mark(c,v,130,(120,70)) else 0
+  c=C(1.28,-112,-67);ground(c);v=130*hold2(u);lie(c,x1=384);pleg(c,91.5,far=1);k,_=pleg(c,91,v);prone(c);aphone(c,k,91-v,-1,42,6.5) if mark(c,v,130,(120,70)) else 0
   gauge(c,k,90,v,-1,r=36,L=84,lab='',tr=60);c.tx(c.at((k[0]+104,k[1]-2)),'0 度');view(c,'側面・俯臥');return c
 def kex(u):
-  c=C(1.28,-130,-67);ground(c);w=90*hold2(u);v=90-w;table(c,112,331,249);far=pol((HP[0]+65,HP[1]-2),178,58);leg(c,(HP[0]+3,HP[1]-2),far,1,k=(HP[0]+65,HP[1]-2));k=(HP[0]+62,HP[1]+1);an=pol(k,90+v,60);leg(c,HP,an,k=k,pitch=v-82);body(c);sarm(c,SD,92,th=-1);aphone(c,k,90+v,1,40,5.6) if mark(c,w,90,(404,60)) else 0
+  c=C(1.28,-130,-67);ground(c);w=90*hold2(u);v=90-w;table(c,112,331,249);far=pol((HP[0]+65,HP[1]-2),178,58);leg(c,(HP[0]+3,HP[1]-2),far,1,k=(HP[0]+65,HP[1]-2));k=(HP[0]+62,HP[1]+1);an=pol(k,90+v,60);leg(c,HP,an,k=k,pitch=v-82);body(c);sarm(c,SD,92,th=-1);aphone(c,k,90+v,-1,36,7) if mark(c,w,90,(404,60)) else 0
   gauge(c,k,180,w,-1,r=42,L=80,lab='',txt=f'{round(w)}°' if w>6 else ' ',tr=72);c.tx(c.at((k[0]-26,k[1]+74)),'0 度',z=14);view(c,'側面・仰臥，小腿懸在床尾外');return c
 # 踝
 def lowshoe(c,an,pitch): # 近看用的低筒鞋：腳踝露出來，鞋口避開小腿，勾腳、壓腳都不會卡到
@@ -203,22 +203,20 @@ def lowshoe(c,an,pitch): # 近看用的低筒鞋：腳踝露出來，鞋口避�
   for x,y in((10.6,1.9),(13.8,3.1)):c.ln(f(x,y),f(x-1.5,y+3),1.2,'#ffffff')
 def sole(c,an,p): # 手機長邊貼著腳底
   a=math.radians(p);x,y=8,10;h=(an[0]+x*math.cos(a)-y*math.sin(a),an[1]+x*math.sin(a)+y*math.cos(a));phone(c,pol(h,p,14),180+p,.8)
-def instep(c,an,p): # 手機長邊貼著腳背（蹠屈的對側）
-  a=math.radians(p);x,y=17.5,3.2;h=(an[0]+x*math.cos(a)-y*math.sin(a),an[1]+x*math.sin(a)+y*math.cos(a));phone(c,pol(h,p+17,-14),p+17,.7)
 def adf(u):
   c=C(2.3,-640,-330);v=18*hold2(u);c.box(100,240,352,250,BED,3);c.limb((270,228),(312,228),21,16,SK);c.flat((262,228),(297,228),24,21,PT);an=(372,228);shank(c,(312,228),an);lowshoe(c,an,-90-v);sole(c,an,-90-v) if mark(c,v,18,(404,50)) else 0;gauge(c,an,0,v,-1,r=27,L=36,lab='',tr=42);c.tx(c.at((an[0]+9,an[1]-38)),'0 度',a='lm');view(c,'側面・仰臥，只看小腿和腳');c.tx((14,54),'自己用力把腳背往上勾',z=15,a='lm');return c
 def apf(u):
-  c=C(2.3,-640,-330);v=48*hold2(u);c.box(100,240,352,250,BED,3);c.limb((270,228),(312,228),21,16,SK);c.flat((262,228),(297,228),24,21,PT);an=(372,228);shank(c,(312,228),an);lowshoe(c,an,-90+v);instep(c,an,-90+v) if mark(c,v,48,(404,50)) else 0;gauge(c,an,0,v,1,r=27,L=36,lab='',tr=40);c.tx(c.at((an[0]-9,an[1]-37)),'0 度',a='rm');view(c,'側面・仰臥，只看小腿和腳');return c
-def heel(sg,V): # 站著、受測腳離地，從腳跟這面看右腳（Jacob 2027-01-02 18:50 要原本的畫法加手機；原本俯臥時腳是平的轉，手機量不到，所以改站姿）
+  c=C(2.3,-640,-330);v=48*hold2(u);c.box(100,240,352,250,BED,3);c.limb((270,228),(312,228),21,16,SK);c.flat((262,228),(297,228),24,21,PT);an=(372,228);shank(c,(312,228),an);lowshoe(c,an,-90+v);sole(c,an,-90+v) if mark(c,v,48,(404,50)) else 0;gauge(c,an,0,v,1,r=27,L=36,lab='',tr=40);c.tx(c.at((an[0]-9,an[1]-37)),'0 度',a='rm');view(c,'側面・仰臥，只看小腿和腳');return c
+def heel(sg,V): # 一腳站在矮箱上、受測腳懸在旁邊，兩腳一樣高（19:28），從腳跟這面看右腳（Jacob 2027-01-02 18:50 要原本的畫法加手機；原本俯臥時腳是平的轉，手機量不到，所以改站姿）
   def f(u):
-    c=C(1.5,-120,-60);v=V*hold2(u);ground(c,222)
-    for x,a,far,y in((196,0,1,184),(276,v*sg,0,168)):
+    c=C(1.5,-120,-60);v=V*hold2(u);ground(c,250);c.box(40,206,228,262,BED,4);c.box(40,206,228,213,EQL,3)
+    for x,a,far,y in((196,0,1,168),(276,v*sg,0,168)):
       an=(x,y);co=SKF if far else SK;W=((20,16),(64,16.5),(84,18.6),(104,18),(126,13.6),(148,9.4),(168,8.2),(184,8.4));d=y-184
       c.ln((x,y-4),(x+(-1 if far else 1)*0,y),16,co);hshoe(c,pol(an,180+a,14),180+a,far,2.05);c.ci(an,8.2,co)
       c.blob([(x-w,Y+d) for Y,w in W]+[(x+w,Y+d) for Y,w in W[::-1]],co,3);c.flat((x,0),(x,62+d),46,40,PTF if far else PT)
     o=(276,168);c.ln((276,92),o,2.2,HOT);n=180+sg*v+(-90 if sg>0 else 90)
     if mark(c,v,V,(396,64)):phone(c,pol(pol(o,180+sg*v,28),n,.4),n,1.1)
-    gauge(c,o,180,v,sg,r=56,L=70,lab='',tr=68);c.tx(c.at((276,266)),'0 度',z=13);c.tx(c.at((222,266)),'內側',z=14);c.tx(c.at((330,266)),'外側',z=14);view(c,'從腳跟這面看');return c
+    gauge(c,o,180,v,sg,r=56,L=70,lab='',tr=68);c.tx(c.at((276,266)),'0 度',z=13);c.tx(c.at((244,266)),'內側',z=14);c.tx(c.at((308,266)),'外側',z=14);view(c,'從腳跟這面看');return c
   return f
 # 背後摸：上臂也會動。t＝0 手還很遠，t＝1 上臂貼近耳朵、手摸到最低。前臂長度固定，手摸多低由上臂決定
 def reach(x,sy,t,fist=0):
@@ -257,7 +255,7 @@ def wside(sg,V):
   def f(u):
     c=C(1.5,-110,-120);ground(c,330);v=V*hold2(u);table(c,60,250,238,330);w=(266,222);c.limb((60,222),(150,222),30,28,SH);c.limb((140,222),w,25,16,SK)
     a=90+sg*v;k=pol(w,a,34);c.limb(w,k,16,15,SK);f1=pol(k,a+(14 if sg>0 else 4),20);c.limb(k,f1,13,10,SK);c.limb(f1,pol(f1,a+(26 if sg>0 else 8),16),10,8,SK);t=pol(w,a,14);c.limb(t,pol(t,a+22,24),10,8,SKF)
-    aphone(c,w,a,-sg,26,8.5,1.35) if mark(c,v,V,(130,70)) else 0;gauge(c,w,90,v,sg,r=46,L=82,lr=98,tr=70);view(c,'側面・掌心朝下');return c
+    aphone(c,w,a,-1,26,8.5,1.35) if mark(c,v,V,(130,70)) else 0;gauge(c,w,90,v,sg,r=46,L=82,lr=98,tr=70);view(c,'側面・掌心朝下');return c
   return f
 def wtop(sg,V): # 前臂側放桌上、拇指朝上，看到手背（2027-01-02 12:48 改：掌心朝下時手是平的移動，手機量不到）
   def f(u):
