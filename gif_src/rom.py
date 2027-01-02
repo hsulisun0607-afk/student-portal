@@ -49,8 +49,12 @@ def fig(c,x,sy,hy,legs=(0,1),feet=None,back=0):
 def sab(u):
   c=C(1,0,0);ground(c);v=170*hold2(u);x,sy,hy=240,112,194;sarm(c,(x-24,sy+4),186,th=-1);fig(c,x,sy,hy,feet=((x-17,302),(x+17,302)));o=(x+24,sy+4);sarm(c,o,180-v,th=-1);palm(c,wr(o,180-v),180-v,-1,.86);inset(c,(84,92));mark2(c,v,170,(392,60),0)
   gauge(c,o,180,v,-1,r=50,L=92,lab='');c.tx((x+46,sy+96),'0 度',a='lm');view(c,'正面・站姿');return c
+def pin(c,w,a): # 從正面看掌心朝身體的手：手機夾在手和身體中間，只看到側邊（Jacob 2027-01-02 21:06）
+  q=lambda l,d:pol(pol(w,a,l),a+90,d)
+  c.limb(q(1,5.6),q(27,5.6),5.6,5.6,'#eef3f1');c.limb(q(1,5.6),q(27,5.6),3.6,3.6,INK);c.limb(q(3,7),q(25,7),1.3,1.3,'#dfe8ea')
+  c.limb(q(-2,0),q(6,.6),9,8.6,SK);c.limb(q(5,.4),q(18,1.6),7.6,5,SK);c.limb(q(0,-1),q(10,.6),4.6,3.8,SKF);c.limb(q(0,-1.2),q(9.4,.2),3.8,3.1,SK)
 def sad(u):
-  c=C(1,0,0);ground(c);v=42*hold2(u);x,sy,hy=240,108,190;sarm(c,(x-24,sy+4),186,th=-1);fig(c,x,sy,hy,feet=((x-17,298),(x+17,298)));o=(x+24,sy+4);sarm(c,o,180+v,th=-1);palm(c,wr(o,180+v),180+v,-1,.86);inset(c,(84,92));mark2(c,v,42,(392,60),0);gauge(c,o,180,v,1,r=62,L=104,lab='');c.tx((x+50,sy+106),'0 度',a='lm');view(c,'正面・站姿');return c
+  c=C(1.5,-118,-75);ground(c,402);v=42*hold2(u);x,sy,hy=240,108,190;sarm(c,(x-24,sy+4),186,th=-1);fig(c,x,sy,hy,feet=((x-17,298),(x+17,298)));o=(x+24,sy+4);arm(c,o,wr(o,180+v),el=pol(o,180+v,40));pin(c,wr(o,180+v),180+v);inset(c,(84,92));mark2(c,v,42,(392,60),0);gauge(c,o,180,v,1,r=62,L=104,lab='',tr=100);c.tx(c.at((x+38,sy+106)),'0 度',a='lm');view(c,'正面・站姿');return c
 def srot(sg,V):
   def f(u):
     c=C(.8,-78,74);v=V*hold2(u);top=True;ground(c);lie(c,x1=408);bent(c);body(c);o=(SD[0]+3,SD[1]-4);a=sg*v;w=pol(o,a,44)
