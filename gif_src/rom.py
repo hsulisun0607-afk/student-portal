@@ -18,8 +18,8 @@ def phone(c,h,a): # 手機側邊貼在頭頂，螢幕朝你（Jacob 2027-01-02 0
   c.poly([q(-15.5,1.5),q(-14,0),q(14,0),q(15.5,1.5),q(15.5,14.5),q(14,16),q(-14,16),q(-15.5,14.5)],INK);c.poly([q(-12.6,2),q(12.6,2),q(12.6,14),q(-12.6,14)],'#dfe8ea');c.ln(q(14,7),q(14,9),.9,'#8d999f')
 def aphone(c,o,a,s=1,l=24,w=6.5):p=pol(o,a,l);phone(c,pol(p,a+90*s,w-14),a+90*s) # 長邊貼著手臂；s＝貼在哪一側
 def hold(u):return rep(u,.05,.3,.42,.2) # 到最高點停久一點，才看得到放手機和計算
-def minus(c,v,V,q): # 抬到最高才放手機：180 減手機的度數
-  c.tx(q,f'180 − {180-V} = {V}',INK,24)
+def minus(c,v,V,q,T=180): # 到底了才放手機：T 減手機的度數
+  c.tx(q,f'{T} − {T-V} = {V}',INK,24)
 def sfl(u):
   c=C(1.28,-107,-67);ground(c);v=170*hold(u);lie(c);bent(c);body(c);sarm(c,SD,90-v,th=-1);top=v>169.5
   if top:aphone(c,SD,90-v,1,30);minus(c,v,170,(330,70))
@@ -261,7 +261,8 @@ def ctop(u): # 仰臥，從頭頂看（Jacob 2027-01-02 10:08 改躺姿，才能
   o=(X,Y+5);R=lambda x,y:pol(pol(o,v,-y),v+90,x) # 頭跟著轉，x 往右、y 往下（還沒轉時）
   for z in(-1,1):c.ci(R(z*19,1),3.4,SKF)
   c.ci(o,19,SK);c.ci(R(0,-19),3.7,SK);c.blob([R(*q) for q in((-18.5,-4),(-10,-11),(0,-13),(10,-11),(18.5,-4),(19.5,8),(10,19.5),(-10,19.5),(-19.5,8))],HAIR,2)
-  phone(c,pol(o,v,3.5),v);gauge(c,o,0,v,1,r=47,L=62,lr=72,tr=62,mn=12);view(c,'從頭頂看・仰臥');return c
+  if v>69.5:phone(c,pol(o,v-90,6.5),v-90);minus(c,v,70,(384,90),90) # 轉到底才放，貼在朝上的那一側（Jacob 2027-01-02 10:22）
+  gauge(c,o,0,v,1,r=47,L=62,lr=72,tr=62,mn=12);view(c,'從頭頂看・仰臥');return c
 # 肘、前臂
 def efl(u):
   c=C(1.28,-107,-67);ground(c);v=140*rep(u);lie(c);straight(c,1);straight(c);body(c);e=pol(SD,90,42);h=pol(e,90-v,34);arm(c,SD,h,el=e);ohand(c,h,90-v,th=-1,wide=.9);gauge(c,e,90,v,-1,r=50,L=80,lab='',tr=74);c.tx(c.at((e[0]+98,e[1]-14)),'0 度',z=14);view(c,'側面・仰臥');return c
