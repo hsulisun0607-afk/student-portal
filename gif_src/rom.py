@@ -39,8 +39,8 @@ def sad(u):
   c=C(1,0,0);ground(c);v=42*rep(u);x,sy,hy=240,108,190;sarm(c,(x-24,sy+4),186,th=-1);fig(c,x,sy,hy,feet=((x-17,298),(x+17,298)));o=(x+24,sy+4);sarm(c,o,180+v);aphone(c,o,180+v,-1,26);gauge(c,o,180,v,1,r=62,L=104,lab='');c.tx((x+50,sy+106),'0 度',a='lm');view(c,'正面・站姿');return c
 def srot(sg,V):
   def f(u):
-    c=C(.8,-78,74);v=V*rep(u);ground(c);lie(c,x1=408);bent(c);body(c);o=(SD[0]+3,SD[1]-4);a=sg*v;w=pol(o,a,44)
-    c.ci(o,13.5,SHF);c.ci(o,10.5,SKF);ohand(c,w,a,th=0);c.limb(o,w,18.5,11.5,SKF);c.limb(o,w,16,9.5,SK);aphone(c,o,a,-sg,26,6);gauge(c,o,0,v,sg,r=70,L=96,mn=34,tr=94)
+    c=C(.8,-78,74);v=V*hold(u);top=v>V-.5;ground(c);lie(c,x1=408);bent(c);body(c);o=(SD[0]+3,SD[1]-4);a=sg*v;w=pol(o,a,44)
+    c.ci(o,13.5,SHF);c.ci(o,10.5,SKF);ohand(c,w,a,th=0);c.limb(o,w,18.5,11.5,SKF);c.limb(o,w,16,9.5,SK);(aphone(c,o,a,-sg,26,6),minus(c,v,V,(132,64),90)) if top else 0;gauge(c,o,0,v,sg,r=70,L=96,mn=34,tr=94)
     # 右邊：從頭頂看，上臂往側邊打開 90 度、前臂朝上
     d=C(1,0,0);d.im=c.im;d.d=c.d;X,Y=352,252;d.box(X-62,Y+24,X+92,Y+34,BED,4)
     for x in(X-46,X+74):d.box(x-4,Y+33,x+4,326,EQ)
@@ -56,8 +56,12 @@ def srot(sg,V):
       d.tx((e[0]+(27 if sg>0 else 33),(y0+y1)/2),'手機',z=12)
     if sg>0:fore()
     d.limb(n,e,16,13,SK);d.limb(n,mix(n,e,.5),18,16,SH)
-    if sg<0:fore();edge()
-    else:d.ci(e,7,SK);edge()
+    if sg<0:
+      fore()
+      if top:edge()
+    else:
+      d.ci(e,7,SK)
+      if top:edge()
     d.ci((X,Y-4),17,HAIR);d.ci((X,Y-22),4,SK);d.d.pieslice([(X-16)*S,(Y-20)*S,(X+16)*S,(Y+12)*S],215,325,fill=SK)
     c.gx((X+14,346),'上臂往側邊打開 90 度',INK,13);c.tx((X+30,Y-82),'往腳的方向倒' if sg>0 and v>12 else '往頭的方向倒（朝你）' if v>12 else '前臂朝天花板',z=14)
     c.d.line([(262*S,44*S),(262*S,322*S)],fill='#c3cfca',width=2*S);view(c,'側面・仰臥');c.tx((276,24),'從頭頂看',z=15,a='lm');x,y=c.at((o[0],o[1]));c.tx((x+34,y+46),'手肘在這',z=13);c.d.line([(x*S,(y+4)*S),((x+10)*S,(y+36)*S)],fill='#4c5a61',width=int(1.5*S));return c
@@ -284,4 +288,4 @@ def esp(sg,V):
     c.limb(q(11,-7*sg*-1),q(13.5,4*sg*-1),3.9,3.3,SK);c.ln(q(14,0),q(50,0),3,'#b8864b')
     gauge(c,e,0,v,sg,r=50,L=62,lab='',txt=' ',tr=72);X,Y=c.at(e);c.tx((X-76,Y-40),f'{round(v)}°',INK,30);c.tx((X,Y-92),'0 度',z=14);view(c,'正面・握一支筆');return c
   return f
-A=dict(j_efl=efl,j_eex=eex,j_epr=esp(1,80),j_esu=esp(-1,80),j_cfl=cside(1,45),j_cex=cside(-1,55),j_clf=cfront,j_cro=ctop,j_wfl=wside(1,75),j_wex=wside(-1,65),j_wrd=wtop(-1,20),j_wud=wtop(1,30),j_sfl=sfl,j_sex=sex,j_sab=sab,j_sad=sad,j_sir=srot(1,70),j_ser=srot(-1,90),j_shb=shb,j_shd=shd,j_tfl=spine(1,35),j_tex=spine(-1,22),j_tlf=tlf,j_tro=tro,j_hfl=hfl,j_hex=hex_,j_hab=hside(1,42,-0),j_had=hside(-1,22,32),j_hir=hrot(1,38),j_her=hrot(-1,40),j_kfl=kfl,j_kex=kex,j_adf=adf,j_apf=apf,j_aiv=heel(1,30),j_aev=heel(-1,14),bs=bs,th=th)
+A=dict(j_efl=efl,j_eex=eex,j_epr=esp(1,80),j_esu=esp(-1,80),j_cfl=cside(1,45),j_cex=cside(-1,55),j_clf=cfront,j_cro=ctop,j_wfl=wside(1,75),j_wex=wside(-1,65),j_wrd=wtop(-1,20),j_wud=wtop(1,30),j_sfl=sfl,j_sex=sex,j_sab=sab,j_sad=sad,j_sir=srot(1,70),j_ser=srot(-1,80),j_shb=shb,j_shd=shd,j_tfl=spine(1,35),j_tex=spine(-1,22),j_tlf=tlf,j_tro=tro,j_hfl=hfl,j_hex=hex_,j_hab=hside(1,42,-0),j_had=hside(-1,22,32),j_hir=hrot(1,38),j_her=hrot(-1,40),j_kfl=kfl,j_kex=kex,j_adf=adf,j_apf=apf,j_aiv=heel(1,30),j_aev=heel(-1,14),bs=bs,th=th)
